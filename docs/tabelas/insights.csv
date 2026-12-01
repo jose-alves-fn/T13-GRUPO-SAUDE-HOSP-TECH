@@ -1,0 +1,14 @@
+insights
+A base contém 101.766 registros de atendimentos hospitalares e 71.518 pacientes distintos. A diferença indica que há pacientes com mais de um atendimento, tornando necessária a definição da unidade de análise antes da segmentação.
+As variáveis de identificação id_atendimento e id_paciente não devem compor a matriz de atributos do aprendizado não supervisionado.
+A faixa etária apresenta concentração de atendimentos entre 50 e 80 anos, que representam aproximadamente 64,7% dos registros.
+A variável peso apresenta 96,86% de valores não informados, enquanto resultado_maximo_glicemia e resultado_hemoglobina_glicada apresentam, respectivamente, 94,75% e 83,28% de ausências. Essas variáveis exigem avaliação específica antes de eventual inclusão na segmentação.
+As variáveis especialidade_medica e codigo_fonte_pagadora apresentam elevada proporção de valores não informados, aproximadamente 49,08% e 39,56%, respectivamente.
+As variáveis qtd_atendimentos_ambulatoriais e qtd_atendimentos_emergenciais apresentam forte concentração de registros iguais a zero, resultando em limites superiores de outliers iguais a zero pelo método IQR. Os valores positivos não devem ser tratados automaticamente como erros.
+As variáveis de utilização anterior apresentam assimetria à direita e concentração em valores baixos, especialmente qtd_atendimentos_ambulatoriais, qtd_atendimentos_emergenciais e qtd_internacoes_anteriores.
+A correlação de Spearman entre as variáveis discretas não identificou associações muito fortes. As maiores foram dias_internacao e qtd_medicamentos (0,47), procedimentos e medicamentos (0,35) e dias_internacao e procedimentos laboratoriais (0,34).
+Entre as variáveis categóricas, uso_medicacao_diabetes e alteracao_medicacao apresentaram associação mais elevada (V de Cramér = 0,506), indicando possível sobreposição informacional que deverá ser considerada na preparação dos atributos.
+As variáveis tipo_admissao_ca e origem_admissao_ca apresentaram associação moderada (V de Cramér = 0,343), mas representam dimensões distintas do processo de admissão hospitalar e devem ser avaliadas conjuntamente antes de eventual exclusão.
+As análises bivariadas indicaram diferenças descritivas na utilização dos serviços conforme sexo, raça, tipo e origem da admissão e características da medicação. Essas associações não permitem inferências causais.
+A variável situacao_reinternacao não deverá compor a matriz de atributos utilizada para formar os agrupamentos. Poderá ser utilizada posteriormente para caracterizar e comparar os grupos identificados.
+A definição da unidade de análise permanece uma decisão metodológica central: a segmentação por paciente exigirá consolidar os múltiplos atendimentos de cada indivíduo, evitando tratar cada internação como uma pessoa diferente.
