@@ -1,8 +1,16 @@
-site_name: Nome do projeto
-site_description: Descrição do projeto
-site_url: http://url_do_repositorio
-repo_url: http://url_do_repositorio
-repo_name: nome-do-repositorio
+site_name: Segmentação de perfis de pacientes com diabetes
+site_description: >-
+  Projeto acadêmico de aprendizado não supervisionado utilizando a base
+  Diabetes 130-US Hospitals for Years 1999–2008. O objetivo é identificar
+  perfis de pacientes com diabetes a partir de características demográficas,
+  clínicas e assistenciais, analisar padrões de utilização hospitalar e
+  comparar a distribuição histórica de reinternação entre os agrupamentos.
+site_url: https://github.com/jose-alves-fn/T13-GRUPO-SAUDE-HOSP-TECH.git
+repo_url: https://github.com/jose-alves-fn/T13-GRUPO-SAUDE-HOSP-TECH.git
+repo_name: T13-GRUPO-SAUDE-HOSP-TECH
+copyright: >-
+  Projeto acadêmico de demonstração da disciplina Métodos de Aprendizado
+  Não Supervisionado · Dados: Diabetes 130-US Hospitals for Years 1999–2008 (UCI)
 
 nav:
   - Descrição do projeto: index.md
