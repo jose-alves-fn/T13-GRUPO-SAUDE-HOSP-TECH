@@ -28,7 +28,6 @@ nav:
   - Percurso PBL:
       - Canvas do Problema: pbl/canvas-do-problema.md
       - Quadro PBL: pbl/quadro-pbl.md
-  - Status do projeto: status.md
 
 plugins:
   - search
