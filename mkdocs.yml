@@ -25,6 +25,10 @@ nav:
   - Avaliação dos resultados: avaliacao.md
   - Implementação: implementacao.md
   - Status do projeto: status.md
+  - Percurso PBL:
+      - Canvas do Problema: pbl/canvas-do-problema.md
+      - Quadro PBL: pbl/quadro-pbl.md
+  - Status do projeto: status.md
 
 plugins:
   - search
