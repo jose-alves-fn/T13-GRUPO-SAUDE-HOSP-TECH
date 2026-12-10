@@ -1,0 +1,11 @@
+variavel;cortes
+dias_internacao;baixo ≤ 3 · medio (3, 5] · alto > 5
+qtd_procedimentos_laboratoriais;baixo ≤ 36 · medio (36, 52] · alto > 52
+qtd_procedimentos;nenhum = 0 · algum = acima de 0
+qtd_medicamentos;baixo ≤ 12 · medio (12, 18] · alto > 18
+qtd_diagnosticos;baixo ≤ 7 · medio (7, 9] · alto > 9
+qtd_atendimentos_ambulatoriais;nenhum = 0 · algum = acima de 0
+qtd_atendimentos_emergenciais;nenhum = 0 · algum = acima de 0
+qtd_internacoes_anteriores;nenhum = 0 · algum = acima de 0
+qtd_grupos_diagnostico;baixo ≤ 2 · alto > 2
+qtd_medicamentos_diabetes;baixo ≤ 1 · alto > 1

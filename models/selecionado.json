@@ -1,0 +1,15 @@
+{
+  "modelo": "birch",
+  "params": "{'n_clusters': 3, 'threshold': 0.5}",
+  "grupos": 3,
+  "silhueta_amostra": 0.12643754002780816,
+  "silhueta_base": 0.1268409670349663,
+  "n_amostra": 5000,
+  "semente": 42,
+  "arquivo": "model_perfis_birch.joblib",
+  "nomes_perfis": {
+    "0": "Perfil A",
+    "1": "Perfil B",
+    "2": "Perfil C"
+  }
+}

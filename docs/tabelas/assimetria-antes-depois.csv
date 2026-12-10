@@ -1,0 +1,5 @@
+;p95_so_minmax;p95_log1p_minmax
+qtd_atendimentos_emergenciais;0.013;0.16
+qtd_atendimentos_ambulatoriais;0.048;0.292
+qtd_internacoes_anteriores;0.143;0.448
+qtd_medicamentos;0.375;0.747

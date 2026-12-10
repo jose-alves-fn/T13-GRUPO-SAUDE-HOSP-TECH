@@ -1,0 +1,128 @@
+{
+  "modelo": {
+    "modelo": "birch",
+    "params": "{'n_clusters': 3, 'threshold': 0.5}",
+    "grupos": 3,
+    "silhueta_amostra": 0.12643754002780816,
+    "silhueta_base": 0.1268409670349663,
+    "n_amostra": 5000,
+    "semente": 42,
+    "arquivo": "model_perfis_birch.joblib",
+    "nomes_perfis": {
+      "0": "Perfil A",
+      "1": "Perfil B",
+      "2": "Perfil C"
+    }
+  },
+  "criterios": [
+    {
+      "critério": "Perfis operáveis",
+      "meta": "3 a 8",
+      "obtido": "3",
+      "atende": true,
+      "crítico": true
+    },
+    {
+      "critério": "Menor perfil",
+      "meta": "≥ 5% dos atendimentos",
+      "obtido": "7.4%",
+      "atende": true,
+      "crítico": true
+    },
+    {
+      "critério": "Perfis distinguem a utilização",
+      "meta": "ε² ≥ 0.06 em ≥ 2 de 4 medidas",
+      "obtido": "0 de 4",
+      "atende": false,
+      "crítico": true
+    },
+    {
+      "critério": "Perfis distinguem a reinternação",
+      "meta": "razão ≥ 1.25 e p < 0,05",
+      "obtido": "1.11× (p = 1.5e-129; V = 0.06)",
+      "atende": false,
+      "crítico": true
+    },
+    {
+      "critério": "Atendimento novo classificável",
+      "meta": "acurácia ≥ 85%",
+      "obtido": "97.3%",
+      "atende": true,
+      "crítico": true
+    },
+    {
+      "critério": "Estabilidade dos perfis",
+      "meta": "ARI médio ≥ 0.6",
+      "obtido": "0.688",
+      "atende": true,
+      "crítico": false
+    },
+    {
+      "critério": "Separação dos perfis",
+      "meta": "silhueta ≥ 0.25",
+      "obtido": "0.127",
+      "atende": false,
+      "crítico": false
+    },
+    {
+      "critério": "Cobertura dos atendimentos",
+      "meta": "100% com perfil",
+      "obtido": "100.0%",
+      "atende": true,
+      "crítico": false
+    }
+  ],
+  "utilizacao": [
+    {
+      "medida": "Dias de internação",
+      "mediana mínima": 3.0,
+      "mediana máxima": 4.0,
+      "p": 1.2962795854960242e-15,
+      "efeito (ε²)": 0.0006901474363683442,
+      "atende": false
+    },
+    {
+      "medida": "Medicamentos administrados",
+      "mediana mínima": 14.0,
+      "mediana máxima": 15.0,
+      "p": 6.9906330511953995e-174,
+      "efeito (ε²)": 0.008027164257009936,
+      "atende": false
+    },
+    {
+      "medida": "Procedimentos laboratoriais",
+      "mediana mínima": 26.0,
+      "mediana máxima": 48.0,
+      "p": 0.0,
+      "efeito (ε²)": 0.05646847657087528,
+      "atende": false
+    },
+    {
+      "medida": "Internações no ano anterior",
+      "mediana mínima": 0.0,
+      "mediana máxima": 0.0,
+      "p": 2.042081408930795e-78,
+      "efeito (ε²)": 0.0036015596627172546,
+      "atende": false
+    }
+  ],
+  "sensibilidade_peso_nominais": [
+    {
+      "configuração": "como está (nominais com peso 1)",
+      "silhueta (amostra)": 0.09673688293348102,
+      "ε² médio da utilização": 0.02419203609976345,
+      "razão de reinternação 30d": 1.1330056704054607,
+      "ARI contra \"como está\"": 1.0
+    },
+    {
+      "configuração": "nominais com peso 1/√2",
+      "silhueta (amostra)": 0.100401596173973,
+      "ε² médio da utilização": 0.03279485370665316,
+      "razão de reinternação 30d": 1.1842527842527841,
+      "ARI contra \"como está\"": 0.3625395875314456
+    }
+  ],
+  "aprovado": false,
+  "proxima_acao": "Iterar mais",
+  "justificativa": "5 de 8 critérios atendidos; críticos com falha: Perfis distinguem a utilização, Perfis distinguem a reinternação."
+}

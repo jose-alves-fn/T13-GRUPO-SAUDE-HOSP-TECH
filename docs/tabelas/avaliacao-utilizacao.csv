@@ -1,0 +1,5 @@
+medida;mediana mínima;mediana máxima;p;efeito (ε²);atende
+Dias de internação;3.0;4.0;1.2962795854960242e-15;0.0006901474363683442;False
+Medicamentos administrados;14.0;15.0;6.9906330511953995e-174;0.008027164257009936;False
+Procedimentos laboratoriais;26.0;48.0;0.0;0.05646847657087528;False
+Internações no ano anterior;0.0;0.0;2.042081408930795e-78;0.0036015596627172546;False

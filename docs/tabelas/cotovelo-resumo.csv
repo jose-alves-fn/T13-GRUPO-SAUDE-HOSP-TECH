@@ -1,0 +1,9 @@
+algoritmo;k no cotovelo;silhueta no cotovelo;k de maior silhueta;maior silhueta;silhueta comum;maior perfil;ruído;tempo (s)
+k-means;4.0;0.1105;2.0;0.1326;0.1326;0.571;0.0;8.3312
+k-means manhattan;3.0;0.1317;2.0;0.1415;0.0871;0.5538;0.0;14.2107
+k-means mahalanobis;8.0;0.0497;3.0;0.1086;0.0421;0.953;0.0;7.7633
+k-medoids;4.0;0.0692;2.0;0.1139;0.1139;0.6394;0.0;51.9355
+gmm;5.0;0.0883;2.0;0.1273;0.1273;0.587;0.0;15.1451
+ward;3.0;0.1269;3.0;0.1269;0.1269;0.5168;0.0;7.2484
+mean shift;;;;;;;;163.5189
+dbscan;59.0;0.2709;50.0;0.4144;0.4144;0.0124;0.8136;2.6928

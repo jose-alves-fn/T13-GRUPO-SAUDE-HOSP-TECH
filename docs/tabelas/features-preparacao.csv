@@ -1,0 +1,52 @@
+feature;variavel_origem;familia;transformacao
+qtd_atendimentos_emergenciais;qtd_atendimentos_emergenciais;Numérica assimétrica;log1p + MinMax
+qtd_atendimentos_ambulatoriais;qtd_atendimentos_ambulatoriais;Numérica assimétrica;log1p + MinMax
+qtd_internacoes_anteriores;qtd_internacoes_anteriores;Numérica assimétrica;log1p + MinMax
+qtd_medicamentos;qtd_medicamentos;Numérica assimétrica;log1p + MinMax
+qtd_procedimentos;qtd_procedimentos;Numérica assimétrica;log1p + MinMax
+dias_internacao;dias_internacao;Numérica assimétrica;log1p + MinMax
+qtd_procedimentos_laboratoriais;qtd_procedimentos_laboratoriais;Numérica;MinMax
+qtd_diagnosticos;qtd_diagnosticos;Numérica;MinMax
+qtd_grupos_diagnostico;qtd_grupos_diagnostico;Numérica;MinMax
+qtd_medicamentos_diabetes;qtd_medicamentos_diabetes;Numérica;MinMax
+usou_insulina;usou_insulina;Binária;Mantida (0/1)
+usou_metformina;usou_metformina;Binária;Mantida (0/1)
+alterou_medicacao;alterou_medicacao;Binária;Mantida (0/1)
+faixa_etaria;faixa_etaria;Ordinal;OrdinalEncoder + MinMax
+resultado_hemoglobina_glicada;resultado_hemoglobina_glicada;Ordinal;OrdinalEncoder + MinMax
+resultado_maximo_glicemia;resultado_maximo_glicemia;Ordinal;OrdinalEncoder + MinMax
+sexo_Female;sexo;Nominal;One-hot
+sexo_Male;sexo;Nominal;One-hot
+raca_AfricanAmerican;raca;Nominal;One-hot
+raca_Asian;raca;Nominal;One-hot
+raca_Caucasian;raca;Nominal;One-hot
+raca_Hispanic;raca;Nominal;One-hot
+raca_Não informada;raca;Nominal;One-hot
+raca_Other;raca;Nominal;One-hot
+grupo_diagnostico_principal_Circulatório;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Diabetes;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Digestivo;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Geniturinário;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Lesões e envenenamentos;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Musculoesquelético;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Neoplasias;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Não informado;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Outros;grupo_diagnostico_principal;Nominal;One-hot
+grupo_diagnostico_principal_Respiratório;grupo_diagnostico_principal;Nominal;One-hot
+tipo_admissao_Eletiva;tipo_admissao;Nominal;One-hot
+tipo_admissao_Emergência;tipo_admissao;Nominal;One-hot
+tipo_admissao_Não informado;tipo_admissao;Nominal;One-hot
+tipo_admissao_Outros;tipo_admissao;Nominal;One-hot
+tipo_admissao_Urgência;tipo_admissao;Nominal;One-hot
+origem_admissao_Encaminhamento de clínica;origem_admissao;Nominal;One-hot
+origem_admissao_Encaminhamento médico;origem_admissao;Nominal;One-hot
+origem_admissao_Não informado;origem_admissao;Nominal;One-hot
+origem_admissao_Outros;origem_admissao;Nominal;One-hot
+origem_admissao_Pronto-socorro;origem_admissao;Nominal;One-hot
+origem_admissao_Transferência de outro estabelecimento;origem_admissao;Nominal;One-hot
+destino_alta_Domicílio;destino_alta;Nominal;One-hot
+destino_alta_Domicílio com assistência;destino_alta;Nominal;One-hot
+destino_alta_Não informado;destino_alta;Nominal;One-hot
+destino_alta_Outros;destino_alta;Nominal;One-hot
+destino_alta_Saída contra orientação médica;destino_alta;Nominal;One-hot
+destino_alta_Transferência para outra instituição;destino_alta;Nominal;One-hot

@@ -1,0 +1,4 @@
+perfil;atendimentos;pacientes;idade_mediana;dias_internacao;medicamentos;internacoes_anteriores;usou_insulina;alterou_medicacao;participacao;diagnostico_principal;reint_NO;reint_>30;reint_<30
+Perfil A;55340;40453;65.0;4.0;14.0;0.7041;0.547;0.4682;0.5571;Circulatório;0.4983;0.3827;0.1189
+Perfil B;36650;30638;65.0;4.0;15.0;0.5313;0.5234;0.4662;0.3689;Circulatório;0.5785;0.3142;0.1073
+Perfil C;7350;5789;65.0;3.0;15.0;0.5767;0.4774;0.4248;0.074;Circulatório;0.5094;0.3816;0.109

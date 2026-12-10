@@ -1,0 +1,11 @@
+;assimetria_original;assimetria_log1p;maximo;mediana;aplica_log1p
+qtd_atendimentos_emergenciais;22.85;3.67;76;0.0;True
+qtd_atendimentos_ambulatoriais;8.84;2.74;42;0.0;True
+qtd_internacoes_anteriores;3.63;1.46;21;0.0;True
+qtd_medicamentos;1.34;-0.49;81;15.0;True
+qtd_procedimentos;1.32;0.52;6;1.0;True
+dias_internacao;1.14;0.11;14;4.0;True
+qtd_medicamentos_diabetes;0.67;-0.26;6;1.0;False
+qtd_procedimentos_laboratoriais;-0.24;-2.22;132;44.0;False
+qtd_grupos_diagnostico;-0.42;-0.83;3;2.0;False
+qtd_diagnosticos;-0.86;-1.48;16;8.0;False

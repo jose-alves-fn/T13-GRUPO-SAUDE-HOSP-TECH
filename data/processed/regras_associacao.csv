@@ -1,0 +1,510 @@
+antecedente;consequente;itens;suporte;confianca;lift
+alterou_medicacao=sim + usou_metformina=sim;qtd_medicamentos_diabetes=alto;3;0.15499295349305417;0.983456821665815;3.183647820389157
+tipo_admissao=Eletiva;origem_admissao=Encaminhamento médico;2;0.16129454399033621;0.8583596721487116;2.923490582893441
+usou_metformina=sim;qtd_medicamentos_diabetes=alto;2;0.15499295349305417;0.7759411379327723;2.511877754170874
+usou_metformina=sim;alterou_medicacao=sim + qtd_medicamentos_diabetes=alto;3;0.15499295349305417;0.7759411379327723;2.511877754170874
+alterou_medicacao=sim + qtd_internacoes_anteriores=nenhum;qtd_medicamentos_diabetes=alto;3;0.21387155224481577;0.7049104180491041;2.281937006843224
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + qtd_internacoes_anteriores=nenhum;3;0.21387155224481577;0.6923452927949946;2.281937006843224
+alterou_medicacao=sim + faixa_etaria=60 a 79;qtd_medicamentos_diabetes=alto;3;0.15735856653915845;0.702561797752809;2.2743340498831444
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + qtd_atendimentos_emergenciais=nenhum;3;0.27486410308033016;0.8897904650177599;2.202910524482599
+alterou_medicacao=sim + qtd_atendimentos_emergenciais=nenhum;qtd_medicamentos_diabetes=alto;3;0.27486410308033016;0.6804984423676012;2.2029105244825984
+alterou_medicacao=sim + destino_alta=Domicílio;qtd_medicamentos_diabetes=alto;3;0.18668210187235756;0.6785583607757044;2.196630089596848
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + destino_alta=Domicílio;3;0.18668210187235756;0.6043275654185811;2.196630089596848
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + qtd_atendimentos_ambulatoriais=nenhum;3;0.25866720354338635;0.8373578388242578;2.1909900360533574
+alterou_medicacao=sim + qtd_atendimentos_ambulatoriais=nenhum;qtd_medicamentos_diabetes=alto;3;0.25866720354338635;0.6768160986145498;2.1909900360533574
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + raca=Caucasian;3;0.23405476142540768;0.7576824062306514;2.186883904786824
+alterou_medicacao=sim + raca=Caucasian;qtd_medicamentos_diabetes=alto;3;0.23405476142540768;0.6755476785402986;2.186883904786824
+alterou_medicacao=sim + qtd_grupos_diagnostico=baixo;qtd_medicamentos_diabetes=alto;3;0.18154821824038656;0.6736264146714975;2.180664386661015
+alterou_medicacao=sim + qtd_procedimentos=algum;qtd_medicamentos_diabetes=alto;3;0.16619689953694383;0.6699399448141535;2.1687305412010955
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + resultado_hemoglobina_glicada=Sem exame;3;0.2474330581840145;0.8009906475054583;2.1672452927466224
+alterou_medicacao=sim + resultado_hemoglobina_glicada=Sem exame;qtd_medicamentos_diabetes=alto;3;0.2474330581840145;0.6694811384992511;2.1672452927466224
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;2;0.3089087980672438;1.0;2.1539462272333045
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.27486410308033016;1.0;2.1539462272333045
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.25866720354338635;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + resultado_hemoglobina_glicada=Sem exame;alterou_medicacao=sim;3;0.2474330581840145;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + raca=Caucasian;alterou_medicacao=sim;3;0.23405476142540768;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + usou_insulina=sim;alterou_medicacao=sim;3;0.23253472921280452;1.0;2.1539462272333045
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.21387155224481577;1.0;2.1539462272333045
+destino_alta=Domicílio + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.18668210187235756;1.0;2.1539462272333045
+qtd_grupos_diagnostico=baixo + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.18154821824038656;1.0;2.1539462272333045
+origem_admissao=Pronto-socorro + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.169700020132877;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + tipo_admissao=Emergência;alterou_medicacao=sim;3;0.15464062814576202;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + usou_metformina=nao;alterou_medicacao=sim;3;0.15391584457418966;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + qtd_procedimentos=algum;alterou_medicacao=sim;3;0.16619689953694383;1.0;2.1539462272333045
+faixa_etaria=60 a 79 + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.15735856653915845;1.0;2.1539462272333045
+qtd_diagnosticos=medio + qtd_medicamentos_diabetes=alto;alterou_medicacao=sim;3;0.1824843970203342;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + sexo=Female;alterou_medicacao=sim;3;0.16182806523052143;1.0;2.1539462272333045
+qtd_medicamentos_diabetes=alto + usou_metformina=sim;alterou_medicacao=sim;3;0.15499295349305417;1.0;2.1539462272333045
+alterou_medicacao=sim;qtd_medicamentos_diabetes=alto;2;0.3089087980672438;0.6653729401561145;2.1539462272333045
+alterou_medicacao=sim + sexo=Female;qtd_medicamentos_diabetes=alto;3;0.16182806523052143;0.6578279728292004;2.1295216482827506
+alterou_medicacao=sim + tipo_admissao=Emergência;qtd_medicamentos_diabetes=alto;3;0.15464062814576202;0.6483224308925933;2.09875029442012
+alterou_medicacao=sim + origem_admissao=Pronto-socorro;qtd_medicamentos_diabetes=alto;3;0.169700020132877;0.6400880890002658;2.072094071146948
+alterou_medicacao=sim + qtd_diagnosticos=medio;qtd_medicamentos_diabetes=alto;3;0.1824843970203342;0.6390974792878548;2.068887267978476
+qtd_medicamentos_diabetes=alto;alterou_medicacao=sim + usou_insulina=sim;3;0.23253472921280452;0.7527617557923552;2.0051309277742413
+alterou_medicacao=sim + usou_insulina=sim;qtd_medicamentos_diabetes=alto;3;0.23253472921280452;0.6194025848661984;2.0051309277742413
+alterou_medicacao=nao;qtd_medicamentos_diabetes=baixo + usou_insulina=nao;3;0.3779947654519831;0.7055618188650883;1.8069687562468193
+qtd_medicamentos_diabetes=baixo + usou_insulina=nao;alterou_medicacao=nao;3;0.3779947654519831;0.9680579545747505;1.806968756246819
+qtd_medicamentos=alto + usou_insulina=sim;alterou_medicacao=sim;3;0.16065029192671632;0.7958013363917422;1.714113286148215
+usou_insulina=nao + usou_metformina=nao;alterou_medicacao=nao;3;0.3358465874773505;0.9149321266968327;1.7078045371300892
+alterou_medicacao=nao;usou_insulina=nao + usou_metformina=nao;3;0.3358465874773505;0.6268883878241263;1.7078045371300892
+usou_metformina=sim;alterou_medicacao=sim;2;0.15760016106301591;0.7889935997581011;1.6994497875101857
+dias_internacao=baixo + qtd_procedimentos=nenhum;qtd_medicamentos=baixo;3;0.16437487416951882;0.6307555624227441;1.6983129847154192
+alterou_medicacao=sim + usou_metformina=nao;usou_insulina=sim;3;0.27543789007449165;0.8981748949579833;1.6846290700310789
+dias_internacao=baixo + qtd_diagnosticos=baixo;qtd_medicamentos=baixo;3;0.15144956714314475;0.6196968448801384;1.6685373240382966
+origem_admissao=Pronto-socorro + qtd_procedimentos_laboratoriais=medio;tipo_admissao=Emergência;3;0.18093416549224883;0.8752008569898233;1.6601892939213856
+qtd_diagnosticos=medio + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.308445741896517;0.9256260761864483;1.6464635154054177
+alterou_medicacao=nao + dias_internacao=baixo;qtd_medicamentos=baixo;3;0.17320314072881016;0.6101634809745027;1.6428686868141238
+alterou_medicacao=nao + origem_admissao=Pronto-socorro;tipo_admissao=Emergência;3;0.2566740487215623;0.864016807292196;1.638974004399678
+qtd_internacoes_anteriores=algum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.16926716327763236;0.9198074503582954;1.6361135961644653
+origem_admissao=Pronto-socorro + usou_insulina=nao;tipo_admissao=Emergência;3;0.21750553654117175;0.8571825286626731;1.6260098989354377
+origem_admissao=Pronto-socorro + qtd_diagnosticos=medio;tipo_admissao=Emergência;3;0.308445741896517;0.8568272699309304;1.625336000208876
+origem_admissao=Pronto-socorro + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.2670928125629152;0.85535138620245;1.622536361308243
+qtd_procedimentos_laboratoriais=alto + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.18762834709079929;0.911754634838331;1.6217895972074166
+origem_admissao=Pronto-socorro + qtd_medicamentos=medio;tipo_admissao=Emergência;3;0.15543587678679283;0.8526228602981778;1.61736055571084
+alterou_medicacao=sim + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.21684115160056372;0.9090947457269466;1.6170583018284428
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + qtd_medicamentos_diabetes=baixo;3;0.33447755184215827;0.6344784128014666;1.6165448968375913
+origem_admissao=Pronto-socorro + qtd_medicamentos_diabetes=baixo;tipo_admissao=Emergência;3;0.33447755184215827;0.8521928699666581;1.616544896837591
+origem_admissao=Pronto-socorro + qtd_atendimentos_emergenciais=nenhum;tipo_admissao=Emergência;3;0.4145057378699416;0.8502023455566567;1.6127690238041261
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + qtd_atendimentos_emergenciais=nenhum;3;0.4145057378699416;0.7862857797551986;1.6127690238041261
+alterou_medicacao=sim + qtd_medicamentos=alto;usou_insulina=sim;3;0.16065029192671632;0.8598599137931033;1.6127649693415695
+destino_alta=Domicílio + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.28915844574189653;0.9063229633369093;1.612127975538758
+faixa_etaria=60 a 79 + origem_admissao=Pronto-socorro;tipo_admissao=Emergência;3;0.2161566337829676;0.8485674767832445;1.6096678023954536
+origem_admissao=Pronto-socorro + resultado_hemoglobina_glicada=Sem exame;tipo_admissao=Emergência;3;0.38091403261526074;0.847993187369742;1.608578419166113
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + resultado_hemoglobina_glicada=Sem exame;3;0.38091403261526074;0.7225648761671981;1.608578419166113
+sexo=Male + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2160459029595329;0.903320846836988;1.6067879409251251
+dias_internacao=baixo + origem_admissao=Pronto-socorro;tipo_admissao=Emergência;3;0.22989732232736057;0.8469811600652721;1.6066586805339824
+qtd_procedimentos=algum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2064223877592108;0.9031888653981678;1.60655317806643
+origem_admissao=Pronto-socorro + qtd_grupos_diagnostico=alto;tipo_admissao=Emergência;3;0.1987718945037246;0.8465231930035155;1.6057899519366272
+dias_internacao=baixo + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.22989732232736057;0.9024024024024023;1.6051542518022963
+raca=Caucasian + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.338413529293336;0.9020365451179264;1.6045034807336844
+origem_admissao=Pronto-socorro;raca=Caucasian + tipo_admissao=Emergência;3;0.338413529293336;0.6019553072625698;1.6045034807336844
+destino_alta=Domicílio + origem_admissao=Pronto-socorro;tipo_admissao=Emergência;3;0.28915844574189653;0.8453502060035315;1.6035648850348645
+tipo_admissao=Emergência + usou_insulina=nao;origem_admissao=Pronto-socorro;3;0.21750553654117175;0.9010425354462053;1.6027353794446717
+qtd_procedimentos_laboratoriais=medio + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.18093416549224883;0.9009072226956042;1.6024946909930762
+origem_admissao=Pronto-socorro + qtd_internacoes_anteriores=nenhum;tipo_admissao=Emergência;3;0.30424803704449366;0.8446232953275207;1.6021859909075198
+qtd_grupos_diagnostico=alto + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.1987718945037246;0.9003282874338866;1.6014649060607773
+faixa_etaria=60 a 79 + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2161566337829676;0.8999958087095017;1.6008735073270643
+qtd_medicamentos=medio + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.15543587678679283;0.8999825144255988;1.600849860031496
+origem_admissao=Pronto-socorro + sexo=Female;tipo_admissao=Emergência;3;0.2574692973625931;0.8432626685569219;1.599604985667945
+resultado_hemoglobina_glicada=Sem exame + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.38091403261526074;0.8983002563859083;1.597857532398226
+origem_admissao=Pronto-socorro;resultado_hemoglobina_glicada=Sem exame + tipo_admissao=Emergência;3;0.38091403261526074;0.677553359117605;1.597857532398226
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro;2;0.473515200322126;0.8982222307090072;1.5977187437085083
+origem_admissao=Pronto-socorro;tipo_admissao=Emergência;2;0.473515200322126;0.8422682996705343;1.5977187437085083
+qtd_medicamentos_diabetes=baixo + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.33447755184215827;0.8978571621585106;1.5970693756056877
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + usou_metformina=nao;3;0.38259512784376887;0.7257537856365407;1.596500831841581
+origem_admissao=Pronto-socorro + usou_metformina=nao;tipo_admissao=Emergência;3;0.38259512784376887;0.8416262539028765;1.5965008318415808
+origem_admissao=Pronto-socorro + sexo=Male;tipo_admissao=Emergência;3;0.2160459029595329;0.8410863346004624;1.5954766460923435
+qtd_grupos_diagnostico=baixo + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.27474330581840145;0.8967046686598548;1.5950193701595397
+qtd_medicamentos=baixo + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.24871149587276023;0.8537613601022841;1.593623703730945
+tipo_admissao=Emergência + usou_insulina=sim;origem_admissao=Pronto-socorro;3;0.2560096637809543;0.8958399380041566;1.5934812247767676
+tipo_admissao=Emergência + usou_metformina=nao;origem_admissao=Pronto-socorro;3;0.38259512784376887;0.8953989681249559;1.5926968466826585
+origem_admissao=Pronto-socorro;tipo_admissao=Emergência + usou_metformina=nao;3;0.38259512784376887;0.6805436183927803;1.5926968466826583
+qtd_atendimentos_ambulatoriais=nenhum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.39590295953291726;0.895000341351296;1.5919877866680587
+origem_admissao=Pronto-socorro;qtd_atendimentos_ambulatoriais=nenhum + tipo_admissao=Emergência;3;0.39590295953291726;0.704215012175906;1.5919877866680587
+origem_admissao=Pronto-socorro + qtd_grupos_diagnostico=baixo;tipo_admissao=Emergência;3;0.27474330581840145;0.839216530348687;1.591929769994435
+qtd_procedimentos=nenhum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2670928125629152;0.8944210348896005;1.5909573414613398
+qtd_atendimentos_emergenciais=nenhum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.4145057378699416;0.8943938834466431;1.5909090456522976
+origem_admissao=Pronto-socorro;qtd_atendimentos_emergenciais=nenhum + tipo_admissao=Emergência;3;0.4145057378699416;0.7373048273886262;1.5909090456522976
+sexo=Female + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2574692973625931;0.8939881160433414;1.5901872841954148
+qtd_medicamentos=baixo + usou_insulina=nao;alterou_medicacao=nao;3;0.18373263539359774;0.851901983663944;1.5901530074629122
+origem_admissao=Pronto-socorro + qtd_internacoes_anteriores=algum;tipo_admissao=Emergência;3;0.16926716327763236;0.8380681818181818;1.5897514403906543
+alterou_medicacao=sim + qtd_diagnosticos=medio;usou_insulina=sim;3;0.2413730622105899;0.8453375638991716;1.5855266520229534
+alterou_medicacao=nao + qtd_medicamentos=baixo;usou_insulina=nao;3;0.18373263539359774;0.7387380094710001;1.5824183599458588
+alterou_medicacao=nao + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.2566740487215623;0.8892376368835878;1.5817373379174833
+origem_admissao=Pronto-socorro + qtd_atendimentos_ambulatoriais=nenhum;tipo_admissao=Emergência;3;0.39590295953291726;0.8328533310744992;1.57985926614869
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + qtd_atendimentos_ambulatoriais=nenhum;3;0.39590295953291726;0.7509977276633122;1.5798592661486899
+origem_admissao=Pronto-socorro + qtd_procedimentos_laboratoriais=alto;tipo_admissao=Emergência;3;0.18762834709079929;0.8323211574528891;1.5788497733653497
+qtd_internacoes_anteriores=nenhum + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.30424803704449366;0.8866463271532503;1.5771280285668938
+qtd_medicamentos=baixo + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.18241393195087577;0.8858958689806892;1.5757931461205712
+origem_admissao=Pronto-socorro + usou_insulina=sim;tipo_admissao=Emergência;3;0.2560096637809543;0.8299990209196828;1.5744448574187264
+tipo_admissao=Emergência;origem_admissao=Pronto-socorro + raca=Caucasian;3;0.338413529293336;0.6419446619183105;1.5686997617574772
+origem_admissao=Pronto-socorro + raca=Caucasian;tipo_admissao=Emergência;3;0.338413529293336;0.8269703827609958;1.568699761757477
+origem_admissao=Pronto-socorro + qtd_procedimentos=algum;tipo_admissao=Emergência;3;0.2064223877592108;0.8259223457386822;1.5667117154362444
+destino_alta=Domicílio + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.1956814978860479;0.7585359191477739;1.5651253132856964
+qtd_diagnosticos=medio + usou_insulina=sim;alterou_medicacao=sim;3;0.2413730622105899;0.7236456918666063;1.5586939078497108
+alterou_medicacao=sim + origem_admissao=Pronto-socorro;usou_insulina=sim;3;0.21950875780148985;0.8279606637050537;1.55293430126992
+alterou_medicacao=sim + origem_admissao=Pronto-socorro;tipo_admissao=Emergência;3;0.21684115160056372;0.8178987735884876;1.5514916108438266
+alterou_medicacao=nao + raca=Caucasian;usou_insulina=nao;3;0.2895409704046708;0.7226521280337671;1.5479614973019327
+usou_insulina=nao;alterou_medicacao=nao + raca=Caucasian;3;0.2895409704046708;0.6202130412282214;1.5479614973019324
+origem_admissao=Pronto-socorro + qtd_diagnosticos=baixo;tipo_admissao=Emergência;3;0.1643044091000604;0.8156513917345459;1.5472284988239184
+origem_admissao=Pronto-socorro + qtd_medicamentos=baixo;tipo_admissao=Emergência;3;0.18241393195087577;0.8154164604238852;1.5467828520404963
+alterou_medicacao=nao + qtd_diagnosticos=baixo;usou_insulina=nao;3;0.16978055164082947;0.7220034246575343;1.546571938189569
+alterou_medicacao=nao + qtd_internacoes_anteriores=nenhum;usou_insulina=nao;3;0.2623615864707067;0.7219267630602183;1.5464077247369779
+alterou_medicacao=nao + faixa_etaria=60 a 79;usou_insulina=nao;3;0.1822528689349708;0.7202530134860962;1.5428224590242539
+qtd_diagnosticos=medio + usou_insulina=nao;alterou_medicacao=nao;3;0.2078316891483793;0.8247513282467143;1.5394738246529236
+alterou_medicacao=nao + resultado_hemoglobina_glicada=Sem exame;usou_insulina=nao;3;0.3310750956311657;0.7182415758555175;1.5385138465043797
+usou_insulina=nao;alterou_medicacao=nao + resultado_hemoglobina_glicada=Sem exame;3;0.3310750956311657;0.7091814731757806;1.5385138465043797
+faixa_etaria=60 a 79 + usou_insulina=sim;alterou_medicacao=sim;3;0.17628347090799276;0.7134941329856584;1.5368279958975566
+alterou_medicacao=nao + dias_internacao=baixo;usou_insulina=nao;3;0.20347292128045097;0.7167984680307812;1.5354226283892056
+raca=Caucasian + usou_insulina=sim;alterou_medicacao=sim;3;0.275669418159855;0.7127056006662502;1.5351295396831157
+alterou_medicacao=sim + tipo_admissao=Emergência;usou_insulina=sim;3;0.19511777733038052;0.8180206794682423;1.534290731409546
+sexo=Male + usou_insulina=sim;alterou_medicacao=sim;3;0.17566941815985504;0.7121403795143848;1.5339120837155027
+destino_alta=Domicílio + qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;3;0.15593919871149586;0.7432944676359099;1.5336768597975134
+origem_admissao=Pronto-socorro + usou_insulina=sim;alterou_medicacao=sim;3;0.21950875780148985;0.7116608465781143;1.5328791955565888
+origem_admissao=Pronto-socorro + usou_insulina=nao;alterou_medicacao=nao;3;0.20813368230320112;0.8202483437140476;1.5310685919683105
+tipo_admissao=Emergência + usou_insulina=nao;alterou_medicacao=nao;3;0.19798671230118783;0.8201834862385321;1.530947529555351
+dias_internacao=baixo + usou_insulina=nao;alterou_medicacao=nao;3;0.20347292128045097;0.8194016539646505;1.5294881680730623
+qtd_diagnosticos=baixo + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.23515200322126031;0.8185577125236527;1.5279128741469308
+alterou_medicacao=nao + qtd_grupos_diagnostico=baixo;usou_insulina=nao;3;0.22463257499496678;0.7124840357598978;1.5261808718386287
+qtd_procedimentos=algum + usou_insulina=nao;alterou_medicacao=nao;3;0.20745923092409904;0.8170393276244846;1.525078669789859
+alterou_medicacao=nao;resultado_hemoglobina_glicada=Sem exame + usou_insulina=nao;3;0.3310750956311657;0.6179819616685457;1.5250360966874508
+resultado_hemoglobina_glicada=Sem exame + usou_insulina=nao;alterou_medicacao=nao;3;0.3310750956311657;0.8170165196869954;1.5250360966874505
+alterou_medicacao=sim + qtd_procedimentos=algum;usou_insulina=sim;3;0.20162069659754378;0.8127333225125791;1.5243736926667097
+sexo=Female + usou_insulina=nao;alterou_medicacao=nao;3;0.20535534527884033;0.8161632326465292;1.523443358344724
+alterou_medicacao=sim + sexo=Female;usou_insulina=sim;3;0.1997483390376485;0.8119731565594567;1.5229479150482672
+alterou_medicacao=nao + qtd_procedimentos=algum;usou_insulina=nao;3;0.20745923092409904;0.7102388255160768;1.5213715052347565
+alterou_medicacao=sim + qtd_grupos_diagnostico=alto;usou_insulina=sim;3;0.15794241997181396;0.8109784462707397;1.52108222287847
+alterou_medicacao=sim + qtd_atendimentos_ambulatoriais=nenhum;usou_insulina=sim;3;0.3098651097241796;0.8107780645841015;1.5207063842569415
+qtd_atendimentos_ambulatoriais=nenhum + usou_insulina=nao;alterou_medicacao=nao;3;0.3177672639420173;0.8146112358390751;1.520546414285113
+qtd_grupos_diagnostico=baixo + usou_insulina=sim;alterou_medicacao=sim;3;0.21747533722568954;0.7058054820477637;1.5202670552173643
+dias_internacao=baixo + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.28386349909402053;0.8138239538239539;1.5190768803621115
+alterou_medicacao=nao + sexo=Male;usou_insulina=nao;3;0.17263942017314274;0.7085605685010742;1.517776584330186
+qtd_procedimentos=algum + usou_insulina=sim;alterou_medicacao=sim;3;0.20162069659754378;0.7043288673207441;1.5170865064970231
+alterou_medicacao=sim;usou_insulina=sim;2;0.37541775719750353;0.8086296617519514;1.5166768106343715
+usou_insulina=sim;alterou_medicacao=sim;2;0.37541775719750353;0.7041386602220376;1.5166768106343715
+qtd_procedimentos=nenhum + usou_insulina=sim;alterou_medicacao=sim;3;0.17379706059995972;0.7039181310392628;1.516201802633139
+usou_insulina=nao;alterou_medicacao=nao + qtd_atendimentos_emergenciais=nenhum;3;0.3427924300382525;0.7342806624115923;1.5158338564029754
+alterou_medicacao=nao + qtd_atendimentos_emergenciais=nenhum;usou_insulina=nao;3;0.3427924300382525;0.7076536231582885;1.5158338564029752
+qtd_internacoes_anteriores=nenhum + usou_insulina=sim;alterou_medicacao=sim;3;0.23991342862895107;0.7036195087387813;1.515558586255649
+qtd_grupos_diagnostico=baixo + usou_insulina=nao;alterou_medicacao=nao;3;0.22463257499496678;0.8119269393101441;1.5155359291820691
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos_laboratoriais=baixo;alterou_medicacao=nao;3;0.19046708274612442;0.8117117117117117;1.5151341871747734
+alterou_medicacao=sim + qtd_grupos_diagnostico=baixo;usou_insulina=sim;3;0.21747533722568954;0.8069323572255631;1.513493323140009
+origem_admissao=Pronto-socorro + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.15566740487215622;0.6958556450524231;1.5133058906610852
+alterou_medicacao=nao;qtd_atendimentos_emergenciais=nenhum + usou_insulina=nao;3;0.3427924300382525;0.6398534385569336;1.5132255823412875
+qtd_atendimentos_emergenciais=nenhum + usou_insulina=nao;alterou_medicacao=nao;3;0.3427924300382525;0.8106892036662302;1.5132255823412872
+destino_alta=Domicílio + usou_insulina=nao;alterou_medicacao=nao;3;0.229303402456211;0.8106694188405281;1.513188652153665
+qtd_diagnosticos=baixo + tipo_admissao=Emergência;origem_admissao=Pronto-socorro;3;0.1643044091000604;0.8505914847047787;1.5129952386938246
+qtd_grupos_diagnostico=alto + usou_insulina=sim;alterou_medicacao=sim;3;0.15794241997181396;0.7018564079624245;1.5117609619901833
+usou_insulina=nao;alterou_medicacao=nao;2;0.3779947654519831;0.8096860445057789;1.5113530939722672
+usou_insulina=nao;alterou_medicacao=nao + qtd_medicamentos_diabetes=baixo;3;0.3779947654519831;0.8096860445057789;1.5113530939722672
+alterou_medicacao=nao;usou_insulina=nao;2;0.3779947654519831;0.7055618188650883;1.5113530939722672
+alterou_medicacao=nao + qtd_medicamentos_diabetes=baixo;usou_insulina=nao;3;0.3779947654519831;0.7055618188650883;1.5113530939722672
+alterou_medicacao=sim + destino_alta=Domicílio;usou_insulina=sim;3;0.22156231125427825;0.8053421148920601;1.5105106429532749
+alterou_medicacao=sim + sexo=Male;usou_insulina=sim;3;0.17566941815985504;0.8048611751683423;1.5096085858549793
+alterou_medicacao=sim + qtd_procedimentos=nenhum;usou_insulina=sim;3;0.17379706059995972;0.8039206556155708;1.5078445345678348
+alterou_medicacao=nao + sexo=Female;usou_insulina=nao;3;0.20535534527884033;0.7030603804797353;1.5059948722799918
+qtd_grupos_diagnostico=alto + usou_insulina=nao;alterou_medicacao=nao;3;0.1533621904570163;0.8064260004234597;1.5052679233759203
+qtd_diagnosticos=baixo + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.15144956714314475;0.7291010419190695;1.504390850643688
+alterou_medicacao=sim + qtd_atendimentos_emergenciais=nenhum;usou_insulina=sim;3;0.3238675256694182;0.8018193146417446;1.5039032308079243
+usou_insulina=sim;alterou_medicacao=sim + qtd_atendimentos_emergenciais=nenhum;3;0.3238675256694182;0.6074503436296352;1.5039032308079243
+qtd_internacoes_anteriores=nenhum + usou_insulina=nao;alterou_medicacao=nao;3;0.2623615864707067;0.8051590979301824;1.5029031339418322
+sexo=Female + usou_insulina=sim;alterou_medicacao=sim;3;0.1997483390376485;0.697248673530342;1.5018361497941062
+usou_insulina=nao;alterou_medicacao=nao + qtd_atendimentos_ambulatoriais=nenhum;3;0.3177672639420173;0.6806753493186131;1.5017943187409444
+alterou_medicacao=nao + qtd_atendimentos_ambulatoriais=nenhum;usou_insulina=nao;3;0.3177672639420173;0.7010993892282065;1.5017943187409442
+alterou_medicacao=nao + origem_admissao=Pronto-socorro;usou_insulina=nao;3;0.20813368230320112;0.7006201077564297;1.500767670875533
+raca=Caucasian + usou_insulina=nao;alterou_medicacao=nao;3;0.2895409704046708;0.8035255335791708;1.499853936598174
+alterou_medicacao=nao + qtd_procedimentos=nenhum;usou_insulina=nao;3;0.17053553452788403;0.699954551088708;1.499342011065039
+alterou_medicacao=sim + resultado_hemoglobina_glicada=Sem exame;usou_insulina=sim;3;0.29543990336219045;0.7993735530437152;1.4993159270327518
+qtd_atendimentos_ambulatoriais=nenhum + usou_insulina=sim;alterou_medicacao=sim;3;0.3098651097241796;0.6957956600361663;1.4987064368602072
+alterou_medicacao=sim;qtd_atendimentos_ambulatoriais=nenhum + usou_insulina=sim;3;0.3098651097241796;0.6674327840416304;1.4987064368602072
+qtd_atendimentos_emergenciais=nenhum + usou_insulina=sim;alterou_medicacao=sim;3;0.3238675256694182;0.6957678250902879;1.4986464818835472
+alterou_medicacao=sim;qtd_atendimentos_emergenciais=nenhum + usou_insulina=sim;3;0.3238675256694182;0.6975932350390286;1.498646481883547
+grupo_diagnostico_principal=Circulatório + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.16204952687739077;0.8024125211843285;1.4977763971148288
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.36341856251258303;0.8023379855987198;1.4976372696237659
+alterou_medicacao=nao;qtd_internacoes_anteriores=nenhum + qtd_medicamentos_diabetes=baixo;3;0.36341856251258303;0.6783540022547914;1.4976372696237659
+sexo=Male + usou_insulina=nao;alterou_medicacao=nao;3;0.17263942017314274;0.8021140264721014;1.4972192294201154
+resultado_hemoglobina_glicada=Sem exame + usou_insulina=sim;alterou_medicacao=sim;3;0.29543990336219045;0.6946344465219758;1.4962052453923043
+alterou_medicacao=sim;resultado_hemoglobina_glicada=Sem exame + usou_insulina=sim;3;0.29543990336219045;0.6363616652211621;1.4962052453923043
+dias_internacao=baixo + tipo_admissao=Emergência;qtd_procedimentos=nenhum;3;0.17514596335816388;0.687490121700648;1.4951130429681556
+qtd_procedimentos=nenhum + usou_insulina=nao;alterou_medicacao=nao;3;0.17053553452788403;0.8009171709531013;1.494985189073301
+alterou_medicacao=sim + raca=Caucasian;usou_insulina=sim;3;0.275669418159855;0.7956592480678714;1.4923493260150733
+alterou_medicacao=nao + qtd_grupos_diagnostico=alto;usou_insulina=nao;3;0.1533621904570163;0.695662100456621;1.4901473404209231
+origem_admissao=Encaminhamento médico + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.156291524058788;0.7951856594110115;1.4842867983068373
+alterou_medicacao=nao + qtd_diagnosticos=medio;usou_insulina=nao;3;0.2078316891483793;0.6927490521088481;1.4839074270418529
+alterou_medicacao=sim + qtd_internacoes_anteriores=nenhum;usou_insulina=sim;3;0.23991342862895107;0.790743198407432;1.4831287162939788
+alterou_medicacao=nao + destino_alta=Domicílio;usou_insulina=nao;3;0.229303402456211;0.6923287338155736;1.483007081620646
+faixa_etaria=60 a 79 + usou_insulina=nao;alterou_medicacao=nao;3;0.1822528689349708;0.7925841614498972;1.4794308643072676
+qtd_diagnosticos=baixo + usou_insulina=nao;alterou_medicacao=nao;3;0.16978055164082947;0.791905343224716;1.47816378797338
+faixa_etaria=60 a 79 + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.2530400644252064;0.7915918752952291;1.477578671398498
+qtd_medicamentos=baixo + qtd_procedimentos=nenhum;dias_internacao=baixo;3;0.16437487416951882;0.7157133464825772;1.4767673453022996
+alterou_medicacao=sim + faixa_etaria=60 a 79;usou_insulina=sim;3;0.17628347090799276;0.787056179775281;1.4762132939142891
+alterou_medicacao=nao;qtd_medicamentos_diabetes=baixo + resultado_hemoglobina_glicada=Sem exame;3;0.4609522850815381;0.8604096204434423;1.4755566014372052
+qtd_medicamentos_diabetes=baixo + resultado_hemoglobina_glicada=Sem exame;alterou_medicacao=nao;3;0.4609522850815381;0.7905085799123018;1.4755566014372052
+destino_alta=Domicílio + usou_insulina=sim;alterou_medicacao=sim;3;0.22156231125427825;0.6849656116764696;1.4753790950550842
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos_laboratoriais=medio;alterou_medicacao=nao;3;0.18467888061203946;0.7904011029253372;1.475355985806144
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.48440708677269984;0.7896325954611838;1.473921496300526
+alterou_medicacao=nao;qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos_diabetes=baixo;3;0.48440708677269984;0.9041901540774144;1.4739214963005258
+alterou_medicacao=nao;destino_alta=Domicílio + qtd_medicamentos_diabetes=baixo;3;0.3312059593315885;0.6182262307403231;1.4732313134009092
+destino_alta=Domicílio + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.3312059593315885;0.7892628397342096;1.473231313400909
+tipo_admissao=Emergência + usou_insulina=sim;alterou_medicacao=sim;3;0.19511777733038052;0.6827644510197612;1.470637913363033
+alterou_medicacao=nao + tipo_admissao=Emergência;usou_insulina=nao;3;0.19798671230118783;0.685917555974053;1.4692739781452135
+dias_internacao=baixo + origem_admissao=Pronto-socorro;qtd_procedimentos=nenhum;3;0.1833299778538353;0.6754190772882361;1.4688616462228459
+alterou_medicacao=nao;qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos_diabetes=baixo;3;0.4532413931950876;0.8460165351371665;1.4668519521865104
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.4532413931950876;0.785845187189109;1.4668519521865104
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.19062814576202938;0.7100487439070116;1.4650792859013921
+destino_alta=Domicílio + qtd_medicamentos=baixo;qtd_diagnosticos=baixo;3;0.15607006241191868;0.6049869278495338;1.4635901276714485
+qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo + resultado_hemoglobina_glicada=Sem exame;3;0.20198308838332998;0.6050052766470677;1.4625303981632283
+qtd_grupos_diagnostico=baixo + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.3152808536339843;0.7818662938738828;1.4594249837172402
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos=algum;alterou_medicacao=nao;3;0.29209784578216225;0.7810556916368334;1.4579119204660471
+qtd_medicamentos_diabetes=baixo + raca=Caucasian;alterou_medicacao=nao;3;0.400664384940608;0.7809060409268379;1.45763258372176
+alterou_medicacao=nao;qtd_medicamentos_diabetes=baixo + raca=Caucasian;3;0.400664384940608;0.7478767380683953;1.45763258372176
+usou_insulina=nao;alterou_medicacao=nao + usou_metformina=nao;3;0.3358465874773505;0.7194022770398483;1.4574964248799487
+alterou_medicacao=nao + usou_metformina=nao;usou_insulina=nao;3;0.3358465874773505;0.6804193094446598;1.4574964248799487
+alterou_medicacao=sim + dias_internacao=baixo;usou_insulina=sim;3;0.15593919871149586;0.7766469467562418;1.4566895946447598
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos=alto;qtd_procedimentos=algum;3;0.15132876988121602;0.7847262097405647;1.4527254742853783
+qtd_medicamentos_diabetes=baixo + sexo=Female;alterou_medicacao=nao;3;0.2920877793436682;0.7762855155439028;1.449007950284316
+alterou_medicacao=nao;qtd_medicamentos_diabetes=baixo;2;0.5357358566539159;1.0;1.4469870216887828
+alterou_medicacao=nao + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.49358767867928327;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_atendimentos_emergenciais=nenhum;qtd_medicamentos_diabetes=baixo;3;0.48440708677269984;1.0;1.4469870216887828
+alterou_medicacao=nao + resultado_hemoglobina_glicada=Sem exame;qtd_medicamentos_diabetes=baixo;3;0.4609522850815381;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_atendimentos_ambulatoriais=nenhum;qtd_medicamentos_diabetes=baixo;3;0.4532413931950876;1.0;1.4469870216887828
+alterou_medicacao=nao + raca=Caucasian;qtd_medicamentos_diabetes=baixo;3;0.400664384940608;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_internacoes_anteriores=nenhum;qtd_medicamentos_diabetes=baixo;3;0.36341856251258303;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_grupos_diagnostico=baixo;qtd_medicamentos_diabetes=baixo;3;0.3152808536339843;1.0;1.4469870216887828
+alterou_medicacao=nao + sexo=Female;qtd_medicamentos_diabetes=baixo;3;0.2920877793436682;1.0;1.4469870216887828
+alterou_medicacao=nao + destino_alta=Domicílio;qtd_medicamentos_diabetes=baixo;3;0.3312059593315885;1.0;1.4469870216887828
+alterou_medicacao=nao + origem_admissao=Pronto-socorro;qtd_medicamentos_diabetes=baixo;3;0.2970706663982283;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_procedimentos=algum;qtd_medicamentos_diabetes=baixo;3;0.29209784578216225;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_diagnosticos=medio;qtd_medicamentos_diabetes=baixo;3;0.30001006643849404;1.0;1.4469870216887828
+alterou_medicacao=nao + dias_internacao=baixo;qtd_medicamentos_diabetes=baixo;3;0.28386349909402053;1.0;1.4469870216887828
+alterou_medicacao=nao + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.3779947654519831;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_procedimentos=nenhum;qtd_medicamentos_diabetes=baixo;3;0.24363801087175357;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_diagnosticos=baixo;qtd_medicamentos_diabetes=baixo;3;0.23515200322126031;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_medicamentos=baixo;qtd_medicamentos_diabetes=baixo;3;0.24871149587276023;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_procedimentos_laboratoriais=medio;qtd_medicamentos_diabetes=baixo;3;0.18467888061203946;1.0;1.4469870216887828
+alterou_medicacao=nao + origem_admissao=Encaminhamento médico;qtd_medicamentos_diabetes=baixo;3;0.156291524058788;1.0;1.4469870216887828
+alterou_medicacao=nao + usou_insulina=sim;qtd_medicamentos_diabetes=baixo;3;0.15774109120193275;1.0;1.4469870216887828
+alterou_medicacao=nao + tipo_admissao=Emergência;qtd_medicamentos_diabetes=baixo;3;0.28864505737869944;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_procedimentos_laboratoriais=alto;qtd_medicamentos_diabetes=baixo;3;0.16058989329575196;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_medicamentos=medio;qtd_medicamentos_diabetes=baixo;3;0.16529092007247836;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_procedimentos_laboratoriais=baixo;qtd_medicamentos_diabetes=baixo;3;0.19046708274612442;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_internacoes_anteriores=algum;qtd_medicamentos_diabetes=baixo;3;0.1723172941413328;1.0;1.4469870216887828
+alterou_medicacao=nao + sexo=Male;qtd_medicamentos_diabetes=baixo;3;0.24364807731024762;1.0;1.4469870216887828
+alterou_medicacao=nao + qtd_grupos_diagnostico=alto;qtd_medicamentos_diabetes=baixo;3;0.22045500301993154;1.0;1.4469870216887828
+alterou_medicacao=nao + grupo_diagnostico_principal=Circulatório;qtd_medicamentos_diabetes=baixo;3;0.16204952687739077;1.0;1.4469870216887828
+alterou_medicacao=nao + faixa_etaria=60 a 79;qtd_medicamentos_diabetes=baixo;3;0.2530400644252064;1.0;1.4469870216887828
+qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;2;0.5357358566539159;0.7752028316315384;1.4469870216887828
+qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao + resultado_hemoglobina_glicada=Sem exame;3;0.4609522850815381;0.6669919741307736;1.4469870216887828
+qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao + usou_metformina=nao;3;0.49358767867928327;0.714214965114416;1.4469870216887826
+qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao + qtd_atendimentos_emergenciais=nenhum;3;0.48440708677269984;0.7009307677741686;1.4469870216887826
+qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao + qtd_atendimentos_ambulatoriais=nenhum;3;0.4532413931950876;0.6558344136454343;1.4469870216887826
+qtd_medicamentos_diabetes=baixo + tipo_admissao=Emergência;alterou_medicacao=nao;3;0.28864505737869944;0.7748263841975843;1.4462843481057501
+qtd_medicamentos=baixo;dias_internacao=baixo + qtd_atendimentos_emergenciais=nenhum;3;0.23118582645460037;0.6224691692641279;1.444667132553757
+qtd_medicamentos_diabetes=baixo + sexo=Male;alterou_medicacao=nao;3;0.24364807731024762;0.7739088729016786;1.4445717293132798
+alterou_medicacao=nao + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.17320314072881016;0.6964018294410491;1.4369209208988227
+qtd_medicamentos=baixo + resultado_hemoglobina_glicada=Sem exame;dias_internacao=baixo;3;0.21531105294946648;0.6958035133376708;1.4356863851898267
+qtd_medicamentos_diabetes=alto;qtd_atendimentos_emergenciais=nenhum + usou_insulina=sim;3;0.206291524058788;0.6678072147815036;1.434656878449743
+qtd_medicamentos=baixo + raca=Caucasian;dias_internacao=baixo;3;0.1848701429434266;0.6950384135033871;1.4341077162203026
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos=nenhum;alterou_medicacao=nao;3;0.24363801087175357;0.7683004253698178;1.434103048783121
+qtd_medicamentos=baixo + qtd_medicamentos_diabetes=baixo;dias_internacao=baixo;3;0.20201328769881216;0.6934586544110024;1.4308481198294523
+qtd_medicamentos=medio + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.16529092007247836;0.7662513416398339;1.430278246495699
+qtd_medicamentos_diabetes=alto;qtd_atendimentos_ambulatoriais=nenhum + usou_insulina=sim;3;0.1967384739279243;0.6368820673249258;1.4301054377951656
+origem_admissao=Pronto-socorro + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.15501308637004227;0.6929307474238401;1.4297588627912405
+qtd_grupos_diagnostico=alto + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.22045500301993154;0.7658681587690155;1.4295630006034197
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos_diabetes=alto;usou_insulina=sim;3;0.1967384739279243;0.760585305105853;1.4265641607358854
+qtd_medicamentos_diabetes=baixo + usou_metformina=nao;alterou_medicacao=nao;3;0.49358767867928327;0.7636706278131669;1.425461107984968
+alterou_medicacao=nao;qtd_medicamentos_diabetes=baixo + usou_metformina=nao;3;0.49358767867928327;0.9213265689590379;1.4254611079849677
+qtd_medicamentos=baixo;dias_internacao=baixo;2;0.25639218844372863;0.6903374440981163;1.42440796960654
+qtd_medicamentos=baixo + usou_metformina=nao;dias_internacao=baixo;3;0.21186833098449767;0.6901334557497458;1.4239870701875532
+dias_internacao=baixo + usou_insulina=sim;alterou_medicacao=sim;3;0.15593919871149586;0.6598372875580355;1.4212540361234876
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.23118582645460037;0.6870288380997965;1.4175811564406229
+origem_admissao=Pronto-socorro + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.2970706663982283;0.7568863811233649;1.4127976907327144
+qtd_medicamentos_diabetes=alto;usou_insulina=sim;2;0.23253472921280452;0.7527617557923552;1.4118902050527256
+alterou_medicacao=sim + qtd_medicamentos_diabetes=alto;usou_insulina=sim;3;0.23253472921280452;0.7527617557923552;1.4118902050527256
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=baixo;dias_internacao=baixo;3;0.22076706261324744;0.6840824729405159;1.4115017730171533
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos_diabetes=alto;usou_insulina=sim;3;0.206291524058788;0.7505218824391138;1.4076890680745706
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=alto;qtd_procedimentos=algum;3;0.20396617676665996;0.7572314821735556;1.4018258220890591
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=alto;qtd_procedimentos=algum;3;0.18815180189249045;0.7561084142394823;1.3997467410325966
+dias_internacao=baixo + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.16437487416951882;0.6411071849234393;1.394242162707031
+qtd_medicamentos=alto + resultado_hemoglobina_glicada=Sem exame;qtd_procedimentos=algum;3;0.190396617676666;0.7527061445399554;1.3934482845753744
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos_diabetes=alto;usou_insulina=sim;3;0.15883833299778538;0.7426809752423986;1.3929825557091586
+qtd_medicamentos=baixo + usou_metformina=nao;alterou_medicacao=nao;3;0.2290920072478357;0.7462373348198184;1.392920271345373
+qtd_diagnosticos=medio + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.30001006643849404;0.7443306693306693;1.3893613057367282
+qtd_internacoes_anteriores=nenhum + qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;3;0.15628145762029394;0.6732437120555074;1.389137612537005
+qtd_medicamentos_diabetes=alto + resultado_hemoglobina_glicada=Sem exame;usou_insulina=sim;3;0.18319911415341253;0.7403986981285597;1.3887018856599034
+qtd_medicamentos=alto + usou_metformina=nao;qtd_procedimentos=algum;3;0.17825649285282866;0.749322951929587;1.3871851446056758
+qtd_medicamentos=baixo + qtd_medicamentos_diabetes=baixo;usou_insulina=nao;3;0.1886450573786994;0.6475690244998099;1.3871292671599775
+qtd_medicamentos_diabetes=alto + raca=Caucasian;usou_insulina=sim;3;0.17302194483591704;0.7392370220635671;1.3865230302053235
+qtd_medicamentos=alto;qtd_procedimentos=algum;2;0.2301791826051943;0.7459628747594037;1.380964797126389
+origem_admissao=Encaminhamento médico;qtd_procedimentos=algum + resultado_hemoglobina_glicada=Sem exame;3;0.1847996778739682;0.629409949600576;1.3720777790941676
+qtd_medicamentos=alto + raca=Caucasian;qtd_procedimentos=algum;3;0.17736057982685727;0.7398278395968928;1.3696073048499902
+usou_insulina=sim + usou_metformina=nao;alterou_medicacao=sim;3;0.27543789007449165;0.6358523889198736;1.3695918541912455
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;3;0.1556774713106503;0.6634491634491635;1.368928027771106
+grupo_diagnostico_principal=Circulatório;qtd_atendimentos_emergenciais=nenhum + qtd_grupos_diagnostico=baixo;3;0.21351922689752365;0.7146563342318059;1.3683999969658949
+grupo_diagnostico_principal=Circulatório;qtd_grupos_diagnostico=baixo + usou_metformina=nao;3;0.1914233944030602;0.6407008086253368;1.365234198387837
+qtd_medicamentos=alto;qtd_atendimentos_emergenciais=nenhum + qtd_procedimentos=algum;3;0.20396617676665996;0.6610119727269762;1.3630782034022049
+usou_insulina=nao + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.3457116972015301;0.9418072123954477;1.3627828132691038
+destino_alta=Domicílio + qtd_diagnosticos=baixo;dias_internacao=baixo;3;0.19036641836118381;0.6603233353119872;1.3624783493590777
+origem_admissao=Encaminhamento médico;qtd_atendimentos_emergenciais=nenhum + qtd_procedimentos=algum;3;0.1934769478558486;0.6589638975554565;1.3588548508149427
+qtd_internacoes_anteriores=algum + qtd_medicamentos_diabetes=baixo;alterou_medicacao=nao;3;0.1723172941413328;0.7235913260345774;1.3506494236804758
+grupo_diagnostico_principal=Circulatório;qtd_atendimentos_ambulatoriais=nenhum + qtd_grupos_diagnostico=baixo;3;0.19838936984095026;0.6640161725067385;1.350435380109311
+origem_admissao=Encaminhamento médico + resultado_hemoglobina_glicada=Sem exame;qtd_procedimentos=algum;3;0.1847996778739682;0.7276546831027786;1.3470717321598558
+qtd_medicamentos=alto;qtd_atendimentos_ambulatoriais=nenhum + qtd_procedimentos=algum;3;0.18815180189249045;0.6097608716928197;1.3464699800823505
+grupo_diagnostico_principal=Circulatório + qtd_internacoes_anteriores=nenhum;qtd_grupos_diagnostico=baixo;3;0.16070062411918662;0.7872183046501305;1.3461564454227526
+destino_alta=Domicílio + qtd_procedimentos=nenhum;dias_internacao=baixo;3;0.1861083148781961;0.6522720858029919;1.3458658013016764
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos_laboratoriais=alto;alterou_medicacao=nao;3;0.16058989329575196;0.7208114946683535;1.3454606140615226
+qtd_medicamentos=alto;qtd_procedimentos=algum + resultado_hemoglobina_glicada=Sem exame;3;0.190396617676666;0.61703585293446;1.3451029543671111
+qtd_medicamentos=baixo;qtd_procedimentos=nenhum;2;0.22966579424199718;0.6183764737769345;1.3448087503010284
+origem_admissao=Encaminhamento médico + qtd_internacoes_anteriores=nenhum;qtd_procedimentos=algum;3;0.1502818602778337;0.7252015933158457;1.3425304463203462
+qtd_procedimentos_laboratoriais=baixo + usou_metformina=nao;dias_internacao=baixo;3;0.17055566740487216;0.649854249769868;1.340876958607097
+grupo_diagnostico_principal=Circulatório + resultado_hemoglobina_glicada=Sem exame;qtd_grupos_diagnostico=baixo;3;0.1929132273001812;0.7838036809815951;1.3403173819343408
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.1987920273807127;0.615989269783836;1.3396171995955748
+grupo_diagnostico_principal=Circulatório + qtd_atendimentos_emergenciais=nenhum;qtd_grupos_diagnostico=baixo;3;0.21351922689752365;0.7832428640005908;1.339358375532658
+qtd_diagnosticos=medio + qtd_medicamentos=alto;qtd_procedimentos=algum;3;0.16084155425810348;0.7219084624768445;1.3364340333286693
+qtd_atendimentos_emergenciais=nenhum + qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;3;0.1926514998993356;0.6476042230644288;1.336234365338464
+grupo_diagnostico_principal=Circulatório + raca=Caucasian;qtd_grupos_diagnostico=baixo;3;0.1774511777733038;0.7813483444882762;1.3361187155331167
+grupo_diagnostico_principal=Circulatório + usou_metformina=nao;qtd_grupos_diagnostico=baixo;3;0.1914233944030602;0.78126540673788;1.3359768905950975
+grupo_diagnostico_principal=Circulatório + qtd_atendimentos_ambulatoriais=nenhum;qtd_grupos_diagnostico=baixo;3;0.19838936984095026;0.7809478522745283;1.3354338671604435
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.20655325145963357;0.6138267320808902;1.334914239911461
+qtd_medicamentos=baixo + raca=Caucasian;qtd_procedimentos=nenhum;3;0.16295550634185624;0.6126480717556674;1.3323509588258937
+destino_alta=Domicílio + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.1579625528488021;0.6123229406485348;1.33164388283512
+grupo_diagnostico_principal=Circulatório;qtd_grupos_diagnostico=baixo;2;0.23260519428226292;0.7785377358490565;1.331312527830294
+grupo_diagnostico_principal=Circulatório;qtd_grupos_diagnostico=baixo + resultado_hemoglobina_glicada=Sem exame;3;0.1929132273001812;0.6456873315363881;1.3312008034788478
+grupo_diagnostico_principal=Circulatório + qtd_medicamentos_diabetes=baixo;qtd_grupos_diagnostico=baixo;3;0.15712703845379505;0.7780380819459675;1.3304581113131084
+qtd_procedimentos_laboratoriais=baixo + raca=Caucasian;dias_internacao=baixo;3;0.16610630159049727;0.6446710423503672;1.3301821860439396
+qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;2;0.21521038856452587;0.6446253580581939;1.3300879233461622
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos=baixo;qtd_procedimentos=nenhum;3;0.16400241594523857;0.6108736407949006;1.3284920308361703
+qtd_atendimentos_ambulatoriais=nenhum + qtd_procedimentos_laboratoriais=baixo;dias_internacao=baixo;3;0.17546808938997382;0.6435665497507845;1.327903230911682
+qtd_procedimentos_laboratoriais=baixo + resultado_hemoglobina_glicada=Sem exame;dias_internacao=baixo;3;0.20198308838332998;0.642326653434919;1.3253448904813554
+origem_admissao=Encaminhamento médico + qtd_atendimentos_emergenciais=nenhum;qtd_procedimentos=algum;3;0.1934769478558486;0.712696529219816;1.3193804292260023
+origem_admissao=Encaminhamento médico + raca=Caucasian;qtd_procedimentos=algum;3;0.1625528488020938;0.7110837113038884;1.316394697842535
+qtd_medicamentos=baixo + qtd_medicamentos_diabetes=baixo;qtd_procedimentos=nenhum;3;0.17628347090799276;0.605134939009641;1.3160118400406693
+destino_alta=Domicílio + usou_insulina=nao;dias_internacao=baixo;3;0.18037044493658144;0.6376739385743265;1.315744709896637
+origem_admissao=Encaminhamento médico + qtd_atendimentos_ambulatoriais=nenhum;qtd_procedimentos=algum;3;0.1698510167102879;0.7103822835971708;1.3150961788364537
+qtd_medicamentos=baixo + usou_metformina=nao;qtd_procedimentos=nenhum;3;0.1854640628145762;0.6041249959012361;1.3138154752255697
+origem_admissao=Encaminhamento médico + usou_metformina=nao;qtd_procedimentos=algum;3;0.16024763438695389;0.7078257003112495;1.3103633005147037
+qtd_diagnosticos=baixo + qtd_medicamentos_diabetes=baixo;usou_insulina=nao;3;0.1757096839138313;0.6116406195248442;1.3101686032343889
+origem_admissao=Encaminhamento médico;qtd_procedimentos=algum;2;0.2072679685927119;0.7059347893166935;1.306862748937223
+qtd_medicamentos=alto;alterou_medicacao=sim;2;0.18683309844976848;0.6054872280037843;1.3041869303967026
+alterou_medicacao=nao + destino_alta=Domicílio;dias_internacao=baixo;3;0.20856653915844575;0.6297185581423622;1.299329973327703
+qtd_medicamentos=baixo + raca=Caucasian;usou_insulina=nao;3;0.16064022548822227;0.6039435340423116;1.293681013277627
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=alto;alterou_medicacao=sim;3;0.16164686933762834;0.6001195904028702;1.2926253276370583
+qtd_diagnosticos=medio + qtd_procedimentos_laboratoriais=alto;origem_admissao=Pronto-socorro;3;0.1613750754982887;0.7261732197861931;1.2916854256832906
+qtd_medicamentos=baixo + resultado_hemoglobina_glicada=Sem exame;usou_insulina=nao;3;0.1858969196698208;0.6007482108002602;1.2868364512010058
+qtd_medicamentos=alto + usou_insulina=sim;qtd_diagnosticos=medio;3;0.15204348701429435;0.7531664505834248;1.286266593332372
+dias_internacao=baixo + qtd_diagnosticos=baixo;destino_alta=Domicílio;3;0.19036641836118381;0.7789356619161381;1.2846903415916648
+qtd_medicamentos=baixo + resultado_hemoglobina_glicada=Sem exame;alterou_medicacao=nao;3;0.2128649083954097;0.6878985035783994;1.2840255044246185
+qtd_diagnosticos=medio + qtd_medicamentos=alto;usou_insulina=sim;3;0.15204348701429435;0.6824199159625898;1.2799560919062698
+qtd_medicamentos=baixo + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.27051540165089594;0.8811686395383153;1.2750395853311034
+qtd_diagnosticos=medio + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.17409905375478155;0.6720941981113745;1.274911448383279
+dias_internacao=baixo + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.17514596335816388;0.672087453646477;1.2748986546476164
+qtd_medicamentos=baixo;alterou_medicacao=nao + qtd_atendimentos_emergenciais=nenhum;3;0.22854841956915642;0.615367936034693;1.2703528764091851
+qtd_diagnosticos=baixo + qtd_internacoes_anteriores=nenhum;dias_internacao=baixo;3;0.1863901751560298;0.6153539381854437;1.2696907304879421
+qtd_medicamentos=alto + usou_metformina=nao;qtd_diagnosticos=medio;3;0.17684719146366015;0.7433987813134733;1.2695852519543467
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=baixo;alterou_medicacao=nao;3;0.22854841956915642;0.6791910972837142;1.2677723337873763
+alterou_medicacao=nao + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.16274411113348097;0.6679750444159814;1.2670977278978708
+qtd_medicamentos=baixo + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.1886450573786994;0.8746791131855309;1.2656493249217171
+qtd_medicamentos=baixo + raca=Caucasian;alterou_medicacao=nao;3;0.18017918260519428;0.6774022631798055;1.2644333112416737
+qtd_diagnosticos=medio + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.18399436279444334;0.7102941747950104;1.2634404692045613
+dias_internacao=alto + usou_metformina=nao;qtd_procedimentos=algum;3;0.15416750553654118;0.6823954016842668;1.2632854252308952
+dias_internacao=alto + raca=Caucasian;qtd_diagnosticos=medio;3;0.1534427219649688;0.7395565474746495;1.2630234394535085
+qtd_diagnosticos=baixo + qtd_medicamentos_diabetes=baixo;dias_internacao=baixo;3;0.17571975035232534;0.6116756605228117;1.2621011551840506
+dias_internacao=baixo + qtd_medicamentos=baixo;alterou_medicacao=nao;3;0.17320314072881016;0.6755398508048684;1.2609569481201734
+qtd_medicamentos=alto + raca=Caucasian;qtd_diagnosticos=medio;3;0.17695792228709484;0.7381482259080412;1.260618291185958
+destino_alta=Domicílio + qtd_internacoes_anteriores=nenhum;dias_internacao=baixo;3;0.2591906583450775;0.6101421800947866;1.258937047889004
+dias_internacao=baixo + qtd_medicamentos=baixo;destino_alta=Domicílio;3;0.1956814978860479;0.7632116215155084;1.2587568482094336
+qtd_internacoes_anteriores=nenhum + qtd_medicamentos=baixo;alterou_medicacao=nao;3;0.1807127038453795;0.6731158605174352;1.2564323484367157
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=baixo;alterou_medicacao=nao;3;0.21711294543990337;0.6727595994884432;1.255767354625741
+destino_alta=Domicílio + qtd_medicamentos_diabetes=baixo;dias_internacao=baixo;3;0.25510368431648883;0.6079113392664379;1.2543340418055444
+qtd_diagnosticos=baixo + usou_metformina=nao;alterou_medicacao=nao;3;0.21373062210589894;0.6713675889328062;1.2531690395450013
+dias_internacao=baixo + qtd_internacoes_anteriores=nenhum;destino_alta=Domicílio;3;0.2591906583450775;0.75952802359882;1.2526815291590314
+usou_insulina=nao;qtd_medicamentos_diabetes=baixo + resultado_hemoglobina_glicada=Sem exame;3;0.3409905375478156;0.730420907365879;1.2526328926168975
+dias_internacao=baixo + sexo=Male;destino_alta=Domicílio;3;0.17636400241594524;0.7592961775158187;1.2522991478685985
+dias_internacao=alto + resultado_hemoglobina_glicada=Sem exame;qtd_procedimentos=algum;3;0.15061405274813772;0.6760041566891068;1.2514536241496779
+dias_internacao=baixo + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.1833299778538353;0.7034919653893695;1.2513409941587876
+qtd_diagnosticos=baixo + resultado_hemoglobina_glicada=Sem exame;dias_internacao=baixo;3;0.20822428024964768;0.6060650454145913;1.250524490839869
+qtd_medicamentos=baixo;alterou_medicacao=nao;2;0.24871149587276023;0.6696571351131589;1.2499763209722135
+qtd_medicamentos=baixo;alterou_medicacao=nao + qtd_medicamentos_diabetes=baixo;3;0.24871149587276023;0.6696571351131589;1.2499763209722135
+qtd_medicamentos=baixo;alterou_medicacao=nao + usou_metformina=nao;3;0.2290920072478357;0.6168315489903781;1.249689924677343
+qtd_medicamentos_diabetes=baixo + usou_insulina=sim;usou_metformina=nao;3;0.3006241191866318;1.0;1.2496069034051598
+alterou_medicacao=nao + usou_insulina=sim;usou_metformina=nao;3;0.15774109120193275;1.0;1.2496069034051598
+usou_insulina=nao;qtd_medicamentos_diabetes=baixo + raca=Caucasian;3;0.2993054157439098;0.6411290322580645;1.2495783331930415
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos_laboratoriais=alto;origem_admissao=Pronto-socorro;3;0.15648278639017515;0.7023766491957346;1.2493571180902499
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.2087276021743507;0.6582121770046346;1.2485783128117856
+dias_internacao=baixo + usou_metformina=nao;alterou_medicacao=nao;3;0.2593215220455003;0.6686132523553687;1.2480278182822684
+dias_internacao=baixo + qtd_procedimentos=algum;destino_alta=Domicílio;3;0.169538957116972;0.756705755492654;1.2480267922473145
+dias_internacao=alto + qtd_atendimentos_ambulatoriais=nenhum;qtd_procedimentos=algum;3;0.15965371451580432;0.6740617960814315;1.2478578264051992
+destino_alta=Domicílio + resultado_hemoglobina_glicada=Sem exame;dias_internacao=baixo;3;0.3012683712502517;0.6046182751166691;1.247539296917435
+dias_internacao=baixo;destino_alta=Domicílio + resultado_hemoglobina_glicada=Sem exame;3;0.3012683712502517;0.6216221829888877;1.2475392969174348
+dias_internacao=alto + qtd_atendimentos_emergenciais=nenhum;qtd_procedimentos=algum;3;0.167384739279243;0.6731166255110715;1.2461080780878075
+dias_internacao=alto;qtd_procedimentos=algum;2;0.18799073887658546;0.6726820834233845;1.245303631450756
+qtd_medicamentos=alto + usou_metformina=nao;usou_insulina=sim;3;0.15792228709482586;0.6638456330399459;1.2451179137940531
+qtd_procedimentos_laboratoriais=alto + usou_metformina=nao;origem_admissao=Pronto-socorro;3;0.18673243406482787;0.6988133358447919;1.243018850859863
+dias_internacao=alto + usou_metformina=nao;qtd_diagnosticos=medio;3;0.16432454197704852;0.7273537405872654;1.2421833411831067
+qtd_atendimentos_ambulatoriais=nenhum + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.25;0.6534838438059152;1.2396090252569194
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=alto;usou_insulina=sim;3;0.16444533923897725;0.6608414239482201;1.2394831782912201
+qtd_diagnosticos=baixo + qtd_medicamentos=baixo;destino_alta=Domicílio;3;0.15607006241191868;0.7513448025199904;1.2391850292591289
+destino_alta=Transferência para outra instituição;qtd_diagnosticos=medio;2;0.15134890275820415;0.7249276759884281;1.2380400792994506
+qtd_internacoes_anteriores=nenhum + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.1937588081336823;0.6526515665265156;1.2380302587168754
+destino_alta=Domicílio + qtd_medicamentos=baixo;alterou_medicacao=nao;3;0.17101872357559894;0.6629336246927069;1.2374262735244927
+usou_insulina=nao;qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos_diabetes=baixo;3;0.3542681699214818;0.7588623425909954;1.2370224497955316
+qtd_atendimentos_emergenciais=nenhum + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.2630259714113147;0.6520513076462368;1.2368916133891645
+qtd_procedimentos=nenhum + usou_metformina=nao;tipo_admissao=Emergência;3;0.235927118985303;0.65164321859534;1.236117499575342
+destino_alta=Domicílio + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.1856653915844574;0.6507197290431838;1.234365710308577
+qtd_procedimentos_laboratoriais=alto;origem_admissao=Pronto-socorro;2;0.2254278236359976;0.6933341589522896;1.2332727286620908
+qtd_medicamentos=alto;qtd_diagnosticos=medio;2;0.22280048318904772;0.7220500440413663;1.2331256253450236
+qtd_procedimentos=nenhum;tipo_admissao=Emergência;2;0.2986208979263137;0.6494231484927429;1.2319061958652842
+qtd_diagnosticos=medio + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.21436480773102476;0.8506771062197899;1.230918732347806
+faixa_etaria=40 a 59 + qtd_atendimentos_ambulatoriais=nenhum;destino_alta=Domicílio;3;0.1693879605395611;0.7461422490244768;1.2306045128518317
+qtd_procedimentos=nenhum + sexo=Female;tipo_admissao=Emergência;3;0.16598550432856854;0.648636953699697;1.2304148442881837
+dias_internacao=alto;qtd_atendimentos_emergenciais=nenhum + qtd_diagnosticos=medio;3;0.17412925307026375;0.6230819105251784;1.229724579639433
+qtd_atendimentos_ambulatoriais=nenhum + qtd_procedimentos_laboratoriais=alto;origem_admissao=Pronto-socorro;3;0.18753774914435273;0.6909212283044058;1.2289807122861995
+qtd_procedimentos_laboratoriais=baixo + usou_metformina=nao;alterou_medicacao=nao;3;0.1727803503120596;0.6583307763117521;1.2288346358288134
+alterou_medicacao=sim + qtd_medicamentos_diabetes=baixo;usou_metformina=nao;3;0.1527481377088786;0.9832177800816433;1.2286357255407176
+qtd_procedimentos_laboratoriais=alto + raca=Caucasian;origem_admissao=Pronto-socorro;3;0.1702335413730622;0.6901040603958376;1.227527169454994
+dias_internacao=baixo + qtd_grupos_diagnostico=baixo;destino_alta=Domicílio;3;0.20775115764042681;0.7441139354606093;1.2272592367621353
+qtd_medicamentos=alto;usou_insulina=sim;2;0.2018723575598953;0.6542263399993475;1.227075836710505
+dias_internacao=baixo + qtd_atendimentos_ambulatoriais=nenhum;destino_alta=Domicílio;3;0.2997181397221663;0.7439594213038155;1.2270043981989813
+dias_internacao=alto + resultado_hemoglobina_glicada=Sem exame;qtd_diagnosticos=medio;3;0.16004630561707267;0.7183391316134279;1.2267880851065522
+faixa_etaria=40 a 59;destino_alta=Domicílio + qtd_atendimentos_ambulatoriais=nenhum;3;0.1693879605395611;0.6310046124423445;1.2264287178889575
+tipo_admissao=Emergência + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.2045701630763036;0.8474562135112594;1.2262581424003105
+origem_admissao=Pronto-socorro + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.21484799677873967;0.846709247431269;1.2251772921769224
+qtd_procedimentos=nenhum + usou_insulina=sim;tipo_admissao=Emergência;3;0.1594221864304409;0.6456965792799771;1.2248371782098746
+qtd_atendimentos_ambulatoriais=nenhum + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.2632574994966781;0.6881380907272918;1.2240301878822728
+destino_alta=Domicílio + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.19629555063418563;0.6879762912785775;1.2237423860409304
+dias_internacao=baixo + usou_insulina=sim;destino_alta=Domicílio;3;0.17527682705858666;0.741662052221323;1.223215371690567
+qtd_procedimentos_laboratoriais=alto + resultado_hemoglobina_glicada=Sem exame;origem_admissao=Pronto-socorro;3;0.16010670424803705;0.6873676476943689;1.2226597572331794
+origem_admissao=Pronto-socorro + qtd_procedimentos_laboratoriais=alto;qtd_diagnosticos=medio;3;0.1613750754982887;0.7158613914441367;1.2225565710710449
+qtd_procedimentos=nenhum + resultado_hemoglobina_glicada=Sem exame;tipo_admissao=Emergência;3;0.2394705053352124;0.6440599956681828;1.2217327038835433
+faixa_etaria=40 a 59 + usou_metformina=nao;destino_alta=Domicílio;3;0.15053352124018524;0.7402603831493492;1.2209036137278582
+faixa_etaria=40 a 59 + qtd_atendimentos_emergenciais=nenhum;destino_alta=Domicílio;3;0.17248842359573183;0.7400449166450721;1.2205482471032254
+dias_internacao=alto;qtd_diagnosticos=medio;2;0.1996376082142138;0.7143577552049565;1.2199886432756908
+sexo=Female + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.21211999194684922;0.8430486097219445;1.2198803969204255
+qtd_medicamentos=alto;qtd_atendimentos_emergenciais=nenhum + qtd_diagnosticos=medio;3;0.19061807932353533;0.6177535640883437;1.2192084685607354
+usou_insulina=nao;qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos_diabetes=baixo;3;0.32815582846788804;0.702928238744178;1.218760646423713
+faixa_etaria=40 a 59;destino_alta=Domicílio;2;0.19830883833299778;0.7387407657404282;1.2183973248215922
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=alto;usou_insulina=sim;3;0.1749345681497886;0.6494506315868153;1.2181184529460432
+qtd_procedimentos=algum + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.213740688544393;0.8417776720583571;1.218041366615839
+dias_internacao=baixo + qtd_atendimentos_emergenciais=nenhum;destino_alta=Domicílio;3;0.31816992148177975;0.7384295493306544;1.2178840388914067
+resultado_hemoglobina_glicada=Sem exame + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.3409905375478156;0.8414855297478575;1.2176186404840599
+qtd_atendimentos_ambulatoriais=nenhum + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.32815582846788804;0.8412428066372479;1.217267423293144
+qtd_procedimentos_laboratoriais=alto + raca=Caucasian;qtd_diagnosticos=medio;3;0.17555868733642038;0.7116914915323403;1.2154351665661995
+faixa_etaria=40 a 59 + resultado_hemoglobina_glicada=Sem exame;destino_alta=Domicílio;3;0.1566035836521039;0.7367050243879338;1.215039798158742
+qtd_grupos_diagnostico=baixo + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.23222266961948862;0.8393610828118179;1.214544593339344
+qtd_procedimentos_laboratoriais=alto + usou_metformina=nao;tipo_admissao=Emergência;3;0.17088785987517616;0.639517799962328;1.2131165049601418
+dias_internacao=baixo + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.20811354942621302;0.838089832982001;1.212705111334275
+dias_internacao=baixo;destino_alta=Domicílio + qtd_atendimentos_emergenciais=nenhum;3;0.31816992148177975;0.6564960016616471;1.2125822807405318
+qtd_atendimentos_emergenciais=nenhum + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.3542681699214818;0.8378288299012022;1.2123274432637383
+alterou_medicacao=nao + dias_internacao=baixo;destino_alta=Domicílio;3;0.20856653915844575;0.734742366750594;1.2118028076936513
+dias_internacao=baixo + origem_admissao=Pronto-socorro;destino_alta=Domicílio;3;0.19933561505939199;0.7343865895267764;1.2112160280845725
+qtd_grupos_diagnostico=baixo + qtd_procedimentos=nenhum;tipo_admissao=Emergência;3;0.1705154016508959;0.6381479807112719;1.2105180622860423
+dias_internacao=baixo;destino_alta=Domicílio;2;0.3556472719951681;0.7338249039360265;1.2102896459856036
+usou_insulina=nao;qtd_medicamentos_diabetes=baixo;2;0.3904670827461244;0.836402449542867;1.2102634893972355
+qtd_medicamentos_diabetes=baixo + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.21560297966579425;0.6798933401053902;1.2093647830910588
+qtd_medicamentos=alto + resultado_hemoglobina_glicada=Sem exame;qtd_diagnosticos=medio;3;0.17904167505536542;0.707815982171283;1.2088165257339991
+qtd_procedimentos=nenhum + usou_insulina=sim;origem_admissao=Pronto-socorro;3;0.16777733038051137;0.6795368369551923;1.2087306507507662
+qtd_atendimentos_emergenciais=nenhum + qtd_medicamentos=alto;qtd_diagnosticos=medio;3;0.19061807932353533;0.7076762089842291;1.2085778194280932
+qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;2;0.31226092208576606;0.6790866700234244;1.2079299133384718
+qtd_procedimentos=nenhum + usou_metformina=nao;origem_admissao=Pronto-socorro;3;0.24583249446345884;0.6790023911471946;1.2077800017290201
+qtd_atendimentos_emergenciais=nenhum + qtd_procedimentos_laboratoriais=alto;origem_admissao=Pronto-socorro;3;0.19463458828266558;0.6786353585342739;1.2071271400371504
+dias_internacao=baixo + qtd_medicamentos_diabetes=baixo;destino_alta=Domicílio;3;0.25510368431648883;0.7313708513708514;1.2062422030678108
+destino_alta=Domicílio + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.23570565733843366;0.8333036762874123;1.2057796047134361
+qtd_medicamentos=baixo + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.15566740487215622;0.6777996931843085;1.2056406947595117
+qtd_atendimentos_ambulatoriais=nenhum + qtd_medicamentos=alto;qtd_diagnosticos=medio;3;0.17561908596738474;0.7057443365695792;1.2052785448153969
+dias_internacao=baixo + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.3229615462049527;0.832697448675024;1.2049024012261211
+dias_internacao=baixo + usou_metformina=nao;destino_alta=Domicílio;3;0.2831588483994363;0.7300734511666537;1.2041024146449624
+dias_internacao=baixo + tipo_admissao=Emergência;destino_alta=Domicílio;3;0.18598751761626736;0.7300458353089933;1.2040568681032573
+qtd_grupos_diagnostico=alto + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.15824441312663579;0.8320982426423883;1.2040353578735794
+qtd_procedimentos_laboratoriais=baixo;qtd_internacoes_anteriores=nenhum + resultado_hemoglobina_glicada=Sem exame;3;0.21704248037044493;0.6501130710085934;1.2039265602966587
+qtd_internacoes_anteriores=nenhum + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.27081739480571776;0.8311090515909794;1.20260401126022
+origem_admissao=Pronto-socorro + qtd_procedimentos=algum;qtd_diagnosticos=medio;3;0.175991544191665;0.704164652811342;1.2025807421654298
+dias_internacao=baixo;destino_alta=Domicílio + qtd_atendimentos_ambulatoriais=nenhum;3;0.2997181397221663;0.6184235123065739;1.2019759291059664
+raca=Caucasian + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.2993054157439098;0.8306235333556822;1.2019014726749517
+faixa_etaria=40 a 59 + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.16889470505335213;0.8305529429236177;1.201799329235899
+alterou_medicacao=nao + qtd_procedimentos=nenhum;origem_admissao=Pronto-socorro;3;0.16459633581638816;0.6755774077593687;1.2016877898369804
+qtd_procedimentos=nenhum + sexo=Female;origem_admissao=Pronto-socorro;3;0.17287094825850613;0.6755438417056764;1.2016280839965958
+qtd_diagnosticos=baixo + usou_metformina=nao;qtd_medicamentos_diabetes=baixo;3;0.2643648077310248;0.8304189723320158;1.2016054755285632
+dias_internacao=baixo + resultado_hemoglobina_glicada=Sem exame;destino_alta=Domicílio;3;0.3012683712502517;0.7282815009490436;1.2011469701201687
+qtd_procedimentos=nenhum + usou_insulina=nao;qtd_medicamentos_diabetes=baixo;3;0.17672639420173142;0.8299924357034795;1.2009882825627962
+qtd_procedimentos_laboratoriais=alto;tipo_admissao=Emergência;2;0.20578820213408497;0.6329298120684851;1.2006195942424585
+qtd_medicamentos=alto + raca=Caucasian;usou_insulina=sim;3;0.15345278840346285;0.640100776821331;1.2005817379622201

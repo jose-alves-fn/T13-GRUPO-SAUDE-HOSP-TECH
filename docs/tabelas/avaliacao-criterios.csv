@@ -1,0 +1,9 @@
+critério;meta;obtido;atende;crítico
+Perfis operáveis;3 a 8;3;True;True
+Menor perfil;≥ 5% dos atendimentos;7.4%;True;True
+Perfis distinguem a utilização;ε² ≥ 0.06 em ≥ 2 de 4 medidas;0 de 4;False;True
+Perfis distinguem a reinternação;razão ≥ 1.25 e p < 0,05;"1.11× (p = 1.5e-129; V = 0.06)";False;True
+Atendimento novo classificável;acurácia ≥ 85%;97.3%;True;True
+Estabilidade dos perfis;ARI médio ≥ 0.6;0.688;True;False
+Separação dos perfis;silhueta ≥ 0.25;0.127;False;False
+Cobertura dos atendimentos;100% com perfil;100.0%;True;False
