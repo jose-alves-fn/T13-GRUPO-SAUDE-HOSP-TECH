@@ -1,25 +1,58 @@
 # Entendimento de negócio
+
+**CRISP-DM — Fase 1**. Compreender os objetivos e requisitos do projeto sob a perspectiva do negócio, definindo o problema, os resultados esperados e os critérios que orientarão o desenvolvimento da solução antes da modelagem.
+
+## A situação-problema
+
+!!! quote "Cenário institucional hipotético — Gestão Assistencial"
+
+Atendemos pessoas com diabetes e dispomos de registros históricos de seus atendimentos hospitalares. Esses registros contêm informações demográficas, clínicas e assistenciais, como diagnósticos, medicamentos, procedimentos, duração das internações e ocorrência de reinternações.
+
+Entretanto, essas informações estão organizadas como registros individuais e não temos uma visão sistematizada dos diferentes perfis de atendimentos presentes nessa população.
+
+Sabemos que existem diferenças entre os atendimentos, mas não sabemos **quais perfis podem ser identificados**, **o que caracteriza cada grupo** e **como eles se distinguem nos padrões de utilização dos serviços hospitalares**.
+
+Precisamos compreender melhor essa heterogeneidade e dispor de informações que possam apoiar discussões sobre a organização do cuidado e o planejamento assistencial.
+
+A análise também deverá permitir investigar se os grupos apresentam diferenças na ocorrência histórica de reinternação. Essa informação, porém, não deverá determinar a formação dos grupos: queremos descobrir os perfis a partir das características dos atendimentos e, posteriormente, comparar os agrupamentos.
+
+Os resultados deverão ser apresentados em linguagem compreensível para gestores e profissionais de saúde, por meio de uma aplicação que permita explorar os perfis identificados e consultar a qual grupo um atendimento concluído mais se aproxima.
+
+
+### Por que este é um problema não supervisionado
+
+Não existe uma variável-alvo que informe previamente a qual perfil cada atendimento pertence. A classificação que se busca produzir é justamente o resultado da análise. Isso muda alguns aspectos importantes do projeto:
+
+1. **Não há acurácia de classificação para validar a segmentação**. A qualidade dos agrupamentos deverá ser examinada por meio de métricas próprias de aprendizado não supervisionado, análise da distribuição dos registros e interpretação das características de cada grupo.
+
+2. **A reinternação precisa ser reservada**. A variável situacao_reinternacao está disponível na base, mas será utilizada somente depois da formação dos grupos, para caracterizar e comparar a ocorrência histórica de reinternação. Incorporá-la aos atributos de entrada alteraria a finalidade da análise.
+
+3. **A interpretação dos grupos é parte central da avaliação**. Uma boa métrica de separação não é suficiente se os agrupamentos não apresentarem características compreensíveis ou relevantes para a questão de negócio.
+
+4. **A atribuição de novos atendimentos é uma funcionalidade complementar**. A aplicação deverá reutilizar o pré-processador e o modelo ajustados durante o desenvolvimento, mas a capacidade de atribuir um novo registro não substitui a avaliação da qualidade da segmentação.
+
+O projeto não pretende prever reinternações, diagnosticar condições clínicas ou recomendar tratamentos. Seu propósito é identificar e compreender perfis de atendimentos a partir dos dados históricos disponíveis.
+
 ## Marcos negociais
 ???+ abstract "Fase 1: Preparação do ambiente"
-    - [ ] Criar repositório gitlab
-    - [ ] Instalar ferramentas do projeto
+    - [x] Criar repositório gitlab
+    - [x] Instalar ferramentas do projeto
     
-
 ???+ abstract "Fase 2: Entendimento de negócio"
-    - [ ] Elaborar projeto inicial
-    - [ ] Produzir relatório mineração dos dados
+    - [x] Elaborar projeto inicial
+    - [x] Produzir relatório mineração dos dados
 
 ???+ abstract "Fase 3: Entendimento dos dados"    
-    - [ ] Gerar conjunto de dados
-    - [ ] Produzir relatório qualidade dos dados
-    - [ ] Realizar descrição dos dados
-    - [ ] Realizar análise exploratória
-    - [ ] Produzir relatório do entendimento dos dados
+    - [x] Gerar conjunto de dados
+    - [x] Produzir relatório qualidade dos dados
+    - [x] Realizar descrição dos dados
+    - [x] Realizar análise exploratória
+    - [x] Produzir relatório do entendimento dos dados
 
 ???+ abstract "Fase 4: Preparação dos dados"
-    - [ ] Gerar script de limpeza dos dados
-    - [ ] Gerar conjunto de dados processado
-    - [ ] Produzir relatório preparação dos dados
+    - [x] Gerar script de limpeza dos dados
+    - [x] Gerar conjunto de dados processado
+    - [x] Produzir relatório preparação dos dados
 
 ???+ abstract "Fase 5: Modelagem"
     - [ ] Gerar desenho do experimento da modelagem
@@ -35,104 +68,213 @@
     - [ ] Desenvolver script da implementação
     - [ ] Produzir relatório de monitoramento e manutenção dos modelos
     - [ ] Produzir relatório final contendo todas as fases anteriores
+  
+
+## 1.1 · Determinar os objetivos de negócio
+
+O que a organização quer realizar
+
+Ampliar a compreensão sobre a heterogeneidade dos atendimentos hospitalares de pessoas com diabetes, identificando perfis com características demográficas, clínicas e assistenciais semelhantes.
+
+A segmentação é o meio; o resultado esperado é produzir conhecimento sobre os diferentes perfis e seus padrões históricos de utilização dos serviços hospitalares, oferecendo subsídios para discussões sobre planejamento e organização do cuidado.
+
+A solução deverá permitir que gestores e profissionais de saúde:
+
+- reconheçam os diferentes perfis presentes nos registros;
+- compreendam quais características distinguem os grupos;
+- comparem padrões de utilização dos serviços hospitalares;
+- investiguem diferenças na distribuição histórica de reinternação;
+- consultem os agrupamentos por meio de uma aplicação interativa.
+
+### Critérios de sucesso do negócio
+
+| Critério | Métrica ou evidência esperada | Meta |
+|:---|:---|:---|
+| **Perfis de atendimentos identificados** | Existência de agrupamentos selecionados e caracterizados | Todos os grupos selecionados devem possuir descrição compreensível |
+| **Características dos grupos compreendidas** | Comparação de atributos demográficos, clínicos e assistenciais | Apresentar as características que distinguem os agrupamentos |
+| **Padrões de utilização hospitalar compreendidos** | Comparação de indicadores de utilização entre os grupos | Apresentar diferenças observadas nos indicadores analisados |
+| **Reinternações históricas contextualizadas** | Distribuição de `situacao_reinternacao` por agrupamento | Apresentar e comparar a ocorrência histórica de reinternação |
+| **Resultados disponibilizados aos usuários** | Aplicação interativa funcional | Permitir consultar e comparar os perfis identificados |
+| **Resultados interpretáveis** | Coerência entre as características dos grupos e sua descrição | Produzir agrupamentos compreensíveis para a finalidade analítica |
+
+Os critérios de negócio serão considerados em conjunto. A existência de grupos matematicamente separados não será suficiente se eles não puderem ser interpretados ou se não ampliarem a compreensão dos atendimentos.
 
 ## Avaliar a situação
+
 A avaliação da situação de um projeto de ciência de dados é crucial para garantir o sucesso do projeto e maximizar o retorno sobre o investimento. Aqui estão algumas razões pelas quais é importante avaliar a situação de um projeto de ciência de dados:
 
-- Recursos
-- Requisitos do projeto
-- Riscos
-- Análise custo-benefício
-
-Em resumo, a avaliação da situação de um projeto de ciência de dados é uma etapa crítica no processo de tomada de decisão e pode ajudar a maximizar o sucesso e o retorno sobre o investimento. Por isso, é importante dedicar tempo e esforços adequados para avaliar a situação do projeto antes de iniciá-lo.
-
 ### Recursos
-Os recursos de um projeto de ciência de dados incluem uma combinação de recursos humanos, tecnológicos e financeiros. Recursos humanos incluem equipes de especialistas em ciência de dados, tecnologia da informação e negócios, que trabalham juntos para garantir o sucesso do projeto. Recursos tecnológicos incluem softwares de análise de dados, armazenamento de dados, infraestrutura de computação em nuvem e ferramentas de visualização de dados. Recursos financeiros incluem orçamentos para compra de tecnologia, contratação de equipes e gastos operacionais. É importante alocar adequadamente estes recursos para garantir o sucesso do projeto e maximizar o retorno sobre o investimento.
 
 #### Equipe técnica
-Um time técnico é responsável por garantir a eficiência e a qualidade de projetos de tecnologia da informação. Composto por profissionais como analistas de negócios, analistas de requisitos, arquitetos de dados, engenheiros de dados, analistas de business intelligence e cientistas de dados, o time trabalha em conjunto para compreender as necessidades dos negócios, coletar e armazenar dados relevantes, e transformá-los em insights valiosos para a tomada de decisões. Eles são essenciais para garantir a eficiência e a eficácia dos projetos de tecnologia da informação e ajudam a garantir que as soluções sejam alinhadas às estratégias de negócios. Abaixo segue o time com os repectivos nomes e funções:
 
-|Nome|Cargo/ Função|E-mail|
-|:---|:------------|:-----|
-|Membro da equipe 1|Analista de Negócios|membro1@exemplo.com|
-|Membro da equipe 2|Analista de Requisitos|membro2@exemplo.com|
-|Membro da equipe 3|Arquiteto de Dados|membro3@exemplo.com|
-|Membro da equipe 4|Engenheiro de Dados|membro4@exemplo.com|
-|Membro da equipe 5|Analista de Business Intelligence|membro5@exemplo.com|
-|Membro da equipe 6|Analista de Business Intelligence|membro6@exemplo.com|
-|Membro da equipe 7|Cientista de Dados|membro7@exemplo.com|
+| Nome               | Cargo / Função        | Responsabilidade
+| :----------------- | :-------------------- | :--------------------
+| José Alves Fereira Neto | Analista de Negócios  |  Conduzir a compreensão do problema (base, EDA, agenda), documentar o projeto e garantir o bom fluxo do desenvolvimento.
+| João Pedro Rabelo Sobral | Engenheiro de Dados   | Ajuste e preparação dos dados e implementação
+| Filipe Lima Pioner  | Cientista de Dados    | Modelagem e avaliação
 
-#### Esecialistas de negócio
-Especialistas de negócios são indivíduos altamente qualificados que têm um conhecimento profundo da indústria e das operações de negócios da área. Eles trabalham em colaboração com equipes de tecnologia de dados para identificar oportunidades de melhoria em processos e tomar decisões informadas com base em dados. Eles também ajudam a definir objetivos e métricas claras para o projeto de dados, garantindo que ele esteja alinhado à estratégia de negócios geral da área. A presença de especialistas de negócios é crucial em projetos de dados, pois eles ajudam a garantir que os resultados sejam valiosos e relevantes para a empresa. Abaixo segue o time de especialistas para esse projeto:
+#### Especialistas de negócio
 
-<span style="color:red">**Adicione um texto**</span>
+| Papel | Contribuição esperada |
+|:---|:---|
+| **Direção Hospitalar** | Reconhecer a relevância da análise e discutir seus possíveis subsídios ao planejamento hospitalar. |
+| **Gestão Assistencial** | Contribuir para a interpretação dos padrões de utilização dos serviços e dos perfis identificados. |
+| **Equipe Multiprofissional de Saúde** | Interpretar as características clínicas e assistenciais dos agrupamentos, considerando o contexto do cuidado. |
+| **Gestão da Informação / Tecnologia** | Apoiar a disponibilização e a utilização da aplicação analítica.|
 
-|Nome    |Cargo/ Função|E-mail|
-|:-------|:------------|:-----|
-|Especialista de negócio 1| Função 1| email@exemplo.com|
-|Especialista de negócio 2| Função 2| email@exemplo.com|
-|Especialista de negócio 3| Função 3| email@exemplo.com|
+Os especialistas acima representam os papéis esperados no cenário hipotético. Não há participação formal de um hospital parceiro ou validação institucional dos resultados.
 
 #### Equipe de infraestrutura
-A equipe de infraestrutura é responsável por fornecer a base tecnológica necessária para o sucesso de um projeto de ciência de dados. Eles gerenciam os recursos de computação, armazenamento e rede para suportar a coleta, processamento e análise de grandes quantidades de dados. Além disso, eles também fornecem segurança e backup dos dados, garantindo que eles estejam protegidos contra possíveis falhas ou ameaças. A equipe de infraestrutura é uma parte crucial do projeto de ciência de dados, pois sem uma infraestrutura robusta e confiável, a equipe de ciência de dados não poderá realizar suas tarefas e entregar resultados significativos.
 
-|Nome    |Cargo/ Função|E-mail|
-|:-------|:------------|:-----|
-|Membro da infraestrutura 1| Líder infraestrutura| infra1@exemplo.com|
-|Membro da infraestrutura 2| Infraestrutura | infra2@exemplo.com|
-|Membro da infraestrutura 3| Devops | infra3@exemplo.com|
+O desenvolvimento utiliza um ambiente computacional local, com Python e ferramentas de ciência de dados. A base original contém 101.766 registros e 50 variáveis, enquanto a base tratada contém 99.340 atendimentos e 26 colunas.
+
+A preparação para modelagem produziu uma matriz com 99.340 registros e 51 features. Esse volume permite desenvolver as etapas iniciais em ambiente local, sem que o projeto dependa de infraestrutura distribuída ou de processamento em nuvem.
+
+A infraestrutura disponível é utilizada para:
+
+- leitura, limpeza e transformação dos dados;
+- análise exploratória e visualização;
+- execução de algoritmos de agrupamento;
+- avaliação e caracterização dos resultados;
+- persistência dos artefatos necessários à aplicação.
 
 #### Recursos financeiros
-<span style="color:red">**Adicione um texto**</span>
+
+O projeto possui finalidade acadêmica e utiliza uma base pública, ferramentas de desenvolvimento e bibliotecas de código aberto. Não foi estabelecido orçamento institucional nem estimativa financeira de retorno.
+
+A análise de custo-benefício, portanto, não será apresentada como economia ou retorno financeiro comprovado. O valor esperado está relacionado à produção de conhecimento analítico, à demonstração de uma aplicação prática de aprendizado não supervisionado e à possibilidade de apoiar discussões sobre a organização dos serviços.
 
 ### Requisitos do projeto
-A análise de requisitos é uma etapa iterativa e pode exigir várias revisões para garantir que todos os requisitos sejam cobertos e validados pelos stakeholders. Além disso, é importante manter uma comunicação clara e frequente com todas as partes interessadas para garantir que todos os requisitos sejam identificados e considerados no projeto.
 
 #### Necessidades de negócio
-<span style="color:red">**Adicione um texto**</span>
+
+- Agrupamentos interpretáveis: os grupos devem apresentar características que permitam compreender as diferenças entre os perfis de atendimentos.
+- Caracterização multidimensional: a interpretação deve considerar conjuntamente aspectos demográficos, clínicos e assistenciais.
+- Separação entre modelagem e caracterização: a situação de reinternação não deve participar da formação dos agrupamentos.
+- Consulta dos resultados: a aplicação deve permitir explorar as características dos grupos e comparar seus indicadores.
+- Atribuição de novos atendimentos: a solução deve possibilitar a aplicação do pré-processador e do modelo treinados a um atendimento concluído, desde que essa funcionalidade seja validada na etapa de implementação.
+- Transparência das limitações: os resultados devem ser apresentados considerando a origem, o período e as limitações dos dados.
 
 #### Requisitos funcionais
-<span style="color:red">**Adicione um texto**</span>
+
+| # | Requisito |
+|:---|:---|
+| **RF1** | Identificar agrupamentos de atendimentos a partir de atributos demográficos, clínicos e assistenciais. |
+| **RF2** | Atribuir cada registro analisado a um agrupamento, conforme a solução de modelagem selecionada. |
+| **RF3** | Caracterizar os agrupamentos por meio de indicadores e distribuições das variáveis utilizadas. |
+| **RF4** | Comparar os padrões de utilização dos serviços hospitalares entre os grupos. |
+| **RF5** | Apresentar a distribuição histórica da situação de reinternação por agrupamento, sem utilizar essa variável na formação dos grupos. |
+| **RF6** | Permitir que o usuário informe os atributos de um atendimento concluído e consulte o perfil atribuído pelo modelo, caso a solução selecionada permita essa operação. |
+| **RF7** | Disponibilizar os resultados em uma aplicação interativa. |
 
 #### Requisitos técnicos
-No que tange ao campo ciência de dados dentro de projetos que envolvem essa área, almeja-se extrair insights significativos sobre os dados do projeto, para os interessados das áreas de negócio, utilizando-se uma abordagem multidisciplinar que combina princípios e práticas das áreas de matemática, estatística, inteligência artificial e engenharia da computação.
 
-|Ferramenta            | Descrição                            |
-|:---------------------|:--------------------------------     |
-|:simple-github: Gitlab|Gerenciar o controle de versões.      |
-|:simple-uv: uv|Para gerenciamento de libs do projeto.|
-|:simple-python: uv python|Controle de versões do python.        |
-|:simple-jupyter:Jupyter notebook|Ambiente para escrever os scripts necessários.|
-|:fontawesome-solid-list-check: Python|Realizar as atividades de ETL, análise exploratória dos dados e construção de modelos preditivos, bem como atividades relacionadas.|
-|:material-bookshelf: Bibliotecas|Pandas, numpy Scrapy, Selenium, requests, scikit-learn, Matplotlib, Seaborn, Plotly, Folium.|
+| Ferramenta | Uso no projeto |
+|:---|:---|
+| **Git / GitHub** | Controle de versão e organização do código e dos documentos do projeto. |
+| **uv** | Gerenciamento do ambiente Python e das dependências. |
+| **Python** | Linguagem utilizada no processamento, análise e modelagem dos dados. |
+| **Jupyter Notebook** | Desenvolvimento das etapas de compreensão, preparação, modelagem e avaliação. |
+| **pandas e NumPy** | Manipulação, transformação e análise dos dados. |
+| **scikit-learn** | Pré-processamento, codificação, escalonamento e algoritmos de aprendizado de máquina. |
+| **Matplotlib e Seaborn** | Visualização e análise exploratória dos dados. |
+| **Joblib** | Persistência e recuperação do pré-processador e de outros artefatos de modelagem. |
+| **Streamlit** | Desenvolvimento previsto da aplicação interativa. |
+| **MkDocs Material** | Documentação técnica e apresentação do projeto. |
+
+**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
+
+As ferramentas e bibliotecas específicas da modelagem serão detalhadas após a definição dos algoritmos efetivamente utilizados.
+
+**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
 
 #### Requisitos de dados
-<span style="color:red">**Adicione um texto**</span>
 
-### Riscos
-Os projetos de ciência de dados apresentam alguns riscos que devem ser considerados e gerenciados para garantir o sucesso do projeto. Alguns dos riscos mais comuns incluem:
+| Requisito | Situação |
+|:---|:---|
+| **Base com informações demográficas, clínicas e assistenciais** | Atendido — a base original possui 50 variáveis com essas informações. |
+| **Volume suficiente para investigação de agrupamentos** | Atendido — 101.766 atendimentos na origem e 99.340 após a preparação. |
+| **Identificação da unidade de análise** | Atendido — cada registro representa um atendimento hospitalar. |
+| **Identificadores preservados para verificações** | Atendido — identificadores mantidos na base tratada, mas excluídos dos atributos de entrada. |
+| **Variável externa para caracterização dos grupos** | Atendido — `situacao_reinternacao` e `reinternacao_30d` permanecem reservadas à caracterização. |
+| **Tratamento dos valores ausentes** | Atendido — marcadores de ausência padronizados e decisões documentadas. |
+| **Representação adequada das variáveis** | Atendido na preparação inicial — 22 atributos transformados em 51 *features*. A adequação da representação deverá ser considerada na avaliação da modelagem. |
+| **Compatibilidade com a aplicação** | Preparada inicialmente — pré-processador e descrição dos atributos persistidos e testados com um atendimento de exemplo. |
 
-- Qualidade dos dados: A qualidade dos dados é uma preocupação crítica na ciência de dados, pois dados ruins podem levar a resultados errados ou imprecisos.
-- Complexidade do projeto: Projetos de ciência de dados podem ser complexos e exigir recursos avançados, o que pode levar a problemas de escalabilidade e desafios técnicos.
-- Segurança dos dados: É importante proteger os dados sensíveis e garantir a privacidade dos indivíduos, o que pode ser desafiador em projetos de ciência de dados.
-- Falha de adesão ao projeto: O fracasso na adesão ao projeto pode resultar em baixa qualidade dos dados, atrasos no cronograma e custos excessivos.
-- Inconsistência de dados: Diferentes fontes de dados podem fornecer informações inconsistentes, o que pode levar a resultados imprecisos ou equivocados.
+### Riscos e contingências
 
-É importante identificar e gerenciar estes riscos com antecedência para garantir o sucesso do projeto de ciência de dados.
+| Risco | Probabilidade | Impacto | Contingência ou tratamento |
+|:---|:---|:---|:---|
+| **A base não representar a realidade atual dos hospitais** | Alta | Alto | Declarar o período histórico e limitar as conclusões ao contexto dos dados analisados. |
+| **Os dados não representarem adequadamente outras populações** | Alta | Alto | Considerar a origem norte-americana e evitar generalizações para o contexto brasileiro. |
+| **A ausência de exames influenciar a formação dos grupos** | Alta | Alto | Examinar a representação de *Sem exame* e suas consequências na modelagem e interpretação. |
+| **As escalas e transformações influenciarem as distâncias** | Média | Alto | Documentar o pré-processamento e avaliar os agrupamentos considerando a representação adotada. |
+| **A reinternação ser incorporada indevidamente à modelagem** | Baixa | Eliminatório para a finalidade definida | Manter as variáveis de reinternação fora dos atributos de entrada e utilizá-las somente na caracterização posterior. |
+| **Atendimentos de um mesmo paciente aparecerem em diferentes grupos** | Alta | Médio | Preservar o identificador do paciente para verificar a distribuição dos atendimentos entre os agrupamentos. |
+| **A atribuição de novos atendimentos gerar categorias ou valores não previstos** | Média | Alto | Validar os valores de entrada e reutilizar o pré-processador persistido, com tratamento explícito de categorias desconhecidas. |
+| **O modelo não produzir grupos interpretáveis** | Média | Alto | Comparar algoritmos e configurações, considerando métricas, distribuição e interpretação dos grupos. |
+| **O resultado ser interpretado como recomendação clínica** | Média | Alto | Explicitar que a segmentação é exploratória e não substitui avaliação profissional ou protocolos assistenciais. |
 
 ### Análise custo-benefício
-<span style="color:red">**Adicione um texto**</span>
+
+Como o projeto é acadêmico e não está vinculado a uma instituição hospitalar real, não há dados para estimar retorno financeiro, redução de custos ou impacto assistencial efetivo.
+
+Como o projeto é acadêmico e não está vinculado a uma instituição hospitalar real, não há dados para estimar retorno financeiro, redução de custos ou impacto assistencial efetivo.
+
+| Item | Consideração |
+|:---|:---|
+| **Custo — dados** | Utilização de uma base pública, sem aquisição de dados. |
+| **Custo — infraestrutura** | Desenvolvimento em ambiente computacional local, com ferramentas de código aberto. |
+| **Custo — esforço técnico** | Desenvolvimento individual das etapas de preparação, modelagem, avaliação, documentação e aplicação. |
+| **Benefício — conhecimento** | Identificação de possíveis perfis de atendimentos e compreensão de suas características. |
+| **Benefício — análise assistencial** | Comparação de padrões históricos de utilização dos serviços e reinternação. |
+| **Benefício — disponibilização** | Organização dos resultados em uma aplicação interativa para consulta e exploração. |
+| **Risco de não realizar a análise** | Permanecer com uma visão agregada dos registros, sem investigar possíveis diferenças entre os perfis de atendimentos. |
+
+O benefício esperado é analítico e informacional. Qualquer afirmação sobre economia, melhoria de indicadores assistenciais ou impacto sobre a qualidade do cuidado exigiria validação em um contexto institucional real.
 
 ## Mineração de dados
-<span style="color:red">**Adicione um texto**</span>
 
-Após as transformações, os dados são armazenados no Data Warehouse corporativo para que outros profissionais envolvidos no projeto possam consumir os dados e atuar nas respectivas especialidades:
+A tarefa principal é o agrupamento (clustering), com o objetivo de identificar perfis de atendimentos hospitalares a partir de características demográficas, clínicas e assistenciais.
 
-- Business intelligence
-- Analytics
-- Ciência de dados
-- Governança dos dados
+As metas técnicas deverão orientar a comparação dos algoritmos e a seleção da solução final, sem antecipar resultados.
 
-Todo processo da coleta de dados é influenciado por questões éticas, como a privacidade e a segurança dos dados. A área de governança de dados tem o foco em garantir que sejam cumpridas as leis e regulamentos aplicáveis, incluindo a proteção de dados pessoais, e que os dados coletados sejam usados ​​de maneira responsável e respeitosa.
+| Meta técnica | Critério de avaliação |
+|:---|:---|
+| **Identificação de agrupamentos** | Comparar diferentes algoritmos e quantidades de grupos, considerando qualidade e interpretabilidade. |
+| **Qualidade da separação** | Utilizar métricas apropriadas à tarefa, como *Silhouette Score*, considerando as características e limitações de cada representação. |
+| **Coerência dos grupos** | Verificar se os agrupamentos apresentam características demográficas, clínicas e assistenciais compreensíveis. |
+| **Distribuição dos registros** | Investigar grupos excessivamente pequenos ou concentrados, sem estabelecer proporções arbitrárias antes dos resultados. |
+| **Caracterização externa** | Comparar os grupos quanto à utilização hospitalar e à situação histórica de reinternação, sem utilizar essa informação na formação dos agrupamentos. |
+| **Atribuição de novos atendimentos** | Verificar a possibilidade de aplicar o pré-processador e o modelo treinados a novos registros. |
+| **Reprodutibilidade** | Preservar os artefatos e as configurações necessários para reproduzir o processamento e a aplicação do modelo. |
 
-Em resumo, essa é uma etapa crítica no processo de mineração de dados e requer planejamento cuidadoso e atenção aos detalhes para garantir resultados precisos e confiáveis. Os especialistas do negócio devem selecionar cuidadosamente as fontes de dados e garantir que as práticas de coleta de dados sejam éticas e adequadas às leis e regulamentos aplicáveis.
+!!! warning "O que não é meta de mineração"
+
+**Prever a reinternação de pacientes.** Embora a base contenha a situação de reinternação, o projeto não utiliza essa informação como variável-alvo para treinamento de um classificador.
+
+Também não pretende produzir diagnósticos, estimar risco clínico individual ou recomendar tratamentos. A proposta é identificar padrões e perfis nos atendimentos históricos.
+
+## Produzir o plano do projeto
+
+O projeto está organizado segundo as seis fases do CRISP-DM. A preparação do ambiente e a documentação são atividades de suporte ao desenvolvimento.
+
+```mermaid
+flowchart LR
+    A["1 · Entendimento<br/>de negócio"] --> B["2 · Entendimento<br/>dos dados"]
+    B --> C["3 · Preparação<br/>dos dados"]
+    C --> D["4 · Modelagem"]
+    D --> E["5 · Avaliação"]
+    E --> F["6 · Implementação"]
+    E -.->|"iterar"| B
+    D -.->|"iterar"| C
+```
+
+| Fase | Entregável | Notebook / artefato | Situação |
+|:---|:---|:---|:---|
+| **1 · Entendimento de negócio** | Canvas, objetivos, critérios de sucesso e plano do projeto | Documentação do projeto | Concluída |
+| **2 · Entendimento dos dados** | Dicionário, escalas e análise exploratória | Notebooks 00 e 01 | Concluída |
+| **3 · Preparação dos dados** | Base tratada, matriz pré-processada e artefatos de transformação | Notebooks 02 e 03 | Concluída |
+| **4 · Modelagem** | Algoritmos de agrupamento e comparação de configurações | Notebook 04 — a desenvolver | Pendente |
+| **5 · Avaliação** | Caracterização dos grupos, critérios de sucesso e limitações | Notebook 05 — a desenvolver | Pendente |
+| **6 · Implementação** | Aplicação interativa para consulta e atribuição de atendimentos | Aplicação Streamlit — a desenvolver | Pendente |

@@ -115,3 +115,20 @@ No que tange ao campo ciência de dados dentro de projetos que envolvem essa ár
 |:simple-jupyter:Jupyter notebook|Ambiente para escrever os scripts necessários.|
 |:fontawesome-solid-list-check: Python|Realizar as atividades de ETL, análise exploratória dos dados e construção de modelos preditivos, bem como atividades relacionadas.|
 |:material-bookshelf: Bibliotecas|Pandas, numpy Scrapy, Selenium, requests, scikit-learn, Matplotlib, Seaborn, Plotly, Folium.|
+
+**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
+
+### Algoritmos implementados no projeto
+
+A ementa cobre técnicas que as bibliotecas não trazem prontas. Implementá-las é parte
+do material didático — a fórmula, em cada caso, cabe em poucas dezenas de linhas.
+
+| Implementação | Onde | Por quê |
+|:---|:---|:---|
+| **K-Means Manhattan** (centro = mediana) | notebooks `04-0` e `04-1` | O `scikit-learn` só traz o K-Means euclidiano |
+| **K-Medoids** | notebooks `04-0` e `04-1`; `src/model/particional.py` | Não é distribuído pelo `scikit-learn`; o centro é um imóvel real |
+| **K-Means Mahalanobis** (por branqueamento) | notebooks `04-0` e `04-1` | Euclidiana no espaço branqueado pelo PCA é Mahalanobis no original |
+| **Eclat** (representação vertical) | notebook `04-3`; `src/model/associacao.py` | O `mlxtend` traz Apriori e FP-Growth, mas não o Eclat |
+| **Dissimilaridade de Gower** | `src/model/distancias.py` | Medida natural para dados mistos; disponível, mas fora da cadeia atual |
+
+**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**

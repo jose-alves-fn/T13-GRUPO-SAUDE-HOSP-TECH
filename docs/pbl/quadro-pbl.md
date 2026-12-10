@@ -34,12 +34,33 @@
 
 **Socialização.** A análise exploratória evidenciou que a base apresenta limitações importantes relacionadas à ausência de informações, à concentração de registros em determinadas categorias e à heterogeneidade das variáveis. Também foram identificadas associações entre algumas características demográficas, clínicas e assistenciais. Essas evidências reforçam a necessidade de uma etapa criteriosa de preparação dos dados antes da modelagem. Permanecem em aberto decisões como a unidade de análise, o tratamento das variáveis com elevada ausência e a seleção das características que serão utilizadas no agrupamento.
 
-É a
-[lacuna 8](../avaliacao.md#lacunas-e-erros-identificados).
+---
+
+## Encontro 3 — Preparação para a modelagem
+
+| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+|:---|:---|:---|:---|
+| ✅ Foram selecionados 22 atributos: 10 numéricos, 3 binários, 3 ordinais e 6 nominais. | A combinação das diferentes famílias de atributos pode representar dimensões complementares dos atendimentos. | Como a composição dos atributos influencia a distância entre os registros? | Comparar os resultados dos algoritmos e interpretar a contribuição das variáveis na formação dos grupos. |
+| ✅ Seis variáveis numéricas receberam `log1p` antes do `MinMaxScaler`; as demais numéricas foram escalonadas. | A transformação pode reduzir a compressão provocada pela assimetria, preservando a ordenação dos valores. | A transformação adotada é adequada às distribuições e aos algoritmos escolhidos? | Avaliar os resultados da modelagem e a influência das transformações. |
+| ✅ As variáveis binárias foram mantidas em 0/1, as ordinais foram codificadas e as nominais receberam *One-Hot Encoding*. | A representação pode permitir o uso de algoritmos baseados em distância, mas diferentes variáveis podem exercer influências distintas. | A codificação das variáveis ordinais e nominais representa adequadamente suas relações? | Investigar a influência das representações na formação e interpretação dos agrupamentos. |
+| ✅ A matriz preparada contém 99.340 atendimentos e 51 *features*, sem valores ausentes e com valores entre 0 e 1. | A matriz está em condições de ser utilizada nas etapas de comparação de algoritmos. | Quais algoritmos e configurações são adequados a uma base com variáveis mistas e essa representação? | Aplicar e comparar alternativas de agrupamento no *notebook* de modelagem. |
+| ✅ O pré-processador foi persistido e reproduziu a matriz após ser carregado novamente. Um atendimento individual também foi transformado com sucesso. | O mesmo *pipeline* poderá ser reutilizado na aplicação para transformar novos atendimentos. | Como garantir que a aplicação utilize exatamente as mesmas transformações empregadas na modelagem? | Reutilizar o pré-processador salvo e validar as entradas do formulário. |
+
+**Próximos encontros — etapas ainda não realizadas**
+> no nosso caso nossos encontros seguiram essa ordem 4 e 5
+
+**Encontro 4 — Modelagem e comparação dos agrupamentos**
+
+O encontro deverá registrar os algoritmos e configurações efetivamente testados, os resultados obtidos, as métricas de avaliação, a distribuição dos registros entre os grupos e as justificativas para a seleção de uma solução.
+
+**Encontro 5 — Avaliação, interpretação e aplicação**
+
+O encontro deverá registrar a caracterização dos grupos, a comparação da distribuição histórica de reinternação, as limitações identificadas e os resultados da implementação da aplicação interativa.
+
+Nota: os encontros futuros permanecem como estrutura de planejamento. Não representam resultados já obtidos.
+
 
 **<span style="color: red;">Como o professor escreveu no documento dele: </span>**
-
----
 
 ## Encontro 3 — Clusterização particional e hierárquica
 
@@ -64,6 +85,8 @@ silhueta de 0,102 diz que eles são faixas de uma carteira contínua, e não gru
 isolados.
 
 ---
+
+
 
 ## Encontro 4 — Densidade, GMM e redução de dimensionalidade
 

@@ -1,0 +1,28 @@
+etapa;ajuste;motivo;evidencia;registros_afetados
+Atendimento;"raca: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";2.273 registros (2,23%);2273
+Atendimento;"peso: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";98.569 registros (96,86%);98569
+Atendimento;"codigo_fonte_pagadora: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";40.256 registros (39,56%);40256
+Atendimento;"especialidade_medica: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";49.949 registros (49,08%);49949
+Atendimento;"diagnostico_principal: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";21 registros (0,02%);21
+Atendimento;"diagnostico_secundario_1: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";358 registros (0,35%);358
+Atendimento;"diagnostico_secundario_2: ""?"" trocado por ausente (NaN)";"O ""?"" só marca que falta informação. Se ficasse como texto, o pandas ia tratar como uma categoria de verdade";1.423 registros (1,40%);1423
+Atendimento;"sexo: ""Unknown/Invalid"" trocado por ausente";Categoria inválida e com pouquíssimos registros, não representa um perfil;3 registros;3
+Coluna;peso: descartada;Ausência de 96,86% dos atendimentos, preencher seria inventar o dado;96,86% ausente;101766
+Coluna;especialidade_medica: descartada;Ausência de 49,08% e 73 categorias diferentes;49,08% ausente;101766
+Coluna;codigo_fonte_pagadora: descartada;Ausência de 39,56%, e é uma informação de pagamento;39,56% ausente;101766
+Coluna;examida: descartada;Tem um único valor em todos os registros;"100% dos registros = ""No""";101766
+Coluna;citogliptona: descartada;Tem um único valor em todos os registros;"100% dos registros = ""No""";101766
+Atendimento;Atendimentos com alta por óbito ou hospice removidos;Depois desses atendimentos não existe reinternação, e isso atrapalharia a comparação entre os perfis;2.423 atendimentos (2,38%), de 2.399 pacientes;2423
+Atendimento;Atendimentos sem sexo removidos;Sexo é um dado básico do paciente e são pouquíssimos registros;3 atendimentos;3
+Atendimento;id_tipo_admissao agrupado em tipo_admissao;8 códigos viraram 5 categorias com sentido para o hospital;Distribuição: {'Emergência': 52369, 'Eletiva': 18667, 'Urgência': 18132}...;99340
+Atendimento;id_origem_admissao agrupado em origem_admissao;17 códigos viraram 7 categorias com sentido para o hospital;Distribuição: {'Pronto-socorro': 55848, 'Encaminhamento médico': 29167, 'Não informado': 6859}...;99340
+Atendimento;id_destino_alta agrupado em destino_alta;21 códigos viraram 6 categorias com sentido para o hospital;Distribuição: {'Domicílio': 60232, 'Transferência para outra instituição': 20740, 'Domicílio com assistência': 13010}...;99340
+Atendimento;"Tipo/origem de nascimento tratados como ""Não informado""";Nascimento não combina com pacientes adultos de uma base de diabetes, parece erro de registro;14 registros, 13 deles em pessoas com 20 anos ou mais;14
+Atendimento;diagnostico_principal: código CID-9 agrupado em grupo clínico (grupo_diagnostico_1);Tem código demais para usar direto, o grupo mantém a informação clínica principal;715 códigos -> 9 grupos;99320
+Atendimento;diagnostico_secundario_1: código CID-9 agrupado em grupo clínico (grupo_diagnostico_2);Tem código demais para usar direto, o grupo mantém a informação clínica principal;747 códigos -> 9 grupos;98984
+Atendimento;diagnostico_secundario_2: código CID-9 agrupado em grupo clínico (grupo_diagnostico_3);Tem código demais para usar direto, o grupo mantém a informação clínica principal;786 códigos -> 9 grupos;97921
+Atendimento;"resultado_maximo_glicemia: ausente trocado por ""Sem exame""";A falta aqui quer dizer que o exame não foi pedido, não que o dado se perdeu. Preencher criaria resultados que não existem;94.188 registros (94,81%);94188
+Atendimento;"resultado_hemoglobina_glicada: ausente trocado por ""Sem exame""";A falta aqui quer dizer que o exame não foi pedido, não que o dado se perdeu. Preencher criaria resultados que não existem;82.506 registros (83,05%);82506
+Coluna;uso_medicacao_diabetes: não vai para o modelo;"É redundante com qtd_medicamentos_diabetes (vale ""Yes"" exatamente quando há algum medicamento em uso)";bate em 100,00% dos atendimentos;99340
+Atendimento;"tipo_admissao: categorias raras agrupadas em ""Outros""";Categorias com menos de 0,50% dos atendimentos dariam colunas quase vazias e grupos sem sentido;['Centro de trauma'] (18 atendimentos);18
+Atendimento;"origem_admissao: categorias raras agrupadas em ""Outros""";Categorias com menos de 0,50% dos atendimentos dariam colunas quase vazias e grupos sem sentido;['Encaminhamento de operadora (HMO)', 'Ordem judicial ou policial'] (200 atendimentos);200

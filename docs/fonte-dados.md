@@ -1,14 +1,14 @@
 # Fonte de dados
 
-Esta página descreve a origem dos dados utilizados no projeto, sua organização, as características do conjunto original, o grão de cada registro e os procedimentos de obtenção e utilização da base.
+Esta página descreve a origem dos dados utilizados no projeto, sua organização, o grão de cada registro, as principais dimensões representadas e o fluxo pelo qual a base original é transformada nos conjuntos utilizados nas etapas de análise e modelagem.
 
 ## Origem
 
-O projeto utiliza o conjunto de dados **Diabetes 130-US Hospitals for Years 1999–2008**, disponibilizado pelo **UCI Machine Learning Repository**.
+O projeto utiliza o conjunto de dados Diabetes 130-US Hospitals for Years 1999–2008, disponibilizado pelo UCI Machine Learning Repository.
 
-A base reúne registros de atendimentos hospitalares de pacientes com diabetes, provenientes de 130 hospitais dos Estados Unidos, abrangendo o período de 1999 a 2008. O conjunto contempla informações demográficas, clínicas e administrativas, incluindo diagnósticos, exames laboratoriais, medicamentos, procedimentos e utilização dos serviços hospitalares.
+A base foi construída a partir de registros de atendimentos hospitalares de pacientes com diabetes, provenientes de 130 hospitais dos Estados Unidos, no período de 1999 a 2008. O conjunto reúne informações demográficas, clínicas, diagnósticas, procedimentos realizados, medicamentos administrados e histórico de utilização dos serviços hospitalares.
 
-Os dados foram originalmente apresentados no estudo de Strack et al. (2014), que investigou a utilização de modelos de mineração de dados para analisar a readmissão hospitalar de pacientes com diabetes.
+O arquivo original utilizado no projeto é diabetic_data.csv, disponibilizado em formato CSV.
 
 O conjunto está disponível para consulta e download no endereço:
 

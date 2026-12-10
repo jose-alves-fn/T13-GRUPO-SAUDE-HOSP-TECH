@@ -1,0 +1,27 @@
+variavel;descricao;tipo;papel;qtd_categorias
+id_atendimento;Identificador do atendimento;Identificador;identificador;99340
+id_paciente;Identificador do paciente (um paciente pode ter vários atendimentos);Identificador;identificador;69987
+faixa_etaria;Faixa etária do paciente;Ordinal;atributo;10
+sexo;Sexo do paciente;Nominal;atributo;2
+raca;"Raça do paciente (""Não informada"" quando não foi registrada)";Nominal;atributo;6
+dias_internacao;Dias de internação;Discreta;atributo;14
+qtd_procedimentos_laboratoriais;Procedimentos laboratoriais feitos;Discreta;atributo;118
+qtd_procedimentos;Procedimentos feitos (sem contar os laboratoriais);Discreta;atributo;7
+qtd_medicamentos;Medicamentos administrados;Discreta;atributo;75
+qtd_diagnosticos;Diagnósticos registrados no atendimento;Discreta;atributo;16
+qtd_atendimentos_ambulatoriais;Atendimentos ambulatoriais no ano anterior;Discreta;atributo;39
+qtd_atendimentos_emergenciais;Atendimentos de emergência no ano anterior;Discreta;atributo;33
+qtd_internacoes_anteriores;Internações no ano anterior;Discreta;atributo;21
+grupo_diagnostico_principal;Grupo clínico (CID-9) do diagnóstico principal;Nominal;atributo;10
+qtd_grupos_diagnostico;Quantos grupos clínicos diferentes aparecem nos 3 diagnósticos;Discreta;atributo;3
+qtd_medicamentos_diabetes;Medicamentos para diabetes em uso no atendimento;Discreta;atributo;7
+usou_insulina;Insulina em uso no atendimento (0/1);Binária;atributo;2
+usou_metformina;Metformina em uso no atendimento (0/1);Binária;atributo;2
+alterou_medicacao;Teve alteração de medicação no atendimento (0/1);Binária;atributo;2
+resultado_hemoglobina_glicada;"Resultado da hemoglobina glicada (""Sem exame"" se não foi feito)";Ordinal;atributo;4
+resultado_maximo_glicemia;"Resultado da glicemia (""Sem exame"" se não foi feito)";Ordinal;atributo;4
+tipo_admissao;Tipo de admissão;Nominal;atributo;5
+origem_admissao;Origem da admissão;Nominal;atributo;6
+destino_alta;Destino da alta;Nominal;atributo;6
+situacao_reinternacao;Reinternação: NO (não), <30 (em até 30 dias) ou >30 (depois de 30 dias);Nominal;caracterizacao;3
+reinternacao_30d;Reinternação em até 30 dias (0/1);Binária;caracterizacao;2
