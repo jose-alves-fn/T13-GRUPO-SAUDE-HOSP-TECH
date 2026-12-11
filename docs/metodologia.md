@@ -1,22 +1,24 @@
 # Metodologia
 
-O projeto será desenvolvido seguindo a metodologia de ciência de dados da área de governança de dados da organização.
+O projeto adota a metodologia CRISP-DM (Cross-Industry Standard Process for Data Mining) como referência para organizar o ciclo de vida do trabalho, desde a compreensão do problema e dos dados até a avaliação dos resultados e o planejamento de uma possível implantação.
+
+A metodologia orienta as atividades de forma iterativa, permitindo que descobertas realizadas em uma fase levem à revisão de decisões anteriores. Essa característica é especialmente importante em projetos de aprendizado não supervisionado, nos quais a qualidade e a utilidade dos agrupamentos precisam ser investigadas e confrontadas com os objetivos do negócio.
 
 ## CRISP-DM
 
-Cross-industry standard process for data mining (Processo padrão inter-industriais para mineração de dados, ou **Crisp-DM**) é uma metodologia, desenvolvida em 1999 para padronizar processos industriais de mineração de dados, que fornece uma abordagem clara e bem estruturada para processos que envolvem projetos de ciência de dados em geral (mineração, análise, aprendizado de máquina, etc.). 
+A CRISP-DM é uma metodologia de referência para projetos de mineração de dados, desenvolvida para organizar as atividades envolvidas na transformação de dados em conhecimento útil. Sua estrutura pode ser aplicada a diferentes problemas de ciência de dados, incluindo análise exploratória, aprendizado de máquina e descoberta de padrões.
 
-Mesmo que não mencionada explicitamente, a maioria das equipes de ciência de dados utilizam alguma metodologia similar a CRISP-DM ou combinação dela com outras metodologias de desenvolvimento de software. 
+A metodologia é composta por seis fases que ajudam a planejar, organizar e executar o projeto:
 
-### FASES DA CRISP-DM 
+- Entendimento do negócio: quais necessidades precisam ser atendidas?
+- Entendimento dos dados: quais dados estão disponíveis e o que eles permitem investigar?
+- Preparação dos dados: como organizar e transformar os dados para a modelagem?
+- Modelagem: quais técnicas podem ser aplicadas e como comparar seus resultados?
+- Avaliação: os resultados atendem aos objetivos e critérios de sucesso?
+- Implantação: como disponibilizar os resultados para utilização pelas partes interessadas?
+- Uma visão geral da CRISP-DM é apresentada na figura abaixo.
 
-A CRISP -DM é composta por um conjunto de passos que devem ser seguidos no ciclo de vida de um projeto de ciência de dados. Tais passos (ou etapas) ajudam a planejar, organizar e implementar o projeto de ciência de dados. Além disso, cada um desses passos ajuda a encontrar respostas das seguintes questões: 
-- Entendimento do negócio: o que o negócio precisa? 
-- Entendimento dos dados: que dados temos? quais dados precisamos? os dados estão "limpos"? 
-- Preparação dos dados: como organizamos os dados para a etapa de modelagem? 
-- Modelagem: quais técnicas de modelagem podemos aplicar ao nosso problema? E quais devemos utilizar? 
-- Avaliação: qual modelo atende melhor aos objetivos de negócios? 
-- Implantação: como as partes interessadas acessem os resultados do projeto? 
+As fases não representam necessariamente uma sequência linear. Durante o desenvolvimento, resultados e dificuldades identificados em uma etapa podem exigir o retorno a fases anteriores, com revisão de decisões e procedimentos.
 
 Uma visão geral da CRISP-DM é apresentada na Figura abaixo.
 
@@ -24,111 +26,149 @@ Uma visão geral da CRISP-DM é apresentada na Figura abaixo.
 
 #### ENTENDIMENTO DE NEGÓCIO 
 
-A etapa de entendimento de negócio se destina a compreensão dos objetivos e requisitos do projeto. Essa etapa pode ser dividida em quatro tarefas, a saber: 
+A fase de entendimento do negócio busca compreender o problema, os objetivos e os requisitos do projeto. É necessário estabelecer o que se pretende alcançar, quais resultados serão considerados úteis e quais restrições precisam ser observadas.
 
-- Determinar os objetivos de negócio: nessa etapa a equipe deve "entender completamente, de uma perspectiva de negócios, o que o cliente realmente deseja realizar" e, em seguida, definir os critérios de sucesso do negócio. 
-- Avaliar a situação: após definir quais os critérios de sucesso, deve-se determinar a disponibilidade de recursos, os requisitos do projeto, avaliar os riscos e contingências e conduzir uma análise de custo-benefício. 
-- Determinar as metas de mineração de dados: além de definir os objetivos de negócios, a equipe também deve definir o que é sucesso de uma perspectiva técnica de mineração de dados. 
-- Produzir o plano do projeto: selecionar tecnologias e ferramentas e definir planos detalhados para cada fase do projeto. 
+Essa fase pode ser organizada em quatro tarefas:
 
-Embora muitas equipes passem rapidamente por essa fase, estabelecer um forte entendimento de negócios é absolutamente essencial.  Como você deve ter notado, além da terceira tarefa, as outras três tarefas nesta fase são atividades básicas de gerenciamento de projetos que são universais para a maioria dos projetos.
+- Determinar os objetivos do negócio: compreender a necessidade que motiva o projeto e definir os resultados esperados. Neste trabalho, o objetivo é investigar se a segmentação de atendimentos hospitalares de pacientes com diabetes pode identificar perfis úteis para caracterizar diferenças nos padrões de utilização dos serviços e de reinternação.
+- Avaliar a situação: identificar os recursos disponíveis, as características dos dados, as restrições, os riscos e as condições necessárias para executar o projeto.
+- Determinar as metas de mineração de dados: traduzir os objetivos do negócio em metas técnicas. Neste projeto, a principal meta é identificar agrupamentos de atendimentos com características semelhantes, utilizando técnicas de aprendizado não supervisionado, e avaliar sua coerência, estabilidade e utilidade.
+- Produzir o plano do projeto: definir as atividades, os métodos, as ferramentas, os produtos esperados e a organização das etapas de desenvolvimento.
+
+O entendimento do negócio é fundamental para evitar que a escolha de algoritmos e métricas se torne um objetivo em si. Um agrupamento matematicamente possível não é necessariamente útil para responder ao problema que motivou o projeto.
 
 #### ENTENDIMENTO DOS DADOS 
 
-Adicionalmente a etapa de entendimento de negócio, a etapa de entendimento dos dados direciona o foco para identificar, coletar e analisar os conjuntos de dados que podem ajudá-lo a cumprir os objetivos do projeto. Esta fase também possui quatro tarefas: 
+A fase de entendimento dos dados direciona o trabalho para a identificação, a coleta e a análise dos conjuntos de dados disponíveis. O objetivo é compreender suas características, avaliar sua qualidade e verificar em que medida permitem responder às questões do projeto.
 
-- Coletar os dados iniciais: adquirir os dados necessários e (se necessário) carregá-los em ferramentas de análise. 
-- Descrever os dados: examinar os dados e documentar suas propriedades superficiais, como formato de dados, número de registros ou identidades de variáveis. 
-- Explorar os dados: realizar uma análise mais aprofundada nos dados. Consultar, visualizar e identificar relações entre dados e variáveis. 
-- Verificar a qualidade dos dados: realizar análises a respeito da qualidade dos dados: o quão limpos são? Também é necessário documentar qualquer tipo de problema de qualidade dos dados. 
+Essa fase compreende quatro tarefas:
+
+- Coletar os dados iniciais: obter os dados necessários e disponibilizá-los no ambiente de análise. Neste projeto, a fonte utilizada é a base pública Diabetes 130-US Hospitals, disponibilizada pelo UCI Machine Learning Repository.
+- Descrever os dados: examinar e documentar suas propriedades, como formato, quantidade de registros, número de variáveis, tipos de dados e unidade de análise.
+- Explorar os dados: realizar análises estatísticas e visuais para investigar distribuições, padrões, relações entre variáveis e características relevantes para o problema.
+- Verificar a qualidade dos dados: identificar valores ausentes, inconsistências, categorias pouco frequentes, valores extremos e outras limitações que possam comprometer as análises posteriores.
+
+Neste projeto, a unidade de análise é o atendimento hospitalar. Assim, cada registro representa um atendimento, e um mesmo paciente pode aparecer em mais de um registro. Essa distinção orienta tanto a preparação dos dados quanto a interpretação dos agrupamentos.
 
 
 #### PREPARAÇÃO DOS DADOS 
 
-Esta etapa é necessária para efetuar a preparação dos conjuntos de dados que serão utilizados na etapa de modelagem. É uma das etapas mais importantes, pois ela afeta diretamente a possibilidade de bons resultados na etapa de modelagem. Ela geralmente é composta por cinco tarefas: 
+A preparação dos dados reúne as atividades necessárias para construir o conjunto que será utilizado na modelagem. É uma fase particularmente importante porque as escolhas de limpeza, seleção, codificação e transformação influenciam diretamente os resultados dos algoritmos.
 
-- Selecionar os dados: determinar quais conjuntos de dados serão utilizados e documentar os motivos para inclusão ou exclusão. 
-- Limpar dados: frequentemente, essa é a tarefa mais demorada. Uma prática comum durante essa tarefa é corrigir, imputar ou remover valores erroneamente inseridos nos conjuntos de dados. 
-- Construir dados: derivar novos atributos que serão úteis. Por exemplo, derivar o índice de massa corporal de alguém a partir dos campos de altura e peso. 
-- Integrar dados: criar novos conjuntos de dados combinando dados de várias fontes. 
-- Formatar dados: Formatar novamente os dados conforme as necessidades dos modelos. 
+Ela pode ser organizada em cinco tarefas:
 
-Por exemplo, você pode converter valores de string que armazenam números em valores numéricos para que possa realizar operações matemáticas. 
+- Selecionar os dados: definir quais registros e variáveis serão utilizados, documentando os motivos para inclusão ou exclusão.
+- Limpar os dados: tratar valores ausentes, inconsistências, categorias inadequadas e registros que não atendam aos critérios definidos para a análise.
+- Construir dados: criar novos atributos a partir das variáveis disponíveis, de modo a representar características relevantes para o problema.
+- Integrar dados: combinar diferentes fontes ou conjuntos de dados, quando necessário.
+- Formatar os dados: realizar as transformações necessárias para adequar os atributos às exigências dos algoritmos, incluindo codificação de variáveis categóricas e escalonamento de variáveis numéricas.
+
+Neste trabalho, a preparação inclui a padronização de valores ausentes, a exclusão de registros de atendimentos com determinados destinos de alta, o agrupamento de categorias, a construção de atributos derivados e a transformação dos dados para uma matriz adequada aos algoritmos de agrupamento.
+
+Também é realizada a separação entre atributos utilizados na formação dos grupos e variáveis reservadas à caracterização posterior. A situação de reinternação, por exemplo, não participa da formação dos agrupamentos: é utilizada posteriormente para investigar como essa característica se distribui entre os perfis identificados.
 
 #### MODELAGEM 
-Nesta etapa as equipes provavelmente construirão e avaliaram vários modelos com base em várias técnicas de modelagem diferentes. Esta fase tem as seguintes tarefas:
 
-- Selecionar as técnicas de modelagem: determinar quais métodos/modelos serão utilizados (por exemplo, regressão, redes neurais artificiais). A escolha do modelo depende do tipo de problema que se está querendo resolver e da aplicação. 
-- Gerar desenho do experimento: é necessário criar um experimento para que os modelos selecionados possam ser comparados, utilizando os conjuntos de dados disponíveis. Geralmente são utilizados experimentos envolvendo validação cruzada e simulação de Monte Carlo. Tais experimentos geralmente têm como resultado métricas de taxa de acerto ou erro dos modelos mediante os conjuntos de dados. 
-- Construir dos modelos: nessa tarefa são realizados os treinamentos dos modelos de acordo com o experimento desenhado. 
-- Avaliar modelos: nessa tarefa os modelos são comparados de acordo com as métricas capturadas e assim, um deles (ou vários) são escolhidos para serem utilizados na próxima etapa. 
+Na fase de modelagem são selecionadas, configuradas e executadas as técnicas de mineração de dados. Diferentes algoritmos e parâmetros podem ser experimentados, e seus resultados são comparados segundo critérios compatíveis com o problema.
 
-Geralmente as tarefas são repetidas até que a equipe acredite fortemente que encontrou o melhor modelo (ou os melhores), ou um modelo que seja suficientemente bom para a aplicação. 
+Essa fase compreende quatro tarefas:
+
+- Selecionar as técnicas de modelagem: escolher os algoritmos adequados aos objetivos do projeto. Neste trabalho, são investigadas técnicas de agrupamento (clustering), incluindo métodos particionais, hierárquicos, probabilísticos e baseados em densidade.
+- Gerar o desenho do experimento: definir como os algoritmos serão comparados, quais parâmetros serão testados, quais amostras serão utilizadas e quais métricas serão consideradas.
+- Construir os modelos: executar os algoritmos com as configurações definidas, gerar os agrupamentos e registrar seus resultados.
+- Avaliar os modelos: comparar as soluções obtidas considerando a separação entre grupos, a distribuição dos atendimentos, a possibilidade de atribuir novos registros e a interpretabilidade dos perfis.
+
+Diferentemente de problemas supervisionados de classificação e regressão, a segmentação não dispõe de rótulos previamente conhecidos que permitam avaliar os resultados por uma taxa convencional de acerto. Por isso, a análise considera medidas internas de agrupamento, como a silhueta, e critérios complementares de distribuição, estabilidade e utilidade para o problema.
+
+Neste projeto, também são utilizadas técnicas de redução de dimensionalidade, como PCA e UMAP, para investigar a estrutura dos dados, e regras de associação para identificar padrões recorrentes entre características dos atendimentos. Essas análises complementam a investigação, mas não substituem a avaliação dos agrupamentos.
+
+A experimentação pode exigir revisões sucessivas de algoritmos, parâmetros e representações dos dados. A escolha de uma solução não deve depender exclusivamente de uma única métrica: é necessário considerar se os grupos identificados apresentam diferenças relevantes e se podem ser interpretados de maneira coerente com os objetivos do projeto.
+
 
 #### AVALIAÇÃO
-Enquanto que a tarefa de "avaliar modelos" na fase de Modelagem se concentra na
-avaliação do técnica do modelo, a fase de Avaliação analisa mais amplamente qual modelo
-atende melhor ao negócio e o que fazer a seguir. A avaliação aqui destina-se ao projeto
-como um todo. Esta fase tem três tarefas:
 
-- Avaliar os resultados: os modelos atendem aos critérios de sucesso do negócio? Qual (ou quais) devem ser aprovados para o negócio?
-- Revisar o processo: análise do trabalho realizado. Alguma coisa foi esquecida? Todas as etapas foram executadas corretamente? Nesta tarefa a equipe deve resumir as descobertas e corrigir o que for necessário.
-- Determinar as próximas etapas: Com base nas três tarefas anteriores, a equipe deve determinar se deseja prosseguir com a implantação, iterar mais ou iniciar novos projetos.
+A fase de avaliação analisa os resultados de forma mais ampla, verificando se a solução encontrada atende aos objetivos do negócio e se existem condições para avançar para uma possível implantação.
+
+Enquanto a avaliação realizada durante a modelagem compara tecnicamente os algoritmos e suas configurações, esta fase considera também a utilidade dos resultados, as limitações encontradas e a necessidade de revisar o trabalho.
+
+Essa fase compreende três tarefas:
+
+- Avaliar os resultados: verificar se os agrupamentos atendem aos critérios de sucesso definidos, considerando sua distribuição, separação, estabilidade, interpretabilidade e diferenças entre os perfis.
+- Revisar o processo: examinar as atividades realizadas, identificar limitações, verificar decisões metodológicas e registrar questões que precisam ser corrigidas ou investigadas.
+- Determinar as próximas etapas: decidir se os resultados permitem avançar para a implantação, se é necessário realizar novas iterações ou se o problema deve ser reformulado.
+
+Neste projeto, a avaliação considera especialmente se os perfis identificados apresentam diferenças relevantes nos padrões de utilização hospitalar e na distribuição da reinternação. A existência de diferenças estatisticamente significativas, isoladamente, não é suficiente: também é necessário avaliar a magnitude dos efeitos e sua relevância prática.
+
+A decisão de avançar depende, portanto, da convergência entre os resultados técnicos e os objetivos do negócio. Uma solução que não atenda aos critérios estabelecidos pode exigir ajustes na representação dos dados, nos atributos utilizados ou nas técnicas de agrupamento.
 
 #### IMPLANTAÇÃO 
 
-Um modelo não é particularmente útil, a menos que o cliente possa acessar seus resultados, seja por meio de relatórios ou mesmo através de um serviço criado para utilização de tais modelos. A complexidade desta fase varia amplamente. Esta fase final e tem quatro tarefas: 
+A fase de implantação trata da disponibilização dos resultados para utilização pelas partes interessadas. A complexidade dessa etapa depende da finalidade do projeto e pode envolver desde a produção de relatórios até o desenvolvimento de aplicações que utilizem os modelos treinados.
 
-- Planejar a implantação: desenvolver e documentar um plano de implantação do modelo. 
-- Planejar o monitoramento e manutenção dos modelos: desenvolver um plano completo de monitoramento e manutenção para evitar problemas durante a fase operacional (ou fase pós-projeto) de um modelo. 
-- Produzir o relatório final: a equipe deve documentar um resumo do projeto, que pode incluir uma apresentação final dos resultados. 
-- Revisar o projeto: é necessário conduzir uma retrospectiva do projeto sobre o que deu certo, o que poderia ter sido melhor e como melhorar no futuro. 
+Essa fase compreende quatro tarefas:
 
-O trabalho pode não terminar nessa etapa. Como estrutura de projeto, o Crisp-DM não descreve o que fazer após o projeto. Mas se o modelo for para produção, certifique-se de mantê-lo em produção. O monitoramento constante e o ajuste ocasional do modelo são frequentemente necessários.
+- Planejar a implantação: definir como os resultados serão disponibilizados, quais recursos serão necessários e como ocorrerá a utilização da solução.
+- Planejar o monitoramento e a manutenção: estabelecer procedimentos para acompanhar o desempenho da solução, identificar mudanças nos dados e avaliar a necessidade de atualização dos modelos.
+- Produzir o relatório final: documentar o desenvolvimento, as decisões metodológicas, os resultados, as limitações e as recomendações decorrentes do trabalho.
+- Revisar o projeto: realizar uma retrospectiva do processo, identificando dificuldades, aprendizados e oportunidades de melhoria.
+
+Neste trabalho, a implantação é uma etapa planejada, ainda não concluída. A proposta é desenvolver uma aplicação que permita informar os atributos de um atendimento hospitalar concluído, aplicar o pré-processamento e o modelo de agrupamento já ajustados e apresentar o perfil mais semelhante, acompanhado de informações descritivas do grupo.
+
+A disponibilização dessa aplicação depende da conclusão da avaliação e da implementação dos componentes necessários. Além disso, a utilização operacional de um modelo exige acompanhamento contínuo, especialmente para verificar se mudanças nas características dos atendimentos comprometem a pertinência dos perfis identificados.
 
 ## Análise Exploratória
 
-Nessa fase será realizado uma análise exploratória dos dados seguindo as etapas apresentadas a seguir:
+A análise exploratória dos dados busca compreender suas características e investigar padrões, distribuições e relações entre variáveis antes da modelagem. Essa etapa auxilia na identificação de problemas de qualidade, orienta decisões de preparação e permite formular hipóteses que poderão ser investigadas nas etapas seguintes.
 
-![](imagens/eda-steps.png)
+A análise pode ser organizada em diferentes abordagens, conforme apresentado na figura abaixo.
 
-Realizar análise sobre a distribuição de cada uma das características mapeando possibilidades:
- 
-1.  A análise estatística univariada analisa a distribuição e dispersão dos dados: a análise da distribuição de frequências e a análise das medidas de localização, dispersão, assimetria e curtose dos dados. 
-2.  Na avaliação estatística da causalidade, convencionou-se descrever essas análises bivariadas como formas de investigar se a variação de uma característica pode ser explicada pela variação de outra medida. 
-3.  Análise multivariada é uma ferramenta que encontra padrões e relações entre várias variáveis, permitindo prever efeitos e mudanças que uma variável terá sobre a outra. 
-4.  Detecção de valores ausentes é uma tarefa comum na área de ciência de dados para mensurar os impactos dessa ausência no conjunto de dados em estudo. 
-5.  A detecção de outliers consiste na identificação de padrões em dados com um comportamento diferente do esperado. Estes padrões são muitas vezes referidos como anomalias. 
-6.  Em probabilidade e estatística, correlação, dependência ou associação é qualquer relação estatística entre duas ou mais variáveis. 
-7.  Os métodos de seleção de características têm a missão de encontrar uma combinação adequada de características relevantes para o aprendizado de um conceito.
+1. Análise estatística univariada: investiga individualmente cada variável, examinando distribuições de frequência, medidas de posição e dispersão, assimetria, curtose e valores extremos.
+2. Análise bivariada: investiga relações entre pares de variáveis, permitindo identificar associações, correlações e diferenças entre grupos. Essas relações não demonstram, por si só, causalidade.
+3. Análise multivariada: investiga padrões e relações envolvendo várias variáveis simultaneamente, permitindo compreender estruturas que não seriam identificadas pela análise isolada de cada característica.
+4. Análise de valores ausentes: identifica a ocorrência e a distribuição de dados ausentes, mensurando sua frequência e avaliando possíveis impactos nas análises.
+5. Detecção de valores discrepantes: identifica observações com valores extremos ou comportamentos distintos dos demais registros, investigando sua natureza e possível influência nas análises.
+6. Análise de correlação e associação: utiliza medidas estatísticas para investigar relações entre variáveis, considerando a natureza dos dados e os pressupostos de cada medida.
+7. Análise da contribuição das características e redução de dimensionalidade: investiga como as variáveis participam da estrutura dos dados e avalia representações com menor número de dimensões, preservando informações relevantes para a análise.
 
+No projeto, essas abordagens são utilizadas em diferentes momentos do desenvolvimento. A análise exploratória inicial orienta a preparação dos dados, enquanto análises multivariadas e técnicas de redução de dimensionalidade são retomadas durante a investigação da estrutura dos agrupamentos.
 
 ## Tecnologia e Ferramentas
 
-No que tange ao campo ciência de dados dentro de projetos que envolvem essa área, almeja-se extrair insights significativos sobre os dados do projeto, para os interessados das áreas de negócio, utilizando-se uma abordagem multidisciplinar que combina princípios e práticas das áreas de matemática, estatística, inteligência artificial e engenharia da computação.
+O desenvolvimento de projetos de ciência de dados exige uma abordagem multidisciplinar, combinando conhecimentos de matemática, estatística, programação, inteligência artificial e engenharia da computação.
 
-|Ferramenta            | Descrição                            |
-|:---------------------|:--------------------------------     |
-|:simple-github: Gitlab|Gerenciar o controle de versões.      |
-|:simple-uv: uv|Para gerenciamento de libs do projeto.|
-|:simple-python: uv python|Controle de versões do python.        |
-|:simple-jupyter:Jupyter notebook|Ambiente para escrever os scripts necessários.|
-|:fontawesome-solid-list-check: Python|Realizar as atividades de ETL, análise exploratória dos dados e construção de modelos preditivos, bem como atividades relacionadas.|
-|:material-bookshelf: Bibliotecas|Pandas, numpy Scrapy, Selenium, requests, scikit-learn, Matplotlib, Seaborn, Plotly, Folium.|
+As ferramentas utilizadas neste projeto apoiam o gerenciamento do ambiente, a organização do código, a análise dos dados, a modelagem e a documentação dos resultados.
 
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
+O desenvolvimento de projetos de ciência de dados exige uma abordagem multidisciplinar, combinando conhecimentos de matemática, estatística, programação, inteligência artificial e engenharia da computação.
+
+As ferramentas utilizadas neste projeto apoiam o gerenciamento do ambiente, a organização do código, a análise dos dados, a modelagem e a documentação dos resultados.
+
+| Ferramenta | Descrição |
+|:---|:---|
+| **GitHub** | Hospedagem do repositório e controle de versões do código e dos artefatos do projeto. |
+| **uv** | Gerenciamento do ambiente virtual e das dependências do projeto. |
+| **Python** | Linguagem utilizada na preparação dos dados, análise exploratória, implementação dos algoritmos e modelagem. |
+| **Jupyter Notebook** | Ambiente interativo para execução, experimentação e documentação das análises. |
+| **Pandas** | Manipulação, organização e análise de dados tabulares. |
+| **NumPy** | Operações numéricas e manipulação de matrizes e vetores. |
+| **scikit-learn** | Pré-processamento, algoritmos de agrupamento, redução de dimensionalidade e avaliação de modelos. |
+| **SciPy** | Cálculos estatísticos, distâncias e procedimentos de análise. |
+| **Matplotlib e Seaborn** | Construção de gráficos e visualizações para análise dos dados e dos resultados. |
+| **UMAP** | Redução não linear de dimensionalidade para investigação da estrutura dos dados. |
+| **Joblib** | Persistência e recuperação de modelos e objetos de pré-processamento. |
+| **MkDocs** | Organização e publicação da documentação técnica do projeto. |
 
 ### Algoritmos implementados no projeto
 
-A ementa cobre técnicas que as bibliotecas não trazem prontas. Implementá-las é parte
-do material didático — a fórmula, em cada caso, cabe em poucas dezenas de linhas.
+Além dos algoritmos disponibilizados pelas bibliotecas utilizadas, o projeto contempla implementações complementares de técnicas de agrupamento e mineração de padrões. Essas implementações permitem explorar o funcionamento dos métodos e ampliar as possibilidades de experimentação.
 
 | Implementação | Onde | Por quê |
 |:---|:---|:---|
-| **K-Means Manhattan** (centro = mediana) | notebooks `04-0` e `04-1` | O `scikit-learn` só traz o K-Means euclidiano |
-| **K-Medoids** | notebooks `04-0` e `04-1`; `src/model/particional.py` | Não é distribuído pelo `scikit-learn`; o centro é um imóvel real |
-| **K-Means Mahalanobis** (por branqueamento) | notebooks `04-0` e `04-1` | Euclidiana no espaço branqueado pelo PCA é Mahalanobis no original |
-| **Eclat** (representação vertical) | notebook `04-3`; `src/model/associacao.py` | O `mlxtend` traz Apriori e FP-Growth, mas não o Eclat |
-| **Dissimilaridade de Gower** | `src/model/distancias.py` | Medida natural para dados mistos; disponível, mas fora da cadeia atual |
+| **K-Means Manhattan (K-Medianas)** | `notebooks/04-0` e `notebooks/04-1`; módulo de modelos customizados | Utiliza distância Manhattan e centros definidos pelas medianas, em contraste com o K-Means euclidiano tradicional. |
+| **K-Medoids** | `notebooks/04-0` e `notebooks/04-1`; módulo de modelos customizados | Utiliza atendimentos reais como representantes dos grupos, em vez de centroides calculados. |
+| **K-Means Mahalanobis** | `notebooks/04-0` e `notebooks/04-1` | Explora a distância de Mahalanobis por meio do branqueamento da matriz de atributos com PCA. |
+| **Eclat** | `notebooks/04-3`; `src/model/associacao.py` | Implementa mineração de conjuntos frequentes com representação vertical, não disponibilizada diretamente pelo `mlxtend` nas mesmas condições dos algoritmos Apriori e FP-Growth. |
+| **Dissimilaridade de Gower** | `src/model/distancias.py` | Implementa uma medida de dissimilaridade apropriada para dados mistos, mas não integra a cadeia de modelagem executada nesta primeira iteração. |
 
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
+As implementações customizadas seguem interfaces que permitem sua utilização nos experimentos de modelagem. Os resultados dessas técnicas são comparados com os de algoritmos disponibilizados pelas bibliotecas, utilizando critérios compatíveis com o problema.
+
+A investigação das técnicas não significa que todas tenham sido selecionadas para a solução final. A escolha do algoritmo deve considerar os resultados experimentais e os critérios de avaliação definidos para o projeto.

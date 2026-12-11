@@ -1,158 +1,122 @@
 
 # Quadro PBL — os encontros
 
-> Preenchido no início de cada encontro. É a evidência do raciocínio, não apenas do resultado.
->
-> **Regra do quadro:** uma hipótese só sai da coluna 2 quando houver evidência que a confirme (vira Fato) ou que a refute (vira nota no relatório). Hipóteses refutadas não são apagadas — fazem parte do resultado e documentam a evolução do raciocínio da equipe.
-
 ---
 
 ## Encontro 1 — Confronto com o problema
 
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+| Fatos | Hipóteses | Questões de aprendizagem | Plano de ação |
 |:---|:---|:---|:---|
-| A base reúne 101.766 registros de atendimentos hospitalares, correspondentes a 71.518 pacientes distintos. | Existem perfis distintos de pacientes com diabetes que podem ser identificados por meio de técnicas de agrupamento. | Como validar agrupamentos quando não existe uma classificação prévia dos pacientes? | Caracterizar a estrutura da base e elaborar o dicionário de dados. |
-| Os dados são provenientes de 130 hospitais dos Estados Unidos e abrangem o período de 1999 a 2008. | As características demográficas, clínicas e assistenciais permitem identificar diferenças relevantes entre os perfis. | Como selecionar e preparar variáveis de diferentes tipos para algoritmos de agrupamento? | Realizar análise exploratória e identificar limitações de qualidade dos dados. |
-| A base contém identificadores de pacientes e atendimentos, características demográficas, informações clínicas e registros de utilização dos serviços hospitalares. | Os agrupamentos poderão apresentar diferenças nos padrões históricos de utilização dos serviços. | Como escolher um algoritmo e determinar o número adequado de agrupamentos? | Definir os critérios técnicos para avaliação dos modelos de agrupamento. |
-| A variável de situação de reinternação está disponível na base. | A ocorrência de reinternação pode apresentar diferenças entre os agrupamentos identificados. | Como analisar a reinternação sem utilizá-la como variável de entrada do modelo? | Definir a estratégia de análise da reinternação como variável externa à modelagem. |
-| Um mesmo paciente pode possuir múltiplos registros de atendimento. | A escolha entre paciente e atendimento como unidade de análise pode alterar os perfis identificados. | Qual deve ser a unidade de análise: paciente ou atendimento hospitalar? | Avaliar as implicações metodológicas das duas possibilidades e definir critérios para a escolha. |
+| A base reúne 101.766 registros de atendimentos hospitalares, correspondentes a 71.518 pacientes distintos. | Existem perfis distintos de atendimentos de pacientes com diabetes que podem ser identificados por técnicas de agrupamento. | Como validar agrupamentos quando não existe uma classificação prévia dos atendimentos? | Caracterizar a estrutura da base e elaborar o dicionário de dados. |
+| Os dados são provenientes de 130 hospitais dos Estados Unidos e abrangem o período de 1999 a 2008. | Características demográficas, clínicas e assistenciais podem permitir a identificação de diferenças entre os perfis. | Como selecionar e preparar variáveis de diferentes tipos para algoritmos de agrupamento? | Realizar análise exploratória e identificar limitações de qualidade dos dados. |
+| A base contém identificadores de pacientes e atendimentos, características demográficas, informações clínicas e registros de utilização dos serviços hospitalares. | Os agrupamentos poderão apresentar diferenças nos padrões históricos de utilização dos serviços. | Como escolher algoritmos e determinar o número adequado de agrupamentos? | Definir critérios técnicos para comparar e avaliar os modelos. |
+| A variável de situação de reinternação está disponível na base. | A ocorrência de reinternação poderá apresentar diferenças entre os agrupamentos identificados. | Como analisar a reinternação sem utilizá-la como variável de entrada do modelo? | Separar a reinternação das variáveis destinadas à formação dos agrupamentos. |
+| Um mesmo paciente pode possuir múltiplos registros de atendimento. | A escolha entre paciente e atendimento como unidade de análise pode alterar os perfis identificados. | Qual deve ser a unidade de análise: paciente ou atendimento hospitalar? | Avaliar as implicações metodológicas das duas possibilidades e definir a unidade de análise. |
 
-**Socialização.** A discussão central do projeto é compreender se os registros históricos permitem identificar perfis distintos de pacientes com diabetes. Uma questão metodológica importante surgiu dessa discussão: a base contém múltiplos atendimentos de um mesmo paciente, de modo que agrupar atendimentos não significa necessariamente agrupar pessoas. Além disso, a reinternação está disponível como informação na base, mas será utilizada externamente ao modelo, para investigar possíveis diferenças entre os agrupamentos identificados.
+
+**Socialização.** A discussão inicial concentrou-se em compreender se os registros históricos permitem identificar perfis distintos de pacientes com diabetes. Uma questão metodológica importante foi a existência de múltiplos atendimentos para um mesmo paciente: agrupar atendimentos não significa necessariamente agrupar pessoas. A equipe também definiu que a reinternação seria utilizada externamente ao modelo, para caracterizar os agrupamentos depois de formados, e não como variável de entrada.
 
 ---
 
 ## Encontro 2 — Análise exploratória e preparação dos dados
 
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+| Fatos | Hipóteses | Questões de aprendizagem | Plano de ação |
 |:---|:---|:---|:---|
 | A base possui 101.766 atendimentos e 71.518 pacientes distintos. | A consolidação dos atendimentos por paciente poderá produzir perfis mais representativos dos indivíduos. | Qual unidade de análise é mais adequada ao objetivo da segmentação: paciente ou atendimento? | Avaliar as implicações das duas possibilidades e definir a unidade de análise. |
-| A variável `peso` apresenta 98.569 registros com ausência representada por `?` (96,86%). As variáveis de resultado de glicemia e hemoglobina glicada também apresentam elevados percentuais de valores ausentes. | Algumas variáveis com elevada ausência poderão ser excluídas, enquanto outras poderão ser mantidas mediante tratamento específico. | Como distinguir ausência estrutural, ausência de informação e valores não registrados? | Definir estratégias de tratamento dos valores ausentes e dos marcadores literais `?`. |
+| A variável peso apresenta 98.569 registros com ausência representada por `?` (96,86%). As variáveis de resultado de glicemia e hemoglobina glicada também apresentam elevados percentuais de ausência. | Algumas variáveis com elevada ausência poderão ser excluídas, enquanto outras poderão ser mantidas mediante tratamento específico. | Como distinguir ausência estrutural, ausência de informação e valores não registrados? | Definir estratégias de tratamento dos valores ausentes e dos marcadores literais `?`. |
 | As variáveis categóricas apresentam diferentes frequências, incluindo categorias raras e variáveis praticamente constantes. | A concentração de categorias pouco frequentes e variáveis sem variabilidade poderá prejudicar a formação e a interpretação dos agrupamentos. | Como tratar categorias raras e variáveis sem variabilidade na preparação dos dados? | Avaliar a necessidade de agrupar categorias e excluir variáveis constantes ou pouco informativas. |
-| As variáveis numéricas discretas apresentam distribuições heterogêneas, com concentração de valores em zero em algumas medidas de utilização hospitalar e valores extremos em outras. | A aplicação direta de algoritmos baseados em distância poderá atribuir influência excessiva a determinadas variáveis. | Como tratar assimetria, valores extremos e diferenças de escala entre variáveis? | Avaliar transformações, tratamento de valores extremos e procedimentos de padronização. |
+| As variáveis numéricas discretas apresentam distribuições heterogêneas, com concentração de valores em zero em algumas medidas de utilização hospitalar e valores extremos em outras. | A aplicação direta de algoritmos baseados em distância poderá atribuir influência excessiva a determinadas variáveis. | Como tratar assimetria, valores extremos e diferenças de escala entre variáveis? | Avaliar transformações e procedimentos de escalonamento, preservando informações relevantes. |
 | A análise de associações identificou relações de diferentes intensidades entre variáveis categóricas e entre medidas de utilização hospitalar. | Algumas variáveis podem apresentar informações redundantes ou relações que influenciem a formação dos agrupamentos. | Como avaliar a redundância e a associação entre variáveis antes da modelagem? | Considerar os resultados da análise exploratória na seleção e preparação das variáveis. |
 | A variável `situacao_reinternacao` está disponível na base e foi definida como informação externa à modelagem. | Os agrupamentos poderão apresentar distribuições distintas de reinternação. | Como preservar a variável de reinternação para caracterização posterior sem permitir sua influência na formação dos grupos? | Separar a variável de reinternação das variáveis destinadas ao agrupamento. |
 
-**Socialização.** A análise exploratória evidenciou que a base apresenta limitações importantes relacionadas à ausência de informações, à concentração de registros em determinadas categorias e à heterogeneidade das variáveis. Também foram identificadas associações entre algumas características demográficas, clínicas e assistenciais. Essas evidências reforçam a necessidade de uma etapa criteriosa de preparação dos dados antes da modelagem. Permanecem em aberto decisões como a unidade de análise, o tratamento das variáveis com elevada ausência e a seleção das características que serão utilizadas no agrupamento.
+**Socialização.** A análise exploratória evidenciou limitações relacionadas à ausência de informações, à concentração de registros em determinadas categorias e à heterogeneidade das variáveis. Também foram identificadas associações entre características demográficas, clínicas e assistenciais. Essas evidências reforçaram a necessidade de uma etapa criteriosa de preparação dos dados. A unidade de análise e o tratamento das variáveis com elevada ausência ainda precisavam ser definidos.
 
 ---
 
 ## Encontro 3 — Preparação para a modelagem
 
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+| Fatos | Hipóteses | Questões de aprendizagem | Plano de ação |
 |:---|:---|:---|:---|
-| ✅ Foram selecionados 22 atributos: 10 numéricos, 3 binários, 3 ordinais e 6 nominais. | A combinação das diferentes famílias de atributos pode representar dimensões complementares dos atendimentos. | Como a composição dos atributos influencia a distância entre os registros? | Comparar os resultados dos algoritmos e interpretar a contribuição das variáveis na formação dos grupos. |
-| ✅ Seis variáveis numéricas receberam `log1p` antes do `MinMaxScaler`; as demais numéricas foram escalonadas. | A transformação pode reduzir a compressão provocada pela assimetria, preservando a ordenação dos valores. | A transformação adotada é adequada às distribuições e aos algoritmos escolhidos? | Avaliar os resultados da modelagem e a influência das transformações. |
-| ✅ As variáveis binárias foram mantidas em 0/1, as ordinais foram codificadas e as nominais receberam *One-Hot Encoding*. | A representação pode permitir o uso de algoritmos baseados em distância, mas diferentes variáveis podem exercer influências distintas. | A codificação das variáveis ordinais e nominais representa adequadamente suas relações? | Investigar a influência das representações na formação e interpretação dos agrupamentos. |
-| ✅ A matriz preparada contém 99.340 atendimentos e 51 *features*, sem valores ausentes e com valores entre 0 e 1. | A matriz está em condições de ser utilizada nas etapas de comparação de algoritmos. | Quais algoritmos e configurações são adequados a uma base com variáveis mistas e essa representação? | Aplicar e comparar alternativas de agrupamento no *notebook* de modelagem. |
+| ✅ Foram selecionados 22 atributos: 10 numéricos, 3 binários, 3 ordinais e 6 nominais. | A combinação das diferentes famílias de atributos pode representar dimensões complementares dos atendimentos. | Como a composição dos atributos influencia a distância entre os registros? | Comparar os resultados dos algoritmos e investigar a contribuição das variáveis na formação dos grupos. |
+| ✅ Seis variáveis numéricas receberam `log1p` antes do `MinMaxScaler`; as demais variáveis numéricas foram escalonadas. | A transformação pode reduzir a compressão provocada pela assimetria, preservando a ordenação dos valores. | A transformação adotada é adequada às distribuições e aos algoritmos escolhidos? | Avaliar os resultados da modelagem e a influência das transformações. |
+| ✅ As variáveis binárias foram mantidas em `0/1`, as ordinais foram codificadas e as nominais receberam *One-Hot Encoding*. | A representação permite utilizar algoritmos baseados em distância, mas diferentes variáveis podem exercer influências distintas. | A codificação das variáveis ordinais e nominais representa adequadamente suas relações? | Investigar a influência das representações na formação e interpretação dos agrupamentos. |
+| ✅ A matriz preparada contém 99.340 atendimentos e 51 *features*, sem valores ausentes e com valores entre 0 e 1. | A matriz está em condições de ser utilizada nas etapas de comparação de algoritmos. | Quais algoritmos e configurações são adequados a uma base com variáveis mistas e essa representação? | Aplicar e comparar alternativas de agrupamento. |
 | ✅ O pré-processador foi persistido e reproduziu a matriz após ser carregado novamente. Um atendimento individual também foi transformado com sucesso. | O mesmo *pipeline* poderá ser reutilizado na aplicação para transformar novos atendimentos. | Como garantir que a aplicação utilize exatamente as mesmas transformações empregadas na modelagem? | Reutilizar o pré-processador salvo e validar as entradas do formulário. |
 
-**Próximos encontros — etapas ainda não realizadas**
-> no nosso caso nossos encontros seguiram essa ordem 4 e 5
+**Socialização.** A preparação resultou em uma matriz de 99.340 atendimentos e 51 features, derivadas de 22 atributos. As transformações foram organizadas em um pré-processador persistido, cuja reprodução foi verificada após o carregamento do arquivo. Também foi demonstrado que um atendimento individual pode ser transformado com o mesmo procedimento. Ficaram para as etapas seguintes a comparação dos algoritmos e a investigação da influência das diferentes representações na formação dos agrupamentos.
 
-**Encontro 4 — Modelagem e comparação dos agrupamentos**
+**Encontro 4 — Modelagem, comparação dos agrupamentos e análises complementares**
 
-O encontro deverá registrar os algoritmos e configurações efetivamente testados, os resultados obtidos, as métricas de avaliação, a distribuição dos registros entre os grupos e as justificativas para a seleção de uma solução.
-
-**Encontro 5 — Avaliação, interpretação e aplicação**
-
-O encontro deverá registrar a caracterização dos grupos, a comparação da distribuição histórica de reinternação, as limitações identificadas e os resultados da implementação da aplicação interativa.
-
-Nota: os encontros futuros permanecem como estrutura de planejamento. Não representam resultados já obtidos.
-
-
-**<span style="color: red;">Como o professor escreveu no documento dele: </span>**
-
-## Encontro 3 — Clusterização particional e hierárquica
-
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+| Fatos | Hipóteses | Questões de aprendizagem | Plano de ação |
 |:---|:---|:---|:---|
-| ✅ A base tem 236 variáveis, mas posto 207: o *one-hot* cria 29 direções nulas | A maior silhueta indica o melhor modelo | O que a silhueta mede, exatamente? | Comparar todos os algoritmos na mesma régua: silhueta euclidiana |
-| ✅ Nenhuma configuração aprovada passa de 0,102 de silhueta | O cotovelo e a silhueta apontam o mesmo *k* | Por que as distâncias se concentram em alta dimensão? | Traçar peso e silhueta de cada algoritmo, de *k* = 1 a 10 |
-| ✅ O Mean Shift de maior silhueta (0,224) junta 99,9% num grupo | Haverá 3 ou 4 grupos naturais | Como comparar algoritmos que minimizam pesos diferentes? | Declarar uma regra de admissão antes de ler a silhueta |
+| ✅ No notebook 04.0, foram comparados 11 algoritmos. O BIRCH, com três grupos, apresentou silhueta de 0,126 e atendeu aos critérios de distribuição e possibilidade de atribuição de novos registros. | A maior silhueta entre as configurações admissíveis pode indicar uma solução mais adequada, desde que também apresente grupos interpretáveis e distribuição aceitável. | Como combinar métricas geométricas, distribuição dos grupos e possibilidade de atribuição de novos registros na escolha do modelo? | Confrontar a qualidade geométrica com a caracterização dos grupos e os critérios de avaliação. |
+| ✅ No notebook 04.1, a comparação complementar de oito algoritmos selecionou K-Means com seis grupos e silhueta comum de 0,115. O BIRCH não integrou essa comparação. | O número de grupos indicado pelo cotovelo pode coincidir com aquele que apresenta melhor separação. | O cotovelo e a silhueta apontam para a mesma quantidade de grupos? | Comparar as curvas de dispersão e silhueta para diferentes configurações, sem tratar o cotovelo como critério isolado. |
+| ✅ A silhueta do BIRCH na seleção foi 0,126; a avaliação posterior, em amostra da base completa, apresentou 0,127. | A baixa silhueta pode indicar sobreposição entre os grupos e limitar a interpretação dos perfis como segmentos claramente separados. | O que a silhueta mede e quais são suas limitações em bases de alta dimensão e variáveis mistas? | Interpretar a métrica em conjunto com a distribuição e a caracterização dos agrupamentos. |
+| ✅ No notebook 04.2, o PCA precisou de 21 componentes para explicar 90% da variância. O UMAP foi explorado em cinco dimensões, e um modelo substituto apresentou $R^2$ OOB de 0,982 ao aproximar suas coordenadas. | As variáveis que mais contribuem para as representações reduzidas podem ajudar a compreender a estrutura dos dados, mas não necessariamente são as mais relevantes para o objetivo do negócio. | Como interpretar as contribuições do PCA e explicar uma representação não linear como o UMAP? | Comparar os resultados das duas técnicas e verificar quais variáveis aparecem com maior contribuição nas representações. |
+| ✅ As análises de PCA e UMAP apontaram forte influência de variáveis categóricas e administrativas, especialmente origem e tipo de admissão e sexo. | A representação atual pode estar produzindo agrupamentos influenciados mais por características administrativas e de admissão do que por diferenças clínicas e de utilização. | Como avaliar a influência relativa das famílias de variáveis na formação dos agrupamentos? | Investigar a composição dos perfis e testar alternativas de representação em uma nova iteração. |
+| ✅ Apriori, Eclat e FP-Growth identificaram os mesmos 2.478 conjuntos frequentes. Foram encontradas 509 regras gerais que atenderam aos limites definidos de confiança e *lift*. | Regras com *lift* elevado podem revelar associações úteis, mas algumas podem decorrer de variáveis redundantes ou derivadas umas das outras. | Como distinguir associações informativas de relações esperadas por construção? | Examinar os antecedentes e consequentes das regras, considerando suporte, confiança, *lift* e significado das variáveis. |
+| ✅ Foram identificadas 52 regras associadas à reinternação em até 30 dias com *lift* de pelo menos 1,20. A taxa de referência na base foi de 11,4%. | Características dos atendimentos e do histórico hospitalar podem estar associadas a diferentes frequências de reinternação. | Como interpretar associações com reinternação sem tratá-las como relações causais ou previsões individuais? | Comparar as taxas dos grupos associados com a taxa de referência e registrar as limitações da análise. |
 
-**Hipótese derrubada.** «A maior silhueta indica o melhor modelo.» As maiores silhuetas
-do 04-1 são de partições degeneradas: o DBSCAN marca 0,232 com 83,1% de ruído e o Mean
-Shift, 0,224 com 99,9% dos imóveis num grupo só. Uma partição que separa meia dúzia de
-exceções é trivialmente "bem separada". Daí a regra de admissão: nenhum grupo com mais
-de 90% da carteira.
+**Hipótese refutada.** A maior silhueta indica, isoladamente, o melhor modelo. A comparação mostrou que uma silhueta elevada pode aparecer em partições inadequadas para o objetivo. No DBSCAN, a avaliação da silhueta considera apenas os registros não classificados como ruído; por isso, uma métrica elevada não representa necessariamente uma boa segmentação da população inteira. A seleção precisa considerar também a distribuição dos grupos, a proporção de ruído, a interpretabilidade e a possibilidade de atribuir novos registros.
 
-**Hipótese derrubada.** «O cotovelo e a silhueta apontam o mesmo *k*.» No k-means, o
-cotovelo do peso está em *k* = 4 e a maior silhueta em *k* = 3.
+**Hipótese não confirmada**. O cotovelo e a silhueta apontam para o mesmo número de grupos. Na comparação complementar do notebook 04.1, o cotovelo do K-Means foi indicado em (k=4), enquanto a maior silhueta comum entre as configurações avaliadas ocorreu em (k=2). A configuração selecionada pela regra de admissão foi (k=6). Portanto, os critérios não apontaram necessariamente para a mesma quantidade de grupos.
 
-**Hipótese confirmada, com ressalva.** «Haverá 3 ou 4 grupos naturais.» Os três
-primeiros colocados do 04-0 e o vencedor do 04-1 escolhem **3 segmentos** — mas a
-silhueta de 0,102 diz que eles são faixas de uma carteira contínua, e não grupos
-isolados.
+**Hipótese parcialmente sustentada**. As representações reduzidas ajudam a identificar quais variáveis influenciam a estrutura dos dados. PCA e UMAP apontaram influência expressiva de variáveis categóricas e administrativas. Entretanto, a contribuição para a variância do PCA ou a importância calculada pelo modelo substituto do UMAP não equivale à importância clínica, causal ou à contribuição direta para a distância do modelo de agrupamento. Além disso, PCA e UMAP foram análises exploratórias: não foi demonstrado que agrupar sobre as bases reduzidas melhoraria os resultados.
 
----
+**Hipótese refutada**. Regras com lift elevado são necessariamente descobertas relevantes. Algumas associações envolvem variáveis que representam informações relacionadas ou parcialmente derivadas umas das outras. Uma regra pode apresentar métricas elevadas sem revelar uma relação nova ou útil. As regras também foram extraídas da base geral, não constituindo uma caracterização específica dos perfis A, B e C.
 
+**Socialização**. A etapa de modelagem produziu resultados distintos conforme o algoritmo e os critérios de comparação. O BIRCH foi selecionado no notebook 04.0, enquanto a comparação complementar do notebook 04.1 selecionou outra configuração, de K-Means. Essa diferença deve ser preservada no registro metodológico, pois os experimentos não utilizaram exatamente o mesmo conjunto de algoritmos. As análises de redução de dimensionalidade e regras de associação ampliaram a compreensão da estrutura dos dados, mas não substituíram a avaliação dos agrupamentos. Os resultados também levantaram uma questão importante: a influência expressiva de variáveis administrativas e categóricas precisa ser confrontada com a capacidade dos perfis de diferenciar padrões de utilização e reinternação.
 
+**Encontro 5 — Avaliação dos perfis e decisão sobre a continuidade**
 
-## Encontro 4 — Densidade, GMM e redução de dimensionalidade
-
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
+| Fatos | Hipóteses | Questões de aprendizagem | Plano de ação |
 |:---|:---|:---|:---|
-| ✅ O DBSCAN de maior silhueta deixa 83,1% como ruído | O DBSCAN vai encontrar grupos de forma arbitrária que o K-Means não vê | Como calibrar `eps` sem tentativa e erro? | Tirar os raios da curva k-distância |
-| ✅ O UMAP é explicado em 95,7% por um modelo substituto | A variável mais relevante na redução é a mais relevante para o negócio | Como explicar uma redução não linear, que não tem cargas? | Explicar o UMAP com um modelo substituto |
-| ✅ O PCA precisa de 59 componentes para 90% da variância | Reduzir a dimensão vai melhorar o agrupamento | Por que o MinMax favorece as binárias equilibradas? | Gravar as bases reduzidas para agrupar sobre elas |
+| ✅ O BIRCH selecionado no notebook 04.0 produziu três perfis: A, com 55,7% dos atendimentos; B, com 36,9%; e C, com 7,4%. | Os três grupos podem constituir perfis suficientemente distintos para apoiar a compreensão dos atendimentos. | Como avaliar se os grupos apresentam diferenças relevantes, além de existirem geometricamente? | Caracterizar os grupos e avaliar diferenças por medidas de efeito e critérios de negócio. |
+| ✅ A silhueta do modelo foi 0,127 na avaliação. | Os agrupamentos podem apresentar sobreposição e não representar segmentos claramente separados. | Como interpretar uma silhueta baixa sem descartar automaticamente a utilidade descritiva dos grupos? | Confrontar a métrica com a caracterização, a estabilidade e a utilidade dos perfis. |
+| ✅ Nas quatro medidas de utilização avaliadas, nenhuma atingiu o tamanho de efeito mínimo de $\varepsilon^2 \geq 0,06$. | A segmentação pode não diferenciar suficientemente os padrões de utilização hospitalar. | Como distinguir diferenças estatisticamente significativas de diferenças com relevância prática? | Rever os atributos e as transformações utilizados na formação dos grupos e repetir a avaliação. |
+| ✅ A reinternação em até 30 dias variou de 10,7% a 11,9% entre os perfis. A razão entre a maior e a menor taxa foi 1,11, abaixo do limite definido de 1,25. | Os grupos podem não apresentar diferenças suficientemente expressivas na distribuição histórica de reinternação. | Como avaliar a distribuição de reinternação entre grupos sem interpretá-la como risco individual ou relação causal? | Manter a reinternação como variável externa e comparar sua distribuição nas próximas iterações. |
+| ✅ Um modelo substituto reproduziu os rótulos do BIRCH com acurácia média de 97,3%, em validação agrupada por paciente. | Os rótulos podem ser reproduzidos a partir dos atributos, mas isso não garante validade clínica ou utilidade dos perfis. | O que a fidelidade de um modelo substituto permite concluir sobre a segmentação? | Diferenciar a reprodução dos rótulos da validação substantiva dos agrupamentos. |
+| ✅ A estabilidade entre dez novas amostras apresentou ARI médio de 0,688, com mínimo de 0,633 e máximo de 0,749. | A solução pode apresentar estabilidade razoável diante de mudanças na amostra, embora isso não assegure validade clínica. | Como avaliar a sensibilidade dos agrupamentos à composição da amostra de treinamento? | Ampliar os testes de sensibilidade e comparar as soluções obtidas em diferentes amostras e representações. |
+| ✅ Cinco dos oito critérios de avaliação foram atendidos. Dois critérios críticos falharam: diferenciação da utilização e diferença na reinternação. A silhueta também ficou abaixo do limite definido, mas esse critério era não crítico. | A solução atual ainda pode ser aprimorada sem que seja necessário abandonar o problema de pesquisa. | Quando os resultados justificam implantação, nova iteração ou reformulação do projeto? | Aplicar a regra de decisão definida e organizar uma nova iteração a partir das limitações identificadas. |
+| ✅ O pré-processador transforma um atendimento individual, mas a avaliação realizada não demonstra a implementação de uma aplicação interativa completa. | A persistência do pré-processador e do modelo pode viabilizar uma aplicação para atribuir novos atendimentos a perfis. | Como integrar o pré-processador e o modelo em uma aplicação, validando categorias, limites e consistência das entradas? | Planejar a aplicação como etapa anterior, após a revisão e validação da solução de agrupamento |
 
-**Hipótese derrubada.** «O DBSCAN vai encontrar grupos que o K-Means não vê.» Em ~200
-dimensões a densidade se dilui e não há vale entre grupos. Nenhuma configuração de
-DBSCAN ou Mean Shift passou na regra de admissão.
+**Hipótese parcialmente sustentada**. Os agrupamentos apresentam estabilidade suficiente para serem considerados uma solução consistente. O ARI médio de 0,688 nas dez amostras indica estabilidade amostral favorável segundo o limite adotado. Entretanto, estabilidade não equivale a validade clínica ou a diferenciação prática dos perfis. A silhueta de 0,127 também indica separação geométrica fraca.
 
-**Hipótese derrubada.** «A variável mais relevante na redução é a mais relevante para o
-negócio.» O topo do PCA é quase todo nominal (`bairro`, revestimentos, `estilo`) porque,
-com o MinMax, uma binária dividida meio a meio varia mais que uma contínua. O UMAP, que
-preserva vizinhança, é dominado pela idade (66,9%).
+**Hipótese não confirmada**. Os perfis apresentam diferenças relevantes nos padrões de utilização hospitalar. Embora os testes de Kruskal-Wallis tenham identificado diferenças estatisticamente significativas nas quatro medidas avaliadas, os tamanhos de efeito foram pequenos. Nenhuma medida atingiu o limite de (\varepsilon^2) estabelecido para a avaliação.
 
-**Hipótese em aberto.** «Reduzir a dimensão vai melhorar o agrupamento.» As bases
-reduzidas estão gravadas, mas o agrupamento sobre elas ainda não foi feito.
+**Hipótese não confirmada**. Os perfis apresentam diferenças expressivas na reinternação em até 30 dias. A associação foi estatisticamente significativa, mas a maior taxa foi apenas 1,11 vez a menor. O resultado não atingiu o limite de diferenciação prática definido. A reinternação permanece uma variável de caracterização histórica, não uma previsão individual.
 
----
+**Hipótese parcialmente sustentada**. Os rótulos dos grupos podem ser reproduzidos para novos atendimentos. O modelo substituto obteve acurácia média de 97,3% na reprodução dos rótulos do BIRCH, em validação agrupada por paciente. Esse resultado demonstra fidelidade aos rótulos do agrupamento, não acurácia clínica nem validade dos perfis. O BIRCH já possui método predict, portanto o modelo substituto não é necessário para a atribuição de novos registros.
 
-## Encontro 5 — Regras, avaliação e implantação
+**Decisão** iterar mais. A regra de decisão do notebook 05 indicou continuidade por nova iteração: cinco dos oito critérios foram atendidos, mas dois critérios críticos falharam — diferenciação dos padrões de utilização e diferenciação da reinternação. A silhueta também ficou abaixo do limite definido. Assim, os resultados não sustentam a implantação da solução como produto concluído, mas justificam continuar investigando a representação dos dados e a qualidade dos agrupamentos.
 
-| FATOS | HIPÓTESES | QUESTÕES DE APRENDIZAGEM | PLANO DE AÇÃO |
-|:---|:---|:---|:---|
-| ✅ Apriori, Eclat e FP-Growth devolvem os mesmos 31.601 conjuntos | Regras com lift alto são sempre descobertas | Por que lift, se já há confiança? | Separar as regras que terminam no preço |
-| ✅ 23.403 regras fortes, com confiança ≥ 60% e lift ≥ 1,20 | O vencedor da silhueta passa nos critérios de negócio | Como avaliar um agrupamento pelo uso, e não pela geometria? | Declarar os critérios de sucesso no código, antes de ler o resultado |
-| ✅ Um classificador acerta o segmento de 96,9% dos imóveis novos | A segmentação se paga no primeiro ano | Como estimar o impacto financeiro sem dado de venda futura? | Estimar três cenários com premissas declaradas |
-| ✅ O menor segmento tem 23,8% da carteira | | | Decidir a próxima ação por regra declarada |
+**Socialização**. A avaliação mostrou que é possível produzir três grupos, atribuir registros a eles e obter estabilidade amostral favorável. Entretanto, esses resultados não foram suficientes para demonstrar que os perfis diferenciam, de maneira relevante, os padrões de utilização hospitalar ou a distribuição histórica de reinternação. A elevada fidelidade do modelo substituto aos rótulos não resolve essa limitação, pois reproduzir a segmentação não significa validar sua utilidade. A decisão foi realizar uma nova iteração, concentrada na revisão da representação dos atributos, na sensibilidade à ponderação das variáveis categóricas e na comparação de soluções alternativas.
 
-**Hipótese derrubada.** «Regras com lift alto são sempre descobertas.» As de maior lift
-ligam itens derivados uns dos outros — `tem_segundo_pavimento` com
-`estilo=Dois pavimentos`. São verdadeiras e não ensinam nada.
-
-**Hipótese confirmada — na segunda execução.** «O vencedor da silhueta passa nos
-critérios de negócio.» Na primeira execução, com o defeito das escalas, o vencedor
-tinha 4 segmentos e o menor, com 6,4% da carteira, reprovava o critério crítico de
-tamanho. Com as escalas corrigidas, o vencedor tem 3 segmentos, o menor com 23,8%, e
-passa em todos os critérios críticos.
-
-**Hipótese em aberto.** «A segmentação se paga no primeiro ano.» No cenário base, o
-resultado é de US$ 513: passa na regra de aprovação, mas é um empate. Depende de
-premissas que a área comercial ainda precisa validar.
-
----
-
-## Consolidado das hipóteses
+**Consolidado das hipóteses**
 
 | # | Hipótese | Destino | Evidência |
-|:-:|:---|:---|:---|
-| H1 | O preço é o melhor separador e deveria ser usado | **descartada por método** | Critério eliminatório: descaracterizaria o problema |
-| H2 | A ausência de 60% em `Mas Vnr Type` inviabiliza a coluna | **derrubada** | [Entendimento dos dados](../entendimento-dados.md#valores-sentinela) |
-| H3 | Os discrepantes de área do terreno são erro | **derrubada** | [Análise exploratória](../analise-exploratoria.md) |
-| H4 | A escala ordinal do 00 cobre todos os níveis da base | **derrubada** | [Entendimento dos dados](../entendimento-dados.md#as-escalas-ordinais) |
-| H5 | A maior silhueta indica o melhor modelo | **derrubada** | [Modelagem](../modelagem.md#o-cotovelo-de-cada-algoritmo) |
-| H6 | O cotovelo e a silhueta apontam o mesmo *k* | **derrubada** | [Modelagem](../modelagem.md#o-cotovelo-de-cada-algoritmo) |
-| H7 | O DBSCAN encontrará grupos que o K-Means não vê | **derrubada** | [Modelagem](../modelagem.md#por-que-dbscan-e-mean-shift-falharam) |
-| H8 | A variável mais relevante na redução é a mais relevante para o negócio | **derrubada** | [Modelagem](../modelagem.md#reducao-de-dimensionalidade) |
-| H9 | Regras com lift alto são sempre descobertas | **derrubada** | [Modelagem](../modelagem.md#regras-de-associacao) |
-| H10 | O vencedor da silhueta passa nos critérios de negócio | **confirmada** na segunda execução | [Avaliação](../avaliacao.md#os-criterios-de-sucesso) |
-| H11 | Haverá 3 ou 4 grupos naturais | **confirmada, com ressalva** | 3 segmentos, mas silhueta de 0,102 |
-| H12 | Reduzir a dimensão vai melhorar o agrupamento | **em aberto** | Bases reduzidas gravadas, agrupamento não feito |
-| H13 | A segmentação se paga no primeiro ano | **em aberto** | US$ 513 no cenário base, com premissas a validar |
+|:---|:---|:---|:---|
+| **H1** | Existem perfis distintos de atendimentos que podem ser identificados por agrupamento. | Parcialmente sustentada | O BIRCH produziu três grupos, mas a silhueta de `0,127` indica separação geométrica fraca. |
+| **H2** | As características demográficas, clínicas e assistenciais permitirão diferenciar os perfis. | Parcialmente sustentada | Há diferenças nas composições dos grupos, mas a influência das variáveis administrativas e categóricas é expressiva e as diferenças de utilização tiveram efeitos pequenos. |
+| **H3** | Os agrupamentos apresentarão diferenças relevantes nos padrões de utilização hospitalar. | Não confirmada | Nenhuma das quatro medidas avaliadas atingiu o limite de $\varepsilon^2 \geq 0,06$. |
+| **H4** | A reinternação apresentará diferenças relevantes entre os agrupamentos. | Não confirmada | A razão entre a maior e a menor taxa de reinternação em até 30 dias foi `1,11`, abaixo do limite de `1,25`. |
+| **H5** | A escolha entre paciente e atendimento como unidade de análise poderá alterar os perfis. | Decisão metodológica tomada; comparação não concluída | A unidade escolhida foi o atendimento. Pacientes recorrentes podem aparecer em mais de um perfil, mas não foi realizada uma comparação completa com uma solução consolidada por paciente. |
+| **H6** | A combinação de atributos numéricos, binários, ordinais e nominais representará dimensões complementares dos atendimentos. | Em avaliação | A matriz foi preparada e utilizada, mas os resultados indicam possível influência expressiva das variáveis categóricas e administrativas. |
+| **H7** | A maior silhueta indica, isoladamente, o melhor modelo. | Refutada | A seleção exige considerar distribuição dos grupos, ruído, interpretabilidade e possibilidade de atribuição de novos registros, além da silhueta. |
+| **H8** | O cotovelo e a silhueta apontam para o mesmo número de grupos. | Refutada | No K-Means do notebook 04.1, o cotovelo foi indicado em $k=4$, enquanto a maior silhueta comum ocorreu em $k=2$. |
+| **H9** | A redução de dimensionalidade melhorará a qualidade dos agrupamentos. | Em aberto | PCA e UMAP foram explorados, mas não foi demonstrada melhoria por agrupamento sobre as representações reduzidas. |
+| **H10** | As variáveis mais relevantes para as representações reduzidas são necessariamente as mais relevantes para o negócio. | Refutada | As contribuições do PCA e as importâncias do modelo substituto do UMAP descrevem as representações, não a relevância clínica ou institucional das variáveis. |
+| **H11** | Regras com *lift* elevado representam necessariamente descobertas relevantes. | Refutada | Algumas regras envolvem variáveis redundantes ou relacionadas por construção; métricas elevadas não garantem novidade ou utilidade. |
+| **H12** | A solução de agrupamento apresenta estabilidade suficiente para ser considerada consistente. | Parcialmente sustentada | ARI médio de `0,688` nas dez amostras, mas estabilidade não comprova validade clínica ou diferenciação prática. |
+| **H13** | Os rótulos dos grupos podem ser reproduzidos para novos atendimentos. | Parcialmente sustentada | O modelo substituto reproduziu os rótulos com acurácia média de `97,3%`; isso mede fidelidade aos rótulos, não validade clínica. |
+| **H14** | A segmentação atual atende aos critérios necessários para implantação. | Não confirmada | Cinco dos oito critérios foram atendidos, mas dois critérios críticos falharam. A decisão foi iterar mais. |
 
-Oito hipóteses derrubadas, duas confirmadas, duas em aberto e uma descartada por
-método. É o retrato honesto de como um projeto de dados anda: a maior parte do trabalho
-é descobrir que o palpite inicial estava errado — e registrar por quê.
+#### Encaminhamentos para a próxima iteração
+
+1. Revisar a representação dos atributos: investigar o tratamento de Sem exame nas variáveis ordinais, a influência das categorias nominais e as alternativas de codificação.
+2. Testar a sensibilidade à ponderação: comparar soluções com diferentes pesos para as variáveis nominais, verificando se a composição dos grupos e os resultados de avaliação se alteram.
+3. Comparar representações alternativas: avaliar PCA e outras configurações de preparação, sem presumir que a redução de dimensionalidade produzirá agrupamentos melhores.
+4. Investigar a unidade de análise: comparar, quando metodologicamente viável, os resultados obtidos com um atendimento por paciente e com a base completa de atendimentos.
+5. Reavaliar os perfis: repetir a caracterização e os testes de tamanho de efeito, estabilidade, distribuição e reinternação, mantendo esta última fora das variáveis de entrada.
+6. Harmonizar os critérios de sucesso: documentar os limites e as regras de decisão antes de avaliar os resultados da nova execução.
+7. Retomar a aplicação: após selecionar e avaliar uma solução mais consistente, testar o fluxo completo de atribuição de novos atendimentos, com validação de categorias, limites numéricos e consistência do pré-processamento.

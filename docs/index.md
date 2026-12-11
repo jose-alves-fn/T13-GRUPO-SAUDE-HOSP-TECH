@@ -1,4 +1,4 @@
-# Segmentação de perfis de pacientes com diabetes — Diabetes 130-US Hospitals
+# Segmentação de perfis de atendimentos hospitalares de pacientes com diabetes — Diabetes 130-US Hospitals
 
 ## Introdução
 
@@ -11,11 +11,13 @@ O objetivo deste projeto é desenvolver uma estratégia de **segmentação de at
 O trabalho envolve as etapas de compreensão dos dados, análise exploratória, preparação, aplicação e avaliação de algoritmos de agrupamento e interpretação dos segmentos encontrados. Como produto final, será desenvolvida uma aplicação com Streamlit que permitirá explorar os perfis identificados e informar as características de um atendimento concluído para que o modelo indique o agrupamento ao qual ele é atribuído. A aplicação também permitirá comparar os grupos quanto às suas características e à distribuição histórica de reinternação.
 
 !!! success "O resultado"
-    Seção a ser preenchida após a conclusão da modelagem e avaliação dos agrupamentos.
+    A primeira iteração da modelagem identificou três agrupamentos de atendimentos hospitalares por meio do algoritmo BIRCH. Na avaliação, a solução apresentou silhueta de 0,127, indicando separação limitada entre os grupos.
 
-    Serão apresentados os algoritmos avaliados, os critérios utilizados para selecionar a solução final, as características dos grupos identificados e os principais resultados da avaliação.
+    Os agrupamentos apresentaram diferenças estatísticas em algumas variáveis, mas os tamanhos de efeito das medidas de utilização hospitalar foram pequenos e não atingiram o critério estabelecido. A diferença entre as taxas de reinternação em até 30 dias também não alcançou o nível de relevância definido para o projeto.
 
-    A entrega operacional prevista é uma aplicação de identificação e exploração de perfis de atendimentos, que utilizará o modelo treinado e os arquivos produzidos nas etapas anteriores do projeto.
+    A avaliação concluiu que a solução ainda não atende suficientemente aos objetivos de negócio. Por isso, a decisão foi iterar mais, revisando a representação dos atributos e investigando alternativas de modelagem antes de considerar a implantação.
+
+    A entrega operacional pretendida continua sendo uma aplicação com Streamlit para identificação e exploração dos perfis de atendimentos. Sua implementação permanece pendente.
 
 ## Dados do projeto
 
@@ -27,6 +29,8 @@ A diversidade de atributos permite investigar diferentes dimensões do cuidado h
     A base foi originalmente utilizada em pesquisas sobre a qualidade do atendimento hospitalar a pacientes com diabetes e a ocorrência de reinternações. Este projeto propõe uma abordagem complementar: em vez de utilizar a reinternação como variável-alvo para desenvolver um modelo de previsão, busca identificar agrupamentos que emergem das características demográficas, clínicas e assistenciais presentes nos dados.
 
     Assim, o foco deixa de ser exclusivamente a previsão de reinternação e passa a ser a descoberta de perfis e padrões nos atendimentos hospitalares. A informação sobre reinternação será utilizada posteriormente para caracterizar e comparar os grupos, sem participar da formação dos agrupamentos.
+
+> Por se tratar de uma base histórica, referente ao período de 1999 a 2008 e a instituições hospitalares dos Estados Unidos, os padrões identificados refletem aquele contexto e não devem ser generalizados diretamente para sistemas de saúde ou populações de outros períodos e localidades.
 
 ## Unidade de análise
 
@@ -56,7 +60,7 @@ O identificador do paciente foi preservado na base tratada para permitir verific
 
 !!! quote ""
 
-    **1. Identificar perfis de pacientes com diabetes**, utilizando técnicas de aprendizado não supervisionado para agrupar indivíduos com características demográficas, clínicas e assistenciais semelhantes.
+    **1. Identificar perfis de atendimentos hospitalares de pacientes com diabetes**, utilizando técnicas de aprendizado não supervisionado para agrupar episódios com características demográficas, clínicas e assistenciais semelhantes.
 
     **2. Caracterizar os agrupamentos identificados**, descrevendo suas principais características clínicas e padrões de utilização dos serviços hospitalares, em linguagem compreensível e orientada à interpretação dos resultados.
 
@@ -64,7 +68,7 @@ O identificador do paciente foi preservado na base tratada para permitir verific
 
     **4. Desenvolver um mecanismo de identificação de perfis**, permitindo que um usuário informe as características de um atendimento concluído e obtenha, por meio do modelo treinado, o agrupamento ao qual o registro é atribuído.
 
-    **5. Disponibilizar os resultados em uma aplicação interativa**, desenvolvida com Streamlit, permitindo que profissionais e gestores de saúde explorem os perfis identificados, comparem suas características e consultem padrões históricos de utilização hospitalar e reinternação, como subsídio à compreensão da população atendida e à discussão de estratégias de organização do cuidado.
+    **5. Disponibilizar os resultados em uma aplicação interativa**, desenvolvida com Streamlit, permitindo que profissionais e gestores de saúde explorem os perfis identificados, comparem suas características e consultem padrões históricos de utilização hospitalar e reinternação, como subsídio à compreensão dos atendimentos e à discussão de estratégias de organização do cuidado.
 
 A segmentação é tratada principalmente como instrumento de conhecimento sobre os atendimentos e seus padrões, e não como uma ferramenta que simplesmente classifica registros. A atribuição de um novo atendimento é uma funcionalidade complementar da aplicação.
 
@@ -72,58 +76,42 @@ Os critérios de aceite de cada objetivo estão em [Critérios de sucesso](crite
 
 ## Caracterização dos agrupamentos
 
-A quantidade de grupos e suas características serão definidas após a modelagem e a avaliação comparativa dos algoritmos.
+Na primeira iteração, o algoritmo BIRCH produziu três agrupamentos, identificados como perfis A, B e C. Os nomes são identificações operacionais, atribuídas em ordem decrescente de tamanho, e não categorias clínicas previamente estabelecidas.
 
-Não há uma quantidade de agrupamentos previamente estabelecida. A solução selecionada deverá considerar a qualidade da separação, a distribuição dos registros e a possibilidade de interpretar os perfis identificados.
+| Perfil | Atendimentos | Participação na base | Pacientes distintos | Reinternação em até 30 dias |
+|:---|---:|---:|---:|---:|
+| **A** | `55.340` | `55,7%` | `40.453` | `11,9%` |
+| **B** | `36.650` | `36,9%` | `30.638` | `10,7%` |
+| **C** | `7.350` | `7,4%` | `5.789` | `10,9%` |
+| **Total** | **99.340** | **100%** | **69.987** | **11,4%** |
 
-Após a modelagem, esta seção apresentará uma tabela com os agrupamentos efetivamente selecionados, incluindo:
+Os três grupos apresentaram mediana de idade aproximada de 65 anos, e a categoria de diagnósticos do grupo circulatório foi a mais frequente em todos eles.
 
-| Indicador | Caracterização |
-|:---|:---|
-| **Identificação do grupo** | Nome ou código atribuído ao agrupamento |
-| **Número de atendimentos** | Quantidade de registros associados |
-| **Participação na base** | Proporção dos atendimentos pertencentes ao grupo |
-| **Características demográficas** | Distribuição de faixa etária, sexo e raça |
-| **Características clínicas** | Diagnósticos, exames e medicamentos |
-| **Utilização hospitalar** | Duração da internação, procedimentos e atendimentos anteriores |
-| **Reinternação** | Distribuição histórica da situação de reinternação |
+Embora tenham sido observadas diferenças estatísticas nas medidas de utilização, nenhuma das quatro variáveis avaliadas atingiu o tamanho de efeito mínimo estabelecido (ε² ≥ 0,06). As taxas de reinternação em até 30 dias variaram de 10,7% a 11,9%, correspondendo a uma razão de 1,11 entre a maior e a menor taxa.
 
-Os segmentos são nomeados de A a C, para cada tipo de paciente. 
+Assim, os grupos foram identificados e caracterizados, mas a primeira solução ainda não demonstrou diferenciação prática suficiente nos padrões de utilização e reinternação. Os resultados devem ser interpretados como uma segmentação exploratória, sujeita a revisão na próxima iteração.
 
-| Perfil | Nº de pacientes | % da população | Características predominantes | Reinternação |
-|:--|--:|--:|--:|:--|
-| **A** | A definir | A definir | A definir após a modelagem | A definir |
-| **B** | A definir | A definir | A definir após a modelagem | A definir |
-| **C** | A definir | A definir | A definir após a modelagem | A definir |
-
-Não estou propondo três grupos como decisão. A quantidade dependerá dos resultados da modelagem.
-
-Também podemos incluir indicadores como:
-
-- Faixa etária predominante;
-- Quantidade de diagnósticos;
-- Quantidade de medicamentos;
-- Tempo de internação;
-- Utilização anterior de serviços hospitalares;
-- Distribuição de reinternação.
+A quantidade de três grupos corresponde à solução BIRCH avaliada nesta primeira iteração e não constitui uma decisão definitiva para o projeto.
 
 ## Situação atual do projeto (tópico provisório)
 
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
-
-A compreensão, a análise exploratória e a preparação dos dados foram desenvolvidas nos notebooks iniciais.
+As etapas de compreensão, análise exploratória, preparação, modelagem e avaliação da primeira iteração foram desenvolvidas. Os resultados indicaram uma estrutura de agrupamento possível, mas também apontaram limitações que precisam ser investigadas antes da implantação.
 
 | Etapa | Situação | Resultado |
 |:---|:---|:---|
-| **Dicionário de dados** | Concluída | Organização e classificação das variáveis originais |
+| **Dicionário de dados** | Concluída | Organização e classificação das `50` variáveis originais |
 | **Análise exploratória** | Concluída | Investigação das distribuições, ausências, associações e características da base |
-| **Ajustes e limpeza** | Concluída | Base tratada com 99.340 atendimentos e 26 colunas |
-| **Preparação para modelagem** | Concluída | Seleção de 22 atributos e matriz transformada com 51 *features* |
-| **Modelagem** | Pendente | Aplicação e comparação dos algoritmos de agrupamento |
-| **Avaliação** | Pendente | Análise da qualidade, distribuição e interpretabilidade dos grupos |
+| **Ajustes e limpeza** | Concluída | Base tratada com `99.340` atendimentos e `26` colunas |
+| **Preparação para modelagem** | Concluída | Seleção de `22` atributos e matriz transformada com `51` *features* |
+| **Modelagem de agrupamentos** | Primeira iteração concluída | BIRCH selecionado com três grupos na primeira comparação; análise complementar, sem incluir o BIRCH, selecionou K-Means com seis grupos. |
+| **Redução de dimensionalidade** | Concluída | PCA com `21` componentes para representar `90%` da variância e UMAP para análise exploratória |
+| **Regras de associação** | Concluída | Identificação de padrões gerais de associação entre características dos atendimentos |
+| **Avaliação** | Primeira iteração concluída | Cinco de oito critérios atendidos; decisão de iterar mais |
+| **Nova iteração** | Pendente | Revisão da representação dos atributos e testes de sensibilidade da modelagem |
 | **Aplicação** | Pendente | Implementação da interface para exploração e atribuição de novos atendimentos |
 
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
+A próxima etapa consiste em investigar alternativas de representação e agrupamento, confrontando os resultados com os critérios de sucesso do projeto. A implantação dependerá de uma avaliação posterior que demonstre maior aderência aos objetivos de negócio.
+
 
 ## Como reproduzir
 
@@ -148,6 +136,8 @@ credencial.
 | 26/11/2026 | 1.0    | Versão inicial do documento | José Alves |
 | 02/12/2026 | 1.1    | Definição dos objetivos de negócio | José Alves |
 | 10/12/2026 | 1.2    | Atualização da unidade de análise, objetivos, situação do projeto e preparação dos dados | José Alves |
+| 11/12/2026 | 1.3    | Atualização dos documentos, mkdocs, quadro PBL e Canvas | José Alves |
+
 
 ### Dados do solicitante
 

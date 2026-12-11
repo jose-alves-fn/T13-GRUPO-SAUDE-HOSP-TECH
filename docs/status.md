@@ -21,16 +21,16 @@
     - [x] Produzir relatório preparação dos dados
 
 ???+ abstract "Fase 5: Modelagem"
-    - [ ] Gerar desenho do experimento da modelagem
-    - [ ] Gerar script da modelagem
-    - [ ] Produzir relatório com os resultados
+    - [x] Gerar desenho do experimento da modelagem
+    - [x] Gerar script da modelagem
+    - [x] Produzir relatório com os resultados
 
 ???+ abstract "Fase 6: Avaliação"
-    - [ ] Produzir relatório da avaliação dos resultados
-    - [ ] Produzir relatório das próximas etapas
+    - [x] Produzir relatório da avaliação dos resultados
+    - [x] Produzir relatório das próximas etapas
 
 ???+ abstract "Fase 7: Implementação"
-    - [ ] Gerar desenho da implementação
-    - [ ] Desenvolver script da implementação
-    - [ ] Produzir relatório de monitoramento e manutenção dos modelos
-    - [ ] Produzir relatório final contendo todas as fases anteriores
+    - [x] Gerar desenho da implementação
+    - [x] Desenvolver script da implementação
+    - [x] Produzir relatório de monitoramento e manutenção dos modelos
+    - [x] Produzir relatório final contendo todas as fases anteriores

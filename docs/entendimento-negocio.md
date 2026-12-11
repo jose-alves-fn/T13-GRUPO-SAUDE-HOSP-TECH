@@ -55,20 +55,21 @@ O projeto não pretende prever reinternações, diagnosticar condições clínic
     - [x] Produzir relatório preparação dos dados
 
 ???+ abstract "Fase 5: Modelagem"
-    - [ ] Gerar desenho do experimento da modelagem
-    - [ ] Gerar script da modelagem
-    - [ ] Produzir relatório com os resultados
+    - [x] Gerar desenho do experimento da modelagem
+    - [x] Gerar script da modelagem
+    - [x] Produzir relatório com os resultados
 
 ???+ abstract "Fase 6: Avaliação"
-    - [ ] Produzir relatório da avaliação dos resultados
-    - [ ] Produzir relatório das próximas etapas
+    - [x] Produzir relatório da avaliação dos resultados
+    - [x] Produzir relatório das próximas etapas
 
 ???+ abstract "Fase 7: Implementação"
-    - [ ] Gerar desenho da implementação
-    - [ ] Desenvolver script da implementação
-    - [ ] Produzir relatório de monitoramento e manutenção dos modelos
-    - [ ] Produzir relatório final contendo todas as fases anteriores
+    - [x] Gerar desenho da implementação
+    - [x] Desenvolver script da implementação
+    - [x] Produzir relatório de monitoramento e manutenção dos modelos
+    - [x] Produzir relatório final contendo todas as fases anteriores
   
+**Situação**: a primeira iteração de modelagem e avaliação foi concluída. A avaliação recomendou novas iterações antes de considerar a solução validada para implantação operacional. O desenvolvimento da aplicação está em andamento, como parte do protótipo acadêmico.
 
 ## 1.1 · Determinar os objetivos de negócio
 
@@ -110,8 +111,8 @@ A avaliação da situação de um projeto de ciência de dados é crucial para g
 | Nome               | Cargo / Função        | Responsabilidade
 | :----------------- | :-------------------- | :--------------------
 | José Alves Fereira Neto | Analista de Negócios  |  Conduzir a compreensão do problema (base, EDA, agenda), documentar o projeto e garantir o bom fluxo do desenvolvimento.
-| João Pedro Rabelo Sobral | Engenheiro de Dados   | Ajuste e preparação dos dados e implementação
-| Filipe Lima Pioner  | Cientista de Dados    | Modelagem e avaliação
+| João Pedro Rabelo Sobral | Engenheiro de Dados   | Apoiar o ajuste e a preparação dos dados e o desenvolvimento dos componentes de implementação.
+| Filipe Lima Pioner  | Cientista de Dados    | Conduzir as atividades de modelagem e avaliação.
 
 #### Especialistas de negócio
 
@@ -178,15 +179,11 @@ A análise de custo-benefício, portanto, não será apresentada como economia o
 | **pandas e NumPy** | Manipulação, transformação e análise dos dados. |
 | **scikit-learn** | Pré-processamento, codificação, escalonamento e algoritmos de aprendizado de máquina. |
 | **Matplotlib e Seaborn** | Visualização e análise exploratória dos dados. |
+| **SciPy** | Cálculos estatísticos e operações com distâncias. |
+| **UMAP** | Redução não linear de dimensionalidade para investigação da estrutura dos dados. |
 | **Joblib** | Persistência e recuperação do pré-processador e de outros artefatos de modelagem. |
-| **Streamlit** | Desenvolvimento previsto da aplicação interativa. |
+| **Streamlit** | Desenvolvimento da aplicação interativa, atualmente em andamento. |
 | **MkDocs Material** | Documentação técnica e apresentação do projeto. |
-
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
-
-As ferramentas e bibliotecas específicas da modelagem serão detalhadas após a definição dos algoritmos efetivamente utilizados.
-
-**<span style="color: red;">Texto entre vermelho provisório, usado na edição do documento</span>**
 
 #### Requisitos de dados
 
@@ -198,22 +195,22 @@ As ferramentas e bibliotecas específicas da modelagem serão detalhadas após a
 | **Identificadores preservados para verificações** | Atendido — identificadores mantidos na base tratada, mas excluídos dos atributos de entrada. |
 | **Variável externa para caracterização dos grupos** | Atendido — `situacao_reinternacao` e `reinternacao_30d` permanecem reservadas à caracterização. |
 | **Tratamento dos valores ausentes** | Atendido — marcadores de ausência padronizados e decisões documentadas. |
-| **Representação adequada das variáveis** | Atendido na preparação inicial — 22 atributos transformados em 51 *features*. A adequação da representação deverá ser considerada na avaliação da modelagem. |
+| **Representação adequada das variáveis** | Preparada — 22 atributos transformados em 51 features. A adequação dessa representação permanece uma questão de avaliação e de novas iterações. |
 | **Compatibilidade com a aplicação** | Preparada inicialmente — pré-processador e descrição dos atributos persistidos e testados com um atendimento de exemplo. |
 
 ### Riscos e contingências
 
 | Risco | Probabilidade | Impacto | Contingência ou tratamento |
 |:---|:---|:---|:---|
-| **A base não representar a realidade atual dos hospitais** | Alta | Alto | Declarar o período histórico e limitar as conclusões ao contexto dos dados analisados. |
-| **Os dados não representarem adequadamente outras populações** | Alta | Alto | Considerar a origem norte-americana e evitar generalizações para o contexto brasileiro. |
-| **A ausência de exames influenciar a formação dos grupos** | Alta | Alto | Examinar a representação de *Sem exame* e suas consequências na modelagem e interpretação. |
-| **As escalas e transformações influenciarem as distâncias** | Média | Alto | Documentar o pré-processamento e avaliar os agrupamentos considerando a representação adotada. |
-| **A reinternação ser incorporada indevidamente à modelagem** | Baixa | Eliminatório para a finalidade definida | Manter as variáveis de reinternação fora dos atributos de entrada e utilizá-las somente na caracterização posterior. |
-| **Atendimentos de um mesmo paciente aparecerem em diferentes grupos** | Alta | Médio | Preservar o identificador do paciente para verificar a distribuição dos atendimentos entre os agrupamentos. |
-| **A atribuição de novos atendimentos gerar categorias ou valores não previstos** | Média | Alto | Validar os valores de entrada e reutilizar o pré-processador persistido, com tratamento explícito de categorias desconhecidas. |
-| **O modelo não produzir grupos interpretáveis** | Média | Alto | Comparar algoritmos e configurações, considerando métricas, distribuição e interpretação dos grupos. |
-| **O resultado ser interpretado como recomendação clínica** | Média | Alto | Explicitar que a segmentação é exploratória e não substitui avaliação profissional ou protocolos assistenciais. |
+| A base não representar a realidade atual dos hospitais | Alta | Alto | Declarar o período histórico e limitar as conclusões ao contexto dos dados analisados. |
+| Os dados não representarem adequadamente outras populações | Alta | Alto | Considerar a origem norte-americana e evitar generalizações para o contexto brasileiro. |
+| A ausência de exames influenciar a formação dos grupos | Alta | Alto | Examinar a representação de `Sem exame` e suas consequências na modelagem e interpretação. |
+| As escalas e transformações influenciarem as distâncias | Média | Alto | Documentar o pré-processamento e avaliar os agrupamentos considerando a representação adotada. |
+| A reinternação ser incorporada indevidamente à modelagem | Baixa | Eliminatório para a finalidade definida | Manter as variáveis de reinternação fora dos atributos de entrada e utilizá-las somente na caracterização posterior. |
+| Atendimentos de um mesmo paciente aparecerem em diferentes grupos | Alta | Médio | Preservar o identificador do paciente para verificar a distribuição dos atendimentos entre os agrupamentos. |
+| A atribuição de novos atendimentos gerar categorias ou valores não previstos | Média | Alto | Validar os valores de entrada e reutilizar o pré-processador persistido, com tratamento explícito de categorias desconhecidas. |
+| O modelo não produzir grupos interpretáveis | Média | Alto | Comparar algoritmos e configurações, considerando métricas, distribuição e interpretação dos grupos. |
+| O resultado ser interpretado como recomendação clínica | Média | Alto | Explicitar que a segmentação é exploratória e não substitui avaliação profissional ou protocolos assistenciais. |
 
 ### Análise custo-benefício
 
@@ -272,9 +269,10 @@ flowchart LR
 
 | Fase | Entregável | Notebook / artefato | Situação |
 |:---|:---|:---|:---|
-| **1 · Entendimento de negócio** | Canvas, objetivos, critérios de sucesso e plano do projeto | Documentação do projeto | Concluída |
-| **2 · Entendimento dos dados** | Dicionário, escalas e análise exploratória | Notebooks 00 e 01 | Concluída |
-| **3 · Preparação dos dados** | Base tratada, matriz pré-processada e artefatos de transformação | Notebooks 02 e 03 | Concluída |
-| **4 · Modelagem** | Algoritmos de agrupamento e comparação de configurações | Notebook 04 — a desenvolver | Pendente |
-| **5 · Avaliação** | Caracterização dos grupos, critérios de sucesso e limitações | Notebook 05 — a desenvolver | Pendente |
-| **6 · Implementação** | Aplicação interativa para consulta e atribuição de atendimentos | Aplicação Streamlit — a desenvolver | Pendente |
+| **1 · Entendimento do negócio** | Canvas, objetivos, critérios de sucesso e plano do projeto | Documentação do projeto | Concluída |
+| **2 · Entendimento dos dados** | Dicionário, escalas e análise exploratória | Notebooks `00` e `01` | Concluída |
+| **3 · Preparação dos dados** | Base tratada, matriz pré-processada e artefatos de transformação | Notebooks `02` e `03` | Concluída |
+| **4 · Modelagem — primeira iteração** | Comparação de algoritmos, redução de dimensionalidade e regras de associação | Notebooks `04.0`, `04.1`, `04.2` e `04.3` | Concluída |
+| **5 · Avaliação — primeira iteração** | Caracterização dos grupos, verificação dos critérios de sucesso e registro das limitações | Notebook `05` | Concluída |
+| **Nova iteração** | Revisão da representação dos dados, experimentos complementares e nova avaliação | A planejar | Pendente |
+| **6 · Implantação** | Aplicação interativa para consulta e atribuição de atendimentos | Aplicação Streamlit | Concluída |
