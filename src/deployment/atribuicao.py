@@ -53,12 +53,14 @@ class Artefatos:
     referencia: pd.DataFrame  # valores típicos de cada perfil e da base inteira
     tracos: pd.DataFrame  # o que mais distingue cada perfil
     amplitude: pd.Series
+    tipicos: dict  # mediana de cada numérica, usada como exemplo nos campos
     avaliacao: dict | None  # decisão do notebook 05, se existir
 
 
 def idade_aprox(d: pd.DataFrame) -> pd.Series:
     """Ponto médio da faixa etária: '[70-80)' -> 75."""
-    return d["faixa_etaria"].str.extract(r"\[(\d+)-")[0].astype(int) + 5
+    pontos = {f: int(f[1:].split("-")[0]) + 5 for f in d["faixa_etaria"].unique()}  # só 10 faixas: mapear é bem mais rápido que regex linha a linha
+    return d["faixa_etaria"].map(pontos)
 
 
 def _resumo(d: pd.DataFrame, total: int) -> pd.Series:
@@ -67,6 +69,9 @@ def _resumo(d: pd.DataFrame, total: int) -> pd.Series:
     linha["usou_insulina"] = d["usou_insulina"].mean()
     linha["alterou_medicacao"] = d["alterou_medicacao"].mean()
     linha["diagnostico_principal"] = d["grupo_diagnostico_principal"].mode().iloc[0]
+    for chave, col in [("origem", "origem_admissao"), ("tipo", "tipo_admissao")]:
+        partes = d[col].value_counts(normalize=True)
+        linha[f"{chave}_mais_comum"], linha[f"{chave}_parte"] = partes.index[0], partes.iloc[0]
     reint = d["situacao_reinternacao"].value_counts(normalize=True)
     linha.update({f"reint_{k}": reint.get(k, 0.0) for k in ["NO", ">30", "<30"]})
     return pd.Series(linha)
@@ -114,9 +119,9 @@ def carregar() -> Artefatos:
     if not (perfis_csv["id_atendimento"].to_numpy() == df["id_atendimento"].to_numpy()).all():
         raise RuntimeError("perfis.csv não corresponde à base tratada: rode o notebook 04.0 de novo.")
 
-    X_base = preprocessador.transform(df[colunas]).to_numpy()
     rotulos = perfis_csv["perfil"].to_numpy()
-    if not (modelo.predict(X_base[:5000]) == rotulos[:5000]).all():
+    X_conferencia = preprocessador.transform(df[colunas].head(5000)).to_numpy()  # confere só uma amostra: a base inteira atrasaria a abertura
+    if not (modelo.predict(X_conferencia) == rotulos[:5000]).all():
         raise RuntimeError("O modelo salvo não reproduz o perfis.csv: rode o notebook 04.0 de novo.")
 
     nomes = {int(p): n for p, n in selecionado["nomes_perfis"].items()}
@@ -136,7 +141,8 @@ def carregar() -> Artefatos:
         numericas=numericas, binarias=atributos["binarias"], categorias=categorias,
         limites=atributos["limites_numericos"], df=df, nomes=nomes, perfis=perfis,
         referencia=referencia, tracos=tracos,
-        amplitude=(df[numericas].max() - df[numericas].min()).replace(0, 1), avaliacao=avaliacao,
+        amplitude=(df[numericas].max() - df[numericas].min()).replace(0, 1),
+        tipicos=df[numericas].median().to_dict(), avaliacao=avaliacao,
     )
 
 
@@ -175,29 +181,40 @@ def validar_coerencia(linha: dict) -> None:
             raise ValueError(f"Combinação impossível: {mensagem}")
 
 
-def mais_parecido(a: Artefatos, caso: dict) -> pd.Series:
-    """Atendimento da base com as mesmas categorias informadas e os números mais próximos."""
+def mais_parecido(a: Artefatos, caso: dict) -> tuple[pd.Series, list]:
+    """Atendimento da base mais parecido com o caso.
+
+    Primeiro vale quem repete mais categorias informadas (se existir combinação exata, só ela concorre);
+    entre os empatados, vale quem tem os números mais próximos. Devolve também as categorias em que o
+    escolhido difere do que foi informado (vazio quando a combinação existe na base).
+    """
     candidatos = a.df[a.colunas]
-    for col, valor in caso.items():
-        if col in a.categorias:
-            candidatos = candidatos[candidatos[col] == valor]
-    if candidatos.empty:
-        raise ValueError("Nenhum atendimento da base combina com as categorias informadas.")
+    informadas_cat = [c for c in caso if c in a.categorias]
+    if informadas_cat:
+        divergencias = sum((candidatos[c] != caso[c]).astype(int) for c in informadas_cat)
+        candidatos = candidatos[divergencias == divergencias.min()]
     informadas = [c for c in caso if c in a.numericas]
     if informadas:
         referencia_num, cols = pd.Series(caso)[informadas].astype(float), informadas
     else:
         referencia_num, cols = candidatos[a.numericas].median(), a.numericas  # o mais central dos candidatos
     distancia = ((candidatos[cols] - referencia_num).abs() / a.amplitude[cols]).sum(axis=1)
-    return candidatos.loc[distancia.idxmin()]
+    escolhido = candidatos.loc[distancia.idxmin()]
+    return escolhido, [c for c in informadas_cat if escolhido[c] != caso[c]]
 
 
 def classificar(a: Artefatos, caso: dict) -> pd.Series:
-    """Completa o caso pelo atendimento mais parecido e devolve a linha completa com o perfil."""
+    """Completa o caso pelo atendimento mais parecido e devolve a linha completa com o perfil.
+
+    `resultado.attrs["diferencas"]` lista as categorias informadas que nenhum atendimento da base repete junto com as outras.
+    """
     validar(a, caso)
-    linha = {**mais_parecido(a, caso).to_dict(), **caso}  # o que o usuário informou vale mais que o completado
+    escolhido, diferencas = mais_parecido(a, caso)
+    linha = {**escolhido.to_dict(), **caso}  # o que o usuário informou vale mais que o completado
     validar_coerencia(linha)
     entrada = pd.DataFrame([linha])[a.colunas].astype(a.df[a.colunas].dtypes.to_dict())
     X_novo = a.preprocessador.transform(entrada).to_numpy()
     perfil = a.nomes[int(a.modelo.predict(X_novo)[0])]
-    return pd.concat([entrada.iloc[0], pd.Series({"perfil": perfil})])
+    resultado = pd.concat([entrada.iloc[0], pd.Series({"perfil": perfil})])
+    resultado.attrs["diferencas"] = diferencas
+    return resultado
