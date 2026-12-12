@@ -1,0 +1,3 @@
+dias_internacao;qtd_procedimentos_laboratoriais;qtd_procedimentos;qtd_medicamentos;qtd_diagnosticos;qtd_atendimentos_ambulatoriais;qtd_atendimentos_emergenciais;qtd_internacoes_anteriores;qtd_grupos_diagnostico;qtd_medicamentos_diabetes;usou_insulina;usou_metformina;alterou_medicacao;faixa_etaria;resultado_hemoglobina_glicada;resultado_maximo_glicemia;sexo;raca;grupo_diagnostico_principal;tipo_admissao;origem_admissao;destino_alta;perfil
+9;60;0;25;9;0;0;3;3;2;1;0;1;[70-80);>8;Sem exame;Female;Caucasian;Circulatório;Emergência;Pronto-socorro;Domicílio;Perfil A
+2;35;0;8;4;0;0;0;3;1;0;1;0;[30-40);Sem exame;Sem exame;Male;AfricanAmerican;Diabetes;Eletiva;Encaminhamento médico;Domicílio;Perfil B

@@ -1,0 +1,4 @@
+;acima_da_base;abaixo_da_base;categorias_sobre_representadas
+Perfil A;qtd_procedimentos_laboratoriais (+0.2σ);—;"origem_admissao=Pronto-socorro (97% vs 56%); tipo_admissao=Emergência (88% vs 53%)"
+Perfil B;qtd_procedimentos (+0.3σ);qtd_procedimentos_laboratoriais (-0.2σ);"origem_admissao=Encaminhamento médico (76% vs 29%); tipo_admissao=Eletiva (49% vs 19%); origem_admissao=Transferência de outro estabelecimento (15% vs 6%)"
+Perfil C;—;qtd_procedimentos_laboratoriais (-0.3σ);"origem_admissao=Não informado (82% vs 7%); resultado_maximo_glicemia=>200 (15% vs 1%); resultado_maximo_glicemia=Norm (25% vs 3%)"
